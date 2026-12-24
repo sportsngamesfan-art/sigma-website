@@ -437,8 +437,7 @@ footer img{width:clamp(180px,22vw,270px);height:clamp(130px,17vw,210px);max-heig
 #home:not(.inspector) .pin .controls .player button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;padding-inline:12px}
 #home:not(.inspector) .pin .controls .zoom:not(:has(button:not([hidden]))){display:none}
 #our-story.team-feature{min-height:100svh;align-content:center}
-#our-story>.workshop.viewport-reveal{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;z-index:50}
-#our-story:has(>.workshop.viewport-reveal){overflow:visible}
+#our-story>.workshop.viewport-reveal{position:fixed;inset:0;width:100%;height:100dvh;z-index:50}
 @media(min-width:701px) and (min-aspect-ratio:9/8){
  #home:not(.inspector) .pin:not(.welcome) .copy .controls{left:53%;right:auto;transform:translateX(-50%);bottom:2%;width:max-content;max-width:calc(100% - 32px);flex-direction:column;align-items:center;justify-content:center;margin:0;gap:6px}
  #home:not(.inspector) .pin:not(.welcome) .stage{margin-bottom:92px}
@@ -472,72 +471,13 @@ header .brand{isolation:auto}
 /* Remove near-black background without dimming saturated logo colours. */
 header .brand img,footer img{mix-blend-mode:normal;mask-image:none;filter:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cfilter%20id%3D%22clear%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%221%200%200%200%200%200%201%200%200%200%200%200%201%200%200%204%204%204%200%20-0.16%22%2F%3E%3C%2Ffilter%3E%3C%2Fsvg%3E#clear");background:transparent}
 
+/* Preserve the later navigation and scroll fixes without changing the original visual system. */
 #home:not(.inspector) .welcome .poster{z-index:0;pointer-events:none}
-
 @media(max-width:700px){#home .pin:has(header.expanded){overflow:visible;z-index:60}header.expanded{isolation:isolate;z-index:100!important}header.expanded nav{position:absolute;top:100%;left:0;right:0;bottom:auto;height:auto;max-height:calc(100dvh - var(--bar));overflow-y:auto;z-index:101}header.expanded::after{display:none}}
-
-/* Keep vertical touch scrolling native throughout the robot tour. */
 @media(max-width:700px),(max-aspect-ratio:9/8){#home:not(.inspector) .pin .stage canvas{touch-action:pan-y}}
-
-/* SIGMA editorial hero — bright cobalt, warm ivory and optically spaced lettering. */
-#home:not(.inspector) .pin{--scene-deep:#0077BE;--scene-light:#2693D1;--sky:#ffdb80;background:radial-gradient(ellipse at 53% 46%,var(--scene-light),var(--scene-deep) 80%);color:#fff}
-#home:not(.inspector) .pin[data-scene="1"]{--scene-deep:#00659F;--scene-light:#0077BE}
-#home:not(.inspector) .pin[data-scene="2"]{--scene-deep:#392e89;--scene-light:#7569d1}
-#home:not(.inspector) .pin[data-scene="3"]{--scene-deep:#115875;--scene-light:#279bb6}
-#home:not(.inspector) .pin[data-scene="4"]{--scene-deep:#244db1;--scene-light:#547ee0}
-#home:not(.inspector) .pin[data-scene="5"]{--scene-deep:#213d96;--scene-light:#3f70d3}
-#home:not(.inspector) .pin>header{background:var(--scene-deep)}
-#home:not(.inspector) .pin>header nav{background:transparent;border-color:#ffffff40}
-#home:not(.inspector) .pin>header nav a{color:#fff}
-#home:not(.inspector) .pin>header nav [aria-current]{color:var(--sky)}
-#home:not(.inspector) .pin .nav-focus{background:#ffffff20}
-#home:not(.inspector) .pin .alliance{background:#005B91d9}
-#home:not(.inspector) .pin .controls button:hover:not(:disabled),#home:not(.inspector) .welcome-copy button:hover:not(:disabled){background:#fff2dc;color:#17284a}
-#home:not(.inspector) .welcome .poster svg{width:99%;top:calc(var(--bar) + 16px);overflow:visible;fill:#fff2dc;letter-spacing:.015em}
-#home:not(.inspector) .welcome .poster svg text{stroke:#fff9ee;stroke-width:.7;filter:drop-shadow(0 4px 0 #173b8866) drop-shadow(0 10px 12px #12367866)}
-#home:not(.inspector) .welcome-copy h1{color:#fff2dc;-webkit-text-stroke:0;text-shadow:none}
-#home:not(.inspector) .welcome-copy small,#home:not(.inspector) .copy article small{color:#ffdc86;font-weight:650}
-#home:not(.inspector) .welcome-copy p,#home:not(.inspector) .copy p{color:#fff;line-height:1.5}
-#home:not(.inspector) .welcome-copy button#enter-tour,#home:not(.inspector) .primary,#home:not(.inspector) #replay,#home:not(.inspector) .pin[data-scene="5"] #next{background:#b9f45e;color:#143520;border-color:transparent}
-#home:not(.inspector) .copy h1 em,#our-story h2 i,.editorial :is(h1,h2)>i{font-family:Pen,Georgia,serif;font-style:normal;font-weight:400;font-size:1.12em;letter-spacing:-.025em;-webkit-text-stroke:0;text-shadow:none}
-#home:not(.inspector) .copy :is(h1,h3){letter-spacing:-.045em;text-wrap:balance}
-#home:not(.inspector) .copy h1 em{color:#ffdf94}
-#home:not(.inspector) .pin .copy details{color:#fff}
-#home:not(.inspector) .pin.fallback:not(.welcome) .controls{display:flex!important}
-#home:not(.inspector) .pin.fallback:not(.welcome) .controls :is(#play,#replay,#reset,.scrubber,.zoom){display:none!important}
-#home:not(.inspector) .pin.fallback:not(.welcome) .controls .player{display:flex;justify-content:space-between}
-#home:not(.inspector) .pin.fallback[data-scene="0"] .controls .player{display:none}
-body>.workshop.viewport-reveal{position:fixed;inset:0;width:100%;height:100dvh;z-index:80;pointer-events:none}
+#home:not(.inspector) #tour{height:700svh}
+body>.workshop.viewport-reveal{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;z-index:80;pointer-events:none}
 body:has(>.workshop.viewport-reveal){overflow:visible}
-@media(min-width:701px) and (min-aspect-ratio:9/8){
- #home:not(.inspector) .welcome .stage{inset:20% 9% 28%}
- #home:not(.inspector) .welcome .welcome-copy small{top:69%}
-}
-@media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) .welcome .poster svg{top:3%;width:98%}
- #home:not(.inspector) .pin:not(.welcome) .copy,#home:not(.inspector) .pin[data-scene="5"] .copy,#home:not(.inspector) .pin .right{background:transparent}
- #home:not(.inspector) .pin>header.expanded nav{background:var(--scene-deep)}
- #home:not(.inspector) .pin .scene-nav select{background:#00639B;color:white}
- #home:not(.inspector) .pin .controls #direction{background:#00639B}
- #home:not(.inspector) .pin.fallback:not(.welcome) .controls{width:100%;max-width:none;position:static;transform:none}
-}
-
-/* Continuous scroll, distinct type roles, and softly squared controls. */
-@font-face{font-family:SigmaPixel;src:url(lib/sigma-pixel.woff) format("woff");font-display:swap;font-weight:400}
-:root{--action:#b9f45e;--action-ink:#153920;--button-radius:15px}
-body :is(button,select,input[type="submit"],.cta,.inspect-link,.intro-links a,.feature-links a,.card a,.hotspot,.rail a,.part-key a){border-radius:var(--button-radius)!important}
-@supports(corner-shape:squircle){body :is(button,select,input[type="submit"],.cta,.inspect-link,.intro-links a,.feature-links a,.card a,.hotspot,.rail a,.part-key a){corner-shape:squircle;border-radius:22px!important}}
-body :is(.primary,#enter-tour,#replay,.cta),#home:not(.inspector) .pin[data-scene="5"] #next{background:var(--action);color:var(--action-ink);border-color:transparent}
-body :is(.primary,#enter-tour,#replay,.cta):hover:not(:disabled),#home:not(.inspector) .pin[data-scene="5"] #next:hover:not(:disabled){background:#d6ff9b;color:var(--action-ink)}
-:is(.editorial,.team-feature) :is(h1,h2,h3),#home .copy :is(h1,h3),#home .welcome-copy h1{font-family:Space,"Helvetica Neue",Arial,sans-serif;font-weight:700}
-:is(.editorial,.team-feature) :is(h1,h2)>i,#home .copy h1 em{font-family:Pen,Georgia,serif;font-weight:400}
-#home .welcome-copy small,#home .copy article small,#our-story small,#journal .cover small{font-family:SigmaPixel,ui-monospace,monospace;font-weight:400;font-size:clamp(12px,1.2vw,15px);letter-spacing:.05em}
-#home:not(.inspector) .welcome-copy>div,#home:not(.inspector) .pin .controls .player,#home:not(.inspector) .pin .controls .zoom,.editorial .feature-links,.team-feature .feature-links{justify-content:flex-start}
-#home:not(.inspector) .pin .controls .player{margin-inline:0}
-@media(min-width:701px) and (min-aspect-ratio:9/8){
- #home:not(.inspector) .welcome-copy :is(small,p),#home:not(.inspector) .welcome-copy>div{left:var(--gap);width:auto;max-width:calc(100% - 2 * var(--gap));text-align:left}
- #home:not(.inspector) .pin:not(.welcome) .copy .controls{left:var(--gap);right:auto;transform:none;align-items:flex-start;justify-content:flex-start}
-}
 @media(max-width:700px),(max-aspect-ratio:9/8){
  #home:not(.inspector) #tour{height:700svh}
  #home:not(.inspector) .pin{position:sticky;top:0;height:100svh;min-height:100svh;max-height:100svh;grid-template-rows:var(--bar) minmax(0,1fr) auto;align-items:stretch}
@@ -556,113 +496,8 @@ body :is(.primary,#enter-tour,#replay,.cta):hover:not(:disabled),#home:not(.insp
  #home:not(.inspector) .pin:not(.welcome) .copy .controls{position:static;transform:none;width:100%;max-width:none;margin:0;align-items:stretch;gap:6px}
  #home:not(.inspector) .pin .controls .player{max-width:none;margin-inline:0}
 }
-
-/* Four-colour brand system: SIGMA blue, pollen green, charcoal and paper. */
-:root{--cobalt:#0077BE;--action:#C9F36A;--action-ink:#191E21;--ink:#191E21;--paper:#F8F7F1;--cream:var(--paper);--sky:var(--action)}
-#home:not(.inspector) .pin{--scene-deep:var(--cobalt);--scene-light:var(--cobalt);--sky:var(--action);background:var(--cobalt);color:var(--paper)}
-#home:not(.inspector) .pin:is([data-scene="2"],[data-scene="4"]){--scene-deep:var(--cobalt);--scene-light:var(--cobalt);background:var(--cobalt)}
-#home:not(.inspector) .pin:is([data-scene="1"],[data-scene="3"],[data-scene="5"]){--scene-deep:var(--cobalt);--scene-light:var(--cobalt);background:var(--cobalt)}
-#home:not(.inspector) .welcome .poster svg{fill:var(--action)}
-#home:not(.inspector) .welcome .poster svg text{stroke:none;filter:drop-shadow(0 3px 0 #191e2145)}
-#home:not(.inspector) .welcome-copy h1,#home:not(.inspector) .welcome-copy p,#home:not(.inspector) .copy p{color:var(--paper)}
-#home:not(.inspector) .welcome-copy small,#home:not(.inspector) .copy article small,#home:not(.inspector) .copy h1 em{color:var(--action)}
-#home:not(.inspector) :is(.pin .controls button,.welcome-copy button):hover:not(:disabled){background:var(--paper);color:var(--ink)}
-#home:not(.inspector) .pin .alliance,#home:not(.inspector) .pin .scene-nav select,#home:not(.inspector) .pin .controls #direction{background:var(--ink);color:var(--paper)}
-#home:not(.inspector) .pin .alliance button[data-side=blue][aria-pressed=true]{background:var(--cobalt)}
-#home:not(.inspector) .pin .alliance button[data-side=red][aria-pressed=true]{background:var(--action);color:var(--ink)}
-#home:not(.inspector) .pin .copy .controls #replay,#home:not(.inspector) .welcome-copy button#enter-tour,#home:not(.inspector) .pin[data-scene="5"] #next{background:var(--action);color:var(--ink)}
-.editorial main>section,.team-feature,#our-story.team-feature{background:var(--paper);color:var(--ink);--sky:var(--cobalt);--rule:#191e2130}
-.editorial main>section p,.team-feature p,.mechanism p{color:var(--ink)}
-.editorial main>:is(.outreach,.invitation,.ending,.join-end),.continue-path{background:var(--cobalt);color:var(--paper);--sky:var(--action);--rule:#f8f7f150}
-.editorial main>:is(.outreach,.invitation,.ending,.join-end) :is(p,small),.continue-path small{color:var(--paper)}
-.editorial main>#travel,.planet,#award-art{background:var(--ink);color:var(--paper);--sky:var(--action)}
-#travel p{color:var(--paper)}
-#journal{background:var(--paper);--sky:var(--cobalt);color:var(--ink)}
-#journal .feature-note,#journal .workshop>div,.workshop>div{background:var(--cobalt);color:var(--paper);border-color:var(--paper)}
-.workshop>div+div{background:var(--ink)}
-#journal .story:hover{background:var(--action);color:var(--ink)}
-.mechanism,.photo-placeholder,.card{background:var(--paper);color:var(--ink);--stock:var(--paper)}
-.card:nth-child(n){--stock:var(--paper)}
-.mechanism:nth-child(n) .render{background:var(--paper);--grain-base:var(--paper);--grain-reveal:var(--action)}
-.card a,.editorial main>section :is(.feature-links a,.cta,.inspect-link),.team-feature .feature-links a{background:var(--action);color:var(--ink)}
-.editorial main>section :is(.feature-links a,.cta,.inspect-link):hover,.team-feature .feature-links a:hover,.card a:hover{background:var(--cobalt);color:var(--paper)}
-footer{background:var(--ink);color:var(--paper)}
-@media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) .welcome .poster svg{top:20%;width:98%}
- #home:not(.inspector) .welcome .welcome-copy{gap:10px;padding-inline:var(--gap);text-align:left}
- #home:not(.inspector) .welcome .welcome-copy small{font-size:clamp(11px,3.2vw,13px)}
- #home:not(.inspector) .welcome .welcome-copy>div{display:flex;justify-content:flex-start;width:100%;gap:8px}
- #home:not(.inspector) .welcome .welcome-copy button{flex:1 1 130px}
- #home:not(.inspector) .welcome .welcome-copy h1{font-size:clamp(34px,11vw,54px);line-height:1.02}
-}
-
-.grain-split{--grain-reveal:var(--action)}
-#bars span{background:var(--action)}
-.pool span{background:var(--action);color:var(--ink);box-shadow:0 10px 36px #191e2140}
-body.editorial>header{background:var(--ink)}
-body :focus-visible{outline-color:var(--action)}
-
-/* One extra scroll chapter gives the overview its own stop. Keep blue continuous. */
-#home:not(.inspector) #tour{height:700svh}
-#home:not(.inspector) .pin[data-scene]{--scene-deep:var(--ink);--scene-light:#394246;--sky:var(--action);background:radial-gradient(ellipse at 52% 43%,#394246 0%,#23292B 48%,#191E21 85%);transition:background-color .35s ease}
-#home:not(.inspector) .welcome .poster svg{fill:var(--action)}
-#home:not(.inspector) .welcome .poster svg text{filter:drop-shadow(0 3px 0 #191e2138)}
-@font-face{font-family:Manrope;src:url(lib/manrope-regular.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:Manrope;src:url(lib/manrope-bold.woff) format("woff");font-weight:700;font-display:swap}
-body{font-family:Manrope,"Helvetica Neue",Arial,sans-serif}
-body :is(button,select,input,summary,textarea){font-family:Manrope,"Helvetica Neue",Arial,sans-serif}
-body :is(h1,h2,h3){font-family:Space,Manrope,Arial,sans-serif}
-body :is(h1,h2)>i,#home .copy h1 em{font-family:Pen,Georgia,serif}
-@media(prefers-reduced-motion:reduce){#home:not(.inspector) .pin[data-scene]{transition:none}}
-
-/* Restore SIGMA's original five brand colours; keep each robot chapter consistently blue. */
-:root{--gold:#EEC05D}
-#home:not(.inspector) .pin>header{background:var(--ink)}
-#home:not(.inspector) .pin>header.expanded nav{background:var(--ink)}
-#our-story.team-feature,#journal,.editorial main>.fieldwork{background:var(--gold);color:var(--ink);--sky:var(--ink);--rule:#191e2140}
-#our-story :is(small,figcaption),#journal :is(small,figcaption),.editorial main>.fieldwork :is(small,figcaption){color:var(--ink)}
-#our-story h2 i,#journal :is(h1,h2)>i,.editorial main>.fieldwork :is(h1,h2)>i{color:var(--ink)}
-
-/* The original charcoal/pollen look and an editorial Roman / arcade type system. */
-@font-face{font-family:Space;src:url(lib/space-regular.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:SigmaRoman;src:url(lib/sigma-roman.woff) format("woff");font-weight:700;font-display:swap}
-body,body :is(button,select,input,summary,textarea){font-family:Space,"Helvetica Neue",Arial,sans-serif}
-#home:not(.inspector) .copy :is(h1,h3),#our-story h2,.editorial :is(.page-title,.headline h1,.headline h2),.editorial main>section>h2,.continue-path span{font-family:SigmaRoman,Georgia,serif;font-weight:700;letter-spacing:-.025em;line-height:.99}
-#home:not(.inspector) .copy h1 em,#our-story h2 i,.editorial :is(h1,h2)>i{font-family:Pen,Georgia,serif;font-weight:400}
-.continue-path{background-color:var(--cobalt);background-image:url(grain.svg);background-size:140px 140px;color:var(--paper)}
-.continue-path span{font-size:clamp(30px,4.6vw,76px)}
-.continue-path small,#journal .story small,.editorial .team-title,.editorial .award{font-family:SigmaPixel,ui-monospace,monospace;font-weight:400;letter-spacing:.05em}
-@media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) .pin>header.expanded nav{background:var(--ink)}
- .continue-path span{font-size:clamp(25px,7vw,38px)}
-}
-
-/* Warm, printed journal and awards; reserve blue/lime for robot navigation. */
-#journal .feature-note{background:var(--ink);color:var(--paper);border-color:var(--gold)}
-#journal .feature-note:is(:hover,:focus-visible){background:#2e3538;color:var(--paper)}
-#journal .feature-note :is(small,b){color:var(--gold)}
-#journal .feature-note p{color:var(--paper)}
-#journal .story:hover{background:#f7d994;color:var(--ink)}
-#history{--sky:var(--ink);--action:var(--gold);--rule:#191e2140}
-#award-art{background:var(--ink);color:var(--paper);--sky:var(--gold)}
-#award-art small,#award-art #counter{color:var(--gold)}
-#bars span{background:var(--gold)}
-#history .award-actions button{background:var(--gold);color:var(--ink);border-color:var(--ink)}
-#history .award-actions button:disabled{opacity:.45}
-#journal :focus-visible,#history :focus-visible{outline-color:var(--ink)}
-#journal .feature-note:focus-visible{outline-color:var(--paper)}
-
-/* Pure original lime for primary actions; secondary controls stay neutral. */
-:root{--action:#C9F36A;--action-ink:#191E21}
-body :is(.primary,#enter-tour,#replay,.cta),
-#home:not(.inspector) .welcome-copy button#enter-tour,
-#home:not(.inspector) .pin .copy .controls #replay,
-#home:not(.inspector) .pin[data-scene="5"] #next,
-.card a,.editorial main>section :is(.feature-links a,.cta,.inspect-link),
-.team-feature .feature-links a{background:#C9F36A;color:#191E21}
-body :is(.primary,#enter-tour,#replay,.cta):hover:not(:disabled),
-#home:not(.inspector) .welcome-copy button#enter-tour:hover,
-#home:not(.inspector) .pin .copy .controls #replay:hover,
-#home:not(.inspector) .pin[data-scene="5"] #next:hover,
-.card a:hover,.editorial main>section :is(.feature-links a,.cta,.inspect-link):hover,
-.team-feature .feature-links a:hover{background:#D8FA93;color:#191E21}
+/* Alliance controls retain their real alliance colors in both normal and hover states. */
+.alliance button[data-side="red"][aria-pressed="true"],
+.alliance button[data-side="red"][aria-pressed="true"]:hover{background:#bb3b32;color:#fff}
+.alliance button[data-side="blue"][aria-pressed="true"],
+.alliance button[data-side="blue"][aria-pressed="true"]:hover{background:#4673e0;color:#fff}
