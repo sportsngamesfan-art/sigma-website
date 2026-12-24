@@ -100,7 +100,7 @@
     pin.dataset.scene=index;
     if(control('chapter-select'))control('chapter-select').value=String(index);
     if(canAnimate && index>0){
-      gsap.fromTo(articles[index].querySelectorAll('small,h1,h3,p,details'), {opacity:0,y:14}, {opacity:1,y:0,duration:.42,stagger:.045,ease:'power2.out',overwrite:'auto',clearProps:'opacity,transform'});
+      articles[index].animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
     }
     time = 0;
     control('replay').textContent=actions[index];
@@ -122,14 +122,15 @@
     zoom = 1;
     control('back').disabled = index === 0;
     const next=control('next');
-    next.setAttribute('aria-label',index===5?'Reveal Built in Mumbai':'Next scene');
+    next.setAttribute('aria-label',index===5?'Scroll down to more content':'Next scene');
     next.textContent=index===5?'↓':'→';
     diagram.hidden = index < 3 || !context;
   }
   function jump(index) {
-    opening(false);
+    if(compact.matches)opening(false);
     select(index);
-    const top=tour.offsetTop+(index+1)*pin.offsetHeight;
+    if(compact.matches){ tour.scrollIntoView({block:'start',behavior:'instant'}); return; }
+    const top=tour.offsetTop+index*pin.offsetHeight;
     if(smooth)smooth.scrollTo(top,{immediate:true,force:true});
     else scrollTo({top,behavior:'instant'});
   }
@@ -140,9 +141,9 @@
     ['Overview','Intake','Flywheels','Mecanum drive','Pinpoint','Limelight'].forEach((name,i)=>chooser.add(new Option(name,String(i))));
     chooser.addEventListener('change',()=>jump(Number(chooser.value)));
     nav.append(label,chooser);
-    control('enter-tour').onclick=()=>{finishReveal();jump(0);control('begin')?.focus({preventScroll:true})};
+    control('enter-tour').onclick=()=>{jump(1);control('play').focus({preventScroll:true})};
     control('explore-robot').onclick=()=>{
-      finishReveal();jump(0);
+      finishReveal();opening(false);
       wake();canvas.focus({preventScroll:true});
     };
   }
@@ -288,8 +289,7 @@
   const requested = Number(new URLSearchParams(location.search).get('scene'));
   if(!inspection && Number.isInteger(requested) && requested>=1 && requested<=6){
     select(requested-1);
-    opening(false);
-    scrollTo(0,requested*pin.offsetHeight);
+    if(compact.matches)opening(false);else scrollTo(0,(requested-1)*pin.offsetHeight);
     // Restore explicit scene links after the browser and ScrollTrigger finish startup.
     addEventListener('pageshow', event=>{
       if(!event.persisted && performance.getEntriesByType('navigation')[0]?.type==='navigate')
@@ -297,21 +297,21 @@
     },{once:true});
   }
   function syncScene(){
-    if(inspection)return;
+    if(inspection||compact.matches)return;
     const progress=Math.max(0,-tour.getBoundingClientRect().top/pin.offsetHeight);
     const step=Math.round(progress);
-    opening(step===0);
+    if(step===0 && active>0)opening(true);
     if(pin.classList.contains('welcome') && !reduced){
       const amount=Math.min(1,progress*2);
       pin.style.setProperty('--leave',amount);
     }
-    select(Math.max(0,Math.min(articles.length-1,step-1)));
+    select(Math.max(0,Math.min(articles.length-1,step)));
   }
   if(!inspection && window.gsap && window.ScrollTrigger){
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.create({trigger:tour,start:'top top',end:'bottom bottom',onUpdate:syncScene,onRefresh:syncScene});
   }
-  compact.addEventListener('change',()=>{if(!inspection)requestAnimationFrame(()=>{if(pin.classList.contains('welcome'))scrollTo({top:tour.offsetTop,behavior:'instant'});else jump(Math.max(0,active))});});
+  compact.addEventListener('change',()=>{if(!inspection && !compact.matches)jump(Math.max(0,active));});
   let prior=0,lastDiagram='',inView=true;
   let width=canvas.clientWidth,height=canvas.clientHeight;
   new ResizeObserver(()=>{

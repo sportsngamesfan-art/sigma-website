@@ -470,34 +470,3 @@ header .brand{isolation:auto}
 
 /* Remove near-black background without dimming saturated logo colours. */
 header .brand img,footer img{mix-blend-mode:normal;mask-image:none;filter:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cfilter%20id%3D%22clear%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%221%200%200%200%200%200%201%200%200%200%200%200%201%200%200%204%204%204%200%20-0.16%22%2F%3E%3C%2Ffilter%3E%3C%2Fsvg%3E#clear");background:transparent}
-
-/* Preserve the later navigation and scroll fixes without changing the original visual system. */
-#home:not(.inspector) .welcome .poster{z-index:0;pointer-events:none}
-@media(max-width:700px){#home .pin:has(header.expanded){overflow:visible;z-index:60}header.expanded{isolation:isolate;z-index:100!important}header.expanded nav{position:absolute;top:100%;left:0;right:0;bottom:auto;height:auto;max-height:calc(100dvh - var(--bar));overflow-y:auto;z-index:101}header.expanded::after{display:none}}
-@media(max-width:700px),(max-aspect-ratio:9/8){#home:not(.inspector) .pin .stage canvas{touch-action:pan-y}}
-#home:not(.inspector) #tour{height:700svh}
-body>.workshop.viewport-reveal{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;z-index:80;pointer-events:none}
-body:has(>.workshop.viewport-reveal){overflow:visible}
-@media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) #tour{height:700svh}
- #home:not(.inspector) .pin{position:sticky;top:0;height:100svh;min-height:100svh;max-height:100svh;grid-template-rows:var(--bar) minmax(0,1fr) auto;align-items:stretch}
- #home:not(.inspector) .pin.welcome{grid-template-rows:var(--bar) minmax(0,1fr) auto}
- #home:not(.inspector) .pin.welcome .stage{height:100%;min-height:0}
- #home:not(.inspector) .pin.welcome .welcome-copy button{flex:0 1 auto}
- #home:not(.inspector) .pin:not(.welcome) .stage{grid-area:2/1;height:auto;min-height:0;margin:0}
- #home:not(.inspector) .pin:not(.welcome) .copy,#home:not(.inspector) .pin[data-scene="5"] .copy{grid-area:3/1;align-self:stretch;min-height:0;max-height:52svh;overflow-y:auto;overscroll-behavior-y:auto;padding:10px var(--gap) max(12px,env(safe-area-inset-bottom));gap:8px}
- #home:not(.inspector) .pin .copy article{max-height:none;overflow:visible}
- #home:not(.inspector) .pin .copy :is(h1,h3){font-size:clamp(28px,7.5vw,40px);line-height:1.1}
- #home:not(.inspector) .pin .copy p{font-size:14px;line-height:1.43;margin-block:6px}
- #home:not(.inspector) .pin .copy article details{margin-bottom:4px}
- #home:not(.inspector) .pin .copy article details summary{min-height:36px}
- #home:not(.inspector) .pin .right,#home:not(.inspector) .pin[data-scene="5"] .right{grid-area:2/1;align-self:end;justify-self:end;width:min(33%,144px);padding:0 8px 24px 0;background:transparent;min-height:0;z-index:3;pointer-events:none}
- #home:not(.inspector) .pin .right #diagram{width:100%;height:auto;margin:0;max-width:none}
- #home:not(.inspector) .pin:not(.welcome) .copy .controls{position:static;transform:none;width:100%;max-width:none;margin:0;align-items:stretch;gap:6px}
- #home:not(.inspector) .pin .controls .player{max-width:none;margin-inline:0}
-}
-/* Alliance controls retain their real alliance colors in both normal and hover states. */
-.alliance button[data-side="red"][aria-pressed="true"],
-.alliance button[data-side="red"][aria-pressed="true"]:hover{background:#bb3b32;color:#fff}
-.alliance button[data-side="blue"][aria-pressed="true"],
-.alliance button[data-side="blue"][aria-pressed="true"]:hover{background:#4673e0;color:#fff}
