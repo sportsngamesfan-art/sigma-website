@@ -404,7 +404,9 @@ footer{isolation:isolate;min-height:190px;padding-top:44px;border-top:0;backgrou
 /* Navigation and arrow alignment. */
 header :is(.preview-toggle,.preview-list){display:none!important}
 #home #enter-tour{display:inline-flex;align-items:center;justify-content:center;gap:.45em}
-#home #enter-tour .button-arrow{display:inline-grid;place-items:center;line-height:1;font-family:Arial,sans-serif;transform:translateY(-.04em)}
+#home #enter-tour .button-arrow{display:block;position:relative;flex:0 0 14px;width:14px;height:14px;font-size:0;line-height:0;transform:none}
+#home #enter-tour .button-arrow::before{content:"";position:absolute;top:1px;left:6px;width:2px;height:11px;background:currentColor;border-radius:1px}
+#home #enter-tour .button-arrow::after{content:"";position:absolute;left:3px;top:5px;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);box-sizing:border-box}
 #home .pin[data-scene="5"] #next{display:inline-grid;place-items:center;min-width:44px;padding:0;line-height:1;text-align:center;font-family:Arial,sans-serif;font-size:20px}
 #join .programs>p{max-width:42ch;margin:1.5em auto 2em;text-align:center}
 
