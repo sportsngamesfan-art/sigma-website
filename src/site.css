@@ -596,7 +596,6 @@ footer{background:var(--ink);color:var(--paper)}
  #home:not(.inspector) .welcome .welcome-copy h1{font-size:clamp(34px,11vw,54px);line-height:1.02}
 }
 
-body .heat-map .heat-light{background-image:url(grain.svg),radial-gradient(circle 100px at var(--heat-x,50%) var(--heat-y,50%),#f8eb8b35,transparent 45%),radial-gradient(circle 240px at var(--heat-x,50%) var(--heat-y,50%),#ec746b42 5%,#be4b9840 33%,#4c79ed2c 58%,transparent 100%);background-size:140px 140px,auto,auto;mask-image:radial-gradient(circle 265px at var(--heat-x,50%) var(--heat-y,50%),#000 18%,transparent 100%)}
 .grain-split{--grain-reveal:var(--action)}
 #bars span{background:var(--action)}
 .pool span{background:var(--action);color:var(--ink);box-shadow:0 10px 36px #191e2140}
@@ -633,34 +632,11 @@ body,body :is(button,select,input,summary,textarea){font-family:Space,"Helvetica
 .continue-path{background-color:var(--cobalt);background-image:url(grain.svg);background-size:140px 140px;color:var(--paper)}
 .continue-path span{font-size:clamp(30px,4.6vw,76px)}
 .continue-path small,#journal .story small,.editorial .team-title,.editorial .award{font-family:SigmaPixel,ui-monospace,monospace;font-weight:400;letter-spacing:.05em}
-body::after{opacity:.36}
-@media(hover:hover) and (pointer:fine){html.blue-pointer body::after{opacity:1;mask-image:radial-gradient(circle 155px at var(--grain-x) var(--grain-y),#000 14%,#0009 55%,transparent 100%)}}
 @media(max-width:700px),(max-aspect-ratio:9/8){
  #home:not(.inspector) .pin>header.expanded nav{background:var(--ink)}
  .continue-path span{font-size:clamp(25px,7vw,38px)}
 }
 
-/* Grain on every page, blended into surfaces instead of greying out colours. */
-body::after,html.blue-pointer body::after{
-  position:fixed;inset:0;z-index:99990;pointer-events:none;
-  background:url(grain.svg) repeat;background-size:140px 140px;
-  opacity:.75;mix-blend-mode:soft-light;filter:grayscale(1);
-  mask-image:none;-webkit-mask-image:none;
-}
-/* The small native-feeling dot is exact; its separate, soft halo eases behind it. */
-body .heat-map .heat-light{display:none!important}
-.sigma-pointer::before{inset:-3px;width:6px;height:6px;box-shadow:0 0 0 1px #fff9}
-@media(any-pointer:fine) and (forced-colors:none) and (prefers-reduced-motion:no-preference){
-  body::before{
-    content:'';position:fixed;left:-110px;top:-110px;
-    width:220px;height:220px;pointer-events:none;z-index:99989;
-    background:radial-gradient(circle,#ffe7a045 0%,#f5ad9f30 23%,#b99aff22 44%,#7895ed10 59%,transparent 72%);
-    transform:translate3d(var(--grain-x,50vw),var(--grain-y,50vh),0);
-    transition:transform 85ms cubic-bezier(.2,.75,.2,1),opacity 150ms ease;
-    will-change:transform;opacity:0;
-  }
-  html.blue-pointer body::before{opacity:1}
-}
 /* Warm, printed journal and awards; reserve blue/lime for robot navigation. */
 #journal .feature-note{background:var(--ink);color:var(--paper);border-color:var(--gold)}
 #journal .feature-note:is(:hover,:focus-visible){background:#2e3538;color:var(--paper)}
