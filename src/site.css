@@ -400,3 +400,10 @@ footer{isolation:isolate;min-height:190px;padding-top:44px;border-top:0;backgrou
  footer{padding-top:42px;min-height:0}
 }
 @media(prefers-reduced-motion:reduce){#journal .gear-spin{animation:none}}
+
+/* Navigation and arrow alignment. */
+#home header :is(.preview-toggle,.preview-list){display:none!important}
+#home #enter-tour{display:inline-flex;align-items:center;justify-content:center;gap:.45em}
+#home #enter-tour .button-arrow{display:inline-grid;place-items:center;line-height:1;font-family:Arial,sans-serif;transform:translateY(-.04em)}
+#home .pin[data-scene="5"] #next{display:inline-grid;place-items:center;min-width:44px;padding:0;line-height:1;text-align:center;font-family:Arial,sans-serif;font-size:20px}
+#join .programs>p{max-width:42ch;margin:1.5em auto 2em;text-align:center}
