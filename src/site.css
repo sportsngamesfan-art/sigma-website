@@ -490,10 +490,10 @@ body:has(>.workshop.viewport-reveal){overflow:visible}
  filter:drop-shadow(0 2px 0 #0b4d7a) drop-shadow(0 5px 0 #102c4966) drop-shadow(0 9px 9px #102c4950)
 }
 @media(min-width:701px) and (min-aspect-ratio:9/8){
- #home:not(.inspector) .welcome .stage{inset:18% 9% 25%}
+ #home:not(.inspector) .welcome .stage{inset:21.5% 9% 23.5%}
 }
 @media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) .pin.welcome .stage{top:clamp(5px,1.2svh,12px)}
+ #home:not(.inspector) .pin.welcome .stage{top:clamp(12px,2.1svh,22px)}
 }
 
 /* Match the Limelight panel's scale and placement for the mecanum top view. */
@@ -537,4 +537,10 @@ body :is(button,select,.cta,.inspect-link,.intro-links a,.feature-links a,.card 
  body :is(button,select,.cta,.inspect-link,.intro-links a,.feature-links a,.card a,.hotspot,.rail a,.part-key a){
   transition:none!important;translate:none!important
  }
+}
+
+/* On compact screens the final chapter flows directly into the workshop reveal. */
+@media(max-width:700px),(max-aspect-ratio:9/8){
+ #home:not(.inspector) .pin[data-scene="5"] #next{display:none!important}
+ #home:not(.inspector) .pin[data-scene="5"] .controls .player{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px!important}
 }

@@ -106,15 +106,20 @@
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  if(motion.matches || !window.IntersectionObserver || !Element.prototype.animate)return;
  const played=new WeakSet();
+ const compact=matchMedia('(max-width:700px), (max-aspect-ratio:9/8)');
+ const story=document.querySelector('#our-story');
  function reveal(host){
      if(!host||played.has(host)||motion.matches||host.matches(':focus-within'))return;
      played.add(host);observer.unobserve(host);
      const full=host.id==='our-story';
+     if(full)earlyObserver.unobserve(host);
      const gate=document.createElement('div');
      gate.className=full?'workshop viewport-reveal':'workshop';gate.setAttribute('aria-hidden','true');
      gate.innerHTML='<div>Σ</div><div>20890</div>';
      (full?document.body:host).append(gate);
-     const timing={duration:1200,easing:'cubic-bezier(.42,0,.2,1)',fill:'forwards'};
+     // Cover the section before positioning it on a phone, avoiding a brief flash.
+     if(full&&compact.matches)scrollTo({top:Math.round(scrollY+host.getBoundingClientRect().top),behavior:'instant'});
+     const timing={duration:full?2100:1200,easing:'cubic-bezier(.42,0,.2,1)',fill:'forwards'};
      const doors=[...gate.children].map((leaf,i)=>leaf.animate([
        {transform:'rotateY(0deg)',opacity:1},
        {transform:'rotateY('+(i?74:-74)+'deg)',opacity:1,offset:.8},
@@ -143,8 +148,14 @@
      reveal(entry.target);
    }
  },{threshold:[0,.45]});
+ // Start the mobile finale just before the story reaches the visible viewport.
+ const earlyObserver=new IntersectionObserver(entries=>{
+   if(!compact.matches||!document.querySelector('#home .pin[data-scene="5"]'))return;
+   for(const entry of entries)if(entry.isIntersecting)reveal(entry.target);
+ },{rootMargin:'0px 0px 24px 0px',threshold:0});
+ if(story)earlyObserver.observe(story);
  document.querySelectorAll('#our-story,#journal .cover').forEach(el=>observer.observe(el));
- document.addEventListener('sigma:story-reveal',()=>reveal(document.querySelector('#our-story')));
+ document.addEventListener('sigma:story-reveal',()=>reveal(story));
 })();
 
 (()=>{
