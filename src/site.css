@@ -437,7 +437,8 @@ footer img{width:clamp(180px,22vw,270px);height:clamp(130px,17vw,210px);max-heig
 #home:not(.inspector) .pin .controls .player button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;padding-inline:12px}
 #home:not(.inspector) .pin .controls .zoom:not(:has(button:not([hidden]))){display:none}
 #our-story.team-feature{min-height:100svh;align-content:center}
-#our-story>.workshop.viewport-reveal{position:fixed;inset:0;width:100%;height:100dvh;z-index:50}
+#our-story>.workshop.viewport-reveal{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;z-index:50}
+#our-story:has(>.workshop.viewport-reveal){overflow:visible}
 @media(min-width:701px) and (min-aspect-ratio:9/8){
  #home:not(.inspector) .pin:not(.welcome) .copy .controls{left:53%;right:auto;transform:translateX(-50%);bottom:2%;width:max-content;max-width:calc(100% - 32px);flex-direction:column;align-items:center;justify-content:center;margin:0;gap:6px}
  #home:not(.inspector) .pin:not(.welcome) .stage{margin-bottom:92px}
@@ -472,8 +473,8 @@ header .brand{isolation:auto}
 header .brand img,footer img{mix-blend-mode:normal;mask-image:none;filter:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cfilter%20id%3D%22clear%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%221%200%200%200%200%200%201%200%200%200%200%200%201%200%200%204%204%204%200%20-0.16%22%2F%3E%3C%2Ffilter%3E%3C%2Fsvg%3E#clear");background:transparent}
 
 #home:not(.inspector) .welcome .poster{z-index:0;pointer-events:none}
-#home:not(.inspector) .welcome .poster svg text:first-child{font-family:Arial, sans-serif;font-weight:900;letter-spacing:0;stroke:none}
-#home:not(.inspector) .welcome .poster svg{top:12%}
-@media(max-width:700px),(max-aspect-ratio:9/8){#home:not(.inspector) .welcome .poster svg{top:4%}}
 
 @media(max-width:700px){#home .pin:has(header.expanded){overflow:visible;z-index:60}header.expanded{isolation:isolate;z-index:100!important}header.expanded nav{position:absolute;top:100%;left:0;right:0;bottom:auto;height:auto;max-height:calc(100dvh - var(--bar));overflow-y:auto;z-index:101}header.expanded::after{display:none}}
+
+/* Keep vertical touch scrolling native throughout the robot tour. */
+@media(max-width:700px),(max-aspect-ratio:9/8){#home:not(.inspector) .pin .stage canvas{touch-action:pan-y}}

@@ -135,11 +135,10 @@
    for(const entry of entries){
      if(!entry.isIntersecting)continue;
      const full=entry.target.id==='our-story';
-     if(full&&entry.intersectionRatio<.45)continue;
      if(!full&&entry.boundingClientRect.top<0){observer.unobserve(entry.target);continue}
      reveal(entry.target);
    }
- },{threshold:[0,.45]});
+ },{threshold:0});
  document.querySelectorAll('#our-story,#journal .cover').forEach(el=>observer.observe(el));
  document.addEventListener('sigma:story-reveal',()=>reveal(document.querySelector('#our-story')));
 })();
