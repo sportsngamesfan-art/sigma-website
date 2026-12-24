@@ -142,7 +142,7 @@
     ['Overview','Intake','Flywheels','Mecanum drive','Pinpoint','Limelight'].forEach((name,i)=>chooser.add(new Option(name,String(i))));
     chooser.addEventListener('change',()=>jump(Number(chooser.value)));
     nav.append(label,chooser);
-    control('enter-tour').onclick=()=>{jump(1);control('play').focus({preventScroll:true})};
+    control('enter-tour').onclick=()=>{jump(0);opening(false);control('play').focus({preventScroll:true})};
     control('explore-robot').onclick=()=>{
       finishReveal();opening(false);
       wake();canvas.focus({preventScroll:true});

@@ -548,3 +548,73 @@ body :is(button,select,.cta,.inspect-link,.intro-links a,.feature-links a,.card 
  body:has(header.expanded){overflow:hidden}
 }
 #fll-scrimmage{scroll-margin-top:calc(var(--bar) + 18px)}
+
+
+/* Four original SIGMA type roles: Roman headlines, manuscript annotations,
+   pixel technical labels, and legible Manrope body copy. */
+@font-face{font-family:"Sigma Pixel";src:url("lib/sigma-pixel.woff") format("woff");font-display:swap}
+@font-face{font-family:"Sigma Roman";src:url("lib/sigma-roman.woff") format("woff");font-display:swap}
+@font-face{font-family:"Sigma Manrope";src:url("lib/manrope-regular.woff") format("woff");font-display:swap;font-weight:400}
+@font-face{font-family:"Sigma Manrope";src:url("lib/manrope-bold.woff") format("woff");font-display:swap;font-weight:700}
+body{font-family:"Sigma Manrope","Helvetica Neue",Arial,sans-serif}
+.editorial :is(h1,h2,h3),.copy :is(h1,h3){font-family:"Sigma Roman",Georgia,serif}
+:where(.headline h1,.headline h2,.page-title,.team-feature h2,.thanks h2,.scramble-intro h2) i{
+ font-family:Pen,"Brush Script MT",cursive!important;font-weight:400;font-style:normal;letter-spacing:-.025em;line-height:1.05
+}
+:where(.mechanism h3,.card h3,.story h3){font-family:"Sigma Roman",Georgia,serif}
+:where(.scramble-lab small,.scramble-progress,.scramble-kicker,.scramble-actions button){font-family:"Sigma Pixel",Space,monospace;letter-spacing:.035em}
+:where(button,a,select,summary,input):active{scale:.985}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #eec05d;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+ .mechanism .render,.archive-photo,.team-photo .photo-placeholder,.story{transition:filter .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+ .mechanism .render:hover{filter:brightness(1.07);transform:translateY(-4px)}
+ .story:hover{transform:translateY(-3px)}
+ .archive-photo:hover,.team-photo .photo-placeholder:hover{filter:brightness(1.04)}
+}
+#home .welcome .welcome-copy .hero-doodle{
+ display:block;position:absolute;top:90%;right:clamp(18px,9vw,125px);left:auto;width:auto;
+ color:#b7e0fb;font:clamp(14px,2vw,24px)/1.3 Pen,cursive;transform:rotate(-6deg);pointer-events:none
+}
+.scramble-lab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(25px,5vw,72px);
+ background:#eec05d;color:#1a242b;align-items:center;padding:clamp(44px,7vw,100px) var(--gap)}
+.scramble-intro small{display:block;color:#633d21;font-size:12px;line-height:1.5}
+.scramble-intro h2{font-size:clamp(54px,7.5vw,118px);line-height:.96;margin:22px 0}
+.scramble-intro h2 i{color:#a53c30}
+.scramble-intro p{color:#394040;max-width:41ch}
+.scramble-progress{display:flex;align-items:center;gap:18px;margin-top:30px;font-size:13px}
+.scramble-progress button{border:1px solid #31312e50;background:transparent;color:#1a242b}
+.scramble-play{background:#182a38;color:#f8f7f1;border:1px solid #07152236;
+ box-shadow:10px 10px 0 #b28240;padding:clamp(22px,3.5vw,44px);min-width:0}
+.scramble-kicker{color:#c9f36a;min-height:3em;margin:0 0 22px;font-size:12px;line-height:1.65}
+.scramble-letters,.scramble-guess{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:62px;margin:0 0 15px}
+.scramble-letters button,.scramble-guess button{border-radius:6px;background:#f4f1e6;color:#1a242b;
+ width:clamp(38px,4.4vw,54px);height:clamp(48px,5vw,62px);padding:0;
+ font:700 clamp(23px,2.4vw,32px)/1 "Sigma Roman",Georgia,serif;box-shadow:0 4px 0 #a6a999}
+.scramble-letters button[disabled]{opacity:.26;transform:none;cursor:default}
+.scramble-guess button{background:#c9f36a;box-shadow:0 4px 0 #698331}
+.scramble-guess .scramble-slot{display:grid;place-items:center;width:clamp(38px,4.4vw,54px);
+ height:clamp(48px,5vw,62px);border:1px dashed #c9f36a80;color:#d8edc8;font:700 24px "Sigma Roman",Georgia,serif}
+.scramble-play form{margin-top:25px}
+.scramble-play label{display:block;font-size:13px;color:#c7d6df;margin-bottom:9px}
+.scramble-entry{display:flex;gap:8px;flex-wrap:wrap}
+.scramble-entry input{flex:1 1 155px;min-width:0;border:1px solid #8296a7;padding:12px;
+ background:#eef5fa;color:#142536;font:700 16px "Sigma Manrope",sans-serif;border-radius:10px}
+.scramble-entry button{flex:0 0 auto;background:#c9f36a;color:#192429}
+.scramble-feedback{min-height:2.5em;color:#d2e8e6;font-size:14px;margin-top:18px}
+.scramble-feedback[data-status=correct]{color:#c9f36a;font-weight:700}
+.scramble-feedback[data-status=wrong]{color:#ffd39d}
+.scramble-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.scramble-actions button{font-size:12px;padding:10px 13px;border:1px solid #b6c9d455}
+.scramble-actions #scramble-next{background:#c9f36a;color:#182a38}
+@media(max-width:700px),(max-aspect-ratio:9/8){
+ #home .welcome .welcome-copy .hero-doodle{position:static;margin-top:3px;width:auto;font-size:17px;align-self:flex-end}
+ .scramble-lab{grid-template-columns:1fr;padding:50px var(--gap);gap:30px}
+ .scramble-play{box-shadow:5px 6px 0 #b28240;padding:22px 14px}
+ .scramble-letters,.scramble-guess{gap:4px}
+ .scramble-letters button,.scramble-guess button,.scramble-guess .scramble-slot{width:35px;height:48px}
+ .scramble-letters button,.scramble-guess button{font-size:23px}
+ .scramble-intro h2{font-size:clamp(48px,12vw,72px)}
+}
+@media(prefers-reduced-motion:reduce){.mechanism .render,.story,.archive-photo{transition:none!important}
+ .scramble-letters button,.scramble-guess button{transition:none!important}
+}
