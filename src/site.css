@@ -432,7 +432,7 @@ footer img{width:clamp(180px,22vw,270px);height:clamp(130px,17vw,210px);max-heig
 }
 
 /* Full-width wordmark; the robot and its controls share one centerline. */
-#home:not(.inspector) .welcome .poster svg{width:98%;height:auto;aspect-ratio:1200/280;left:50%;top:22.2%;transform:translateX(-50%);overflow:hidden}
+#home:not(.inspector) .welcome .poster svg{width:98%;height:auto;aspect-ratio:1200/280;left:50%;top:24%;transform:translateX(-50%);overflow:hidden}
 #home:not(.inspector) .pin .controls .player{justify-content:center;align-items:center}
 #home:not(.inspector) .pin .controls .player button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;padding-inline:12px}
 #home:not(.inspector) .pin .controls .zoom:not(:has(button:not([hidden]))){display:none}
@@ -445,7 +445,7 @@ footer img{width:clamp(180px,22vw,270px);height:clamp(130px,17vw,210px);max-heig
  #home:not(.inspector) .pin .controls .player{margin-inline:auto}
 }
 @media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) .welcome .poster svg{top:16%;width:98%;height:auto}
+ #home:not(.inspector) .welcome .poster svg{top:18%;width:98%;height:auto}
  #home:not(.inspector) .pin .controls .player{width:100%;max-width:420px;margin-inline:auto;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px 44px}
  #home:not(.inspector) .pin .controls .player button{padding-inline:4px}
  #home:not(.inspector) .pin .controls .zoom{justify-content:center}
@@ -490,10 +490,10 @@ body:has(>.workshop.viewport-reveal){overflow:visible}
  filter:drop-shadow(0 2px 0 #0b4d7a) drop-shadow(0 5px 0 #102c4966) drop-shadow(0 9px 9px #102c4950)
 }
 @media(min-width:701px) and (min-aspect-ratio:9/8){
- #home:not(.inspector) .welcome .stage{inset:23.5% 9% 22.5%}
+ #home:not(.inspector) .welcome .stage{inset:26% 9% 21.5%}
 }
 @media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) .pin.welcome .stage{top:clamp(16px,2.7svh,28px)}
+ #home:not(.inspector) .pin.welcome .stage{top:clamp(22px,3.5svh,36px)}
 }
 
 /* Match the Limelight panel's scale and placement for the mecanum top view. */
