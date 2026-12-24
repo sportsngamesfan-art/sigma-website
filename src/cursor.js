@@ -108,11 +108,12 @@
  const observer=new IntersectionObserver(entries=>{
    for(const entry of entries){
      if(!entry.isIntersecting)continue;
-     const host=entry.target;
+     const host=entry.target,full=host.id==='our-story';
+     if(full&&entry.intersectionRatio<.45)continue;
      observer.unobserve(host);
-     if(motion.matches||host.matches(':focus-within')||entry.boundingClientRect.top<0)continue;
+     if(motion.matches||host.matches(':focus-within')||(!full&&entry.boundingClientRect.top<0))continue;
      const gate=document.createElement('div');
-     gate.className='workshop';gate.setAttribute('aria-hidden','true');
+     gate.className=full?'workshop viewport-reveal':'workshop';gate.setAttribute('aria-hidden','true');
      gate.innerHTML='<div>Σ</div><div>20890</div>';
      host.append(gate);
      const timing={duration:1200,easing:'cubic-bezier(.42,0,.2,1)',fill:'forwards'};
@@ -132,7 +133,7 @@
      host.addEventListener('focusin',clear);
      motion.addEventListener('change',clear);
    }
- },{rootMargin:'0px 0px 35px 0px'});
+ },{rootMargin:'0px 0px 0px 0px',threshold:[0,.45]});
  document.querySelectorAll('#our-story,#journal .cover').forEach(el=>observer.observe(el));
 })();
 

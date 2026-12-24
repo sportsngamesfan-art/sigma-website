@@ -430,3 +430,23 @@ footer img{width:clamp(180px,22vw,270px);height:clamp(130px,17vw,210px);max-heig
  #home:not(.inspector) .pin .controls .zoom{justify-content:center}
  footer img{width:min(250px,75vw);height:160px;justify-self:center;margin:0;grid-column:1/-1}
 }
+
+/* Full-width wordmark; the robot and its controls share one centerline. */
+#home:not(.inspector) .welcome .poster svg{width:98%;height:auto;aspect-ratio:1200/280;left:50%;top:21%;transform:translateX(-50%);overflow:hidden}
+#home:not(.inspector) .pin .controls .player{justify-content:center;align-items:center}
+#home:not(.inspector) .pin .controls .player button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;padding-inline:12px}
+#home:not(.inspector) .pin .controls .zoom:not(:has(button:not([hidden]))){display:none}
+#our-story.team-feature{min-height:100svh;align-content:center}
+#our-story>.workshop.viewport-reveal{position:fixed;inset:0;width:100%;height:100dvh;z-index:50}
+@media(min-width:701px) and (min-aspect-ratio:9/8){
+ #home:not(.inspector) .pin:not(.welcome) .copy .controls{left:53%;right:auto;transform:translateX(-50%);bottom:2%;width:max-content;max-width:calc(100% - 32px);flex-direction:column;align-items:center;justify-content:center;margin:0;gap:6px}
+ #home:not(.inspector) .pin:not(.welcome) .stage{margin-bottom:92px}
+ #home:not(.inspector) .pin[data-scene="3"] .stage{margin-bottom:132px}
+ #home:not(.inspector) .pin .controls .player{margin-inline:auto}
+}
+@media(max-width:700px),(max-aspect-ratio:9/8){
+ #home:not(.inspector) .welcome .poster svg{top:15%;width:98%;height:auto}
+ #home:not(.inspector) .pin .controls .player{width:100%;max-width:420px;margin-inline:auto;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px 44px}
+ #home:not(.inspector) .pin .controls .player button{padding-inline:4px}
+ #home:not(.inspector) .pin .controls .zoom{justify-content:center}
+}
