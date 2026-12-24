@@ -155,6 +155,8 @@
     if(active<5)return jump(active+1);
     const story=document.querySelector('#our-story');
     if(story){
+      // Unlock the rest of the homepage only through the final chapter arrow.
+      document.querySelectorAll('[data-tour-end]').forEach(section=>{section.hidden=false});
       document.dispatchEvent(new Event('sigma:story-reveal'));
       story.scrollIntoView({behavior:'instant',block:'start'});
     }

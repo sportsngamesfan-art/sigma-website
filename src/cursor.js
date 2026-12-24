@@ -39,7 +39,7 @@
  const header=document.querySelector('header'),nav=header.querySelector('nav');
  const toggle=document.createElement('button');
  nav.id='site-nav';nav.setAttribute('aria-label','Main');
- toggle.className='menu-toggle';toggle.setAttribute('aria-controls',nav.id);
+ toggle.type='button';toggle.className='menu-toggle';toggle.setAttribute('aria-controls',nav.id);
  header.insertBefore(toggle,nav);
  function open(value){
    toggle.textContent=value?'Close  ×':'Menu  ☰';
@@ -49,9 +49,9 @@
  open(false);
  toggle.onclick=()=>open(toggle.getAttribute('aria-expanded')!=='true');
  document.addEventListener('pointerdown',e=>{if(header.classList.contains('expanded')&&!header.contains(e.target))open(false)});
- header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget))open(false)});
+ header.addEventListener('focusout',e=>{if(e.relatedTarget&&!header.contains(e.relatedTarget))open(false)});
  header.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);toggle.focus()}});
- nav.addEventListener('click',()=>open(false));
+ nav.addEventListener('click',e=>{if(e.target.closest('a[href]'))open(false)});
  matchMedia('(max-width: 700px)').addEventListener('change',()=>open(false));
 })();
 
@@ -112,7 +112,6 @@
      if(!host||played.has(host)||motion.matches||host.matches(':focus-within'))return;
      played.add(host);observer.unobserve(host);
      const full=host.id==='our-story';
-     if(full)earlyObserver.unobserve(host);
      const gate=document.createElement('div');
      gate.className=full?'workshop viewport-reveal':'workshop';gate.setAttribute('aria-hidden','true');
      gate.innerHTML='<div>Σ</div><div>20890</div>';
@@ -142,19 +141,12 @@
  const observer=new IntersectionObserver(entries=>{
    for(const entry of entries){
      if(!entry.isIntersecting)continue;
-     const full=entry.target.id==='our-story';
-     if(full&&entry.intersectionRatio<.45)continue;
-     if(!full&&entry.boundingClientRect.top<0){observer.unobserve(entry.target);continue}
+     if(entry.boundingClientRect.top<0){observer.unobserve(entry.target);continue}
      reveal(entry.target);
    }
  },{threshold:[0,.45]});
- // Start the mobile finale just before the story reaches the visible viewport.
- const earlyObserver=new IntersectionObserver(entries=>{
-   if(!compact.matches||!document.querySelector('#home .pin[data-scene="5"]'))return;
-   for(const entry of entries)if(entry.isIntersecting)reveal(entry.target);
- },{rootMargin:'0px 0px 24px 0px',threshold:0});
- if(story)earlyObserver.observe(story);
- document.querySelectorAll('#our-story,#journal .cover').forEach(el=>observer.observe(el));
+ // The home story is revealed explicitly by the Limelight arrow, never by scrolling.
+ document.querySelectorAll('#journal .cover').forEach(el=>observer.observe(el));
  document.addEventListener('sigma:story-reveal',()=>reveal(story));
 })();
 
