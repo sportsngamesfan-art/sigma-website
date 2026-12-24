@@ -184,7 +184,7 @@
 // Split textured windows on hover, keyboard focus and touch without intercepting
 // taps or vertical scrolling. The original content always stays above the effect.
 (()=>{
- for(const host of document.querySelectorAll('.library .render,.continue-path,#our-story')){
+ for(const host of document.querySelectorAll('.library .render')){
    host.classList.add('grain-split');
    const grain=document.createElement('div');grain.className='grain-layer';
    grain.setAttribute('aria-hidden','true');grain.innerHTML='<span></span><span></span>';
@@ -204,7 +204,7 @@
 // No cursor history, analytics, listeners on mobile, or input interception.
 (()=>{
  const eligible=matchMedia('(hover:hover) and (pointer:fine) and (min-width:701px) and (prefers-reduced-motion:no-preference)');
- for(const host of document.querySelectorAll('.pin,.team-feature,.continue-path,.outreach,.invitation,.ending,.join-end,.thanks')){
+ for(const host of document.querySelectorAll('.pin,.outreach,.invitation,.ending,.join-end,.thanks')){
    host.classList.add('heat-map');
    const light=document.createElement('span');light.className='heat-light';light.setAttribute('aria-hidden','true');host.append(light);
    let frame=0,x=0,y=0;

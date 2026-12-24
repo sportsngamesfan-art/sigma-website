@@ -16,7 +16,7 @@ h1,h2,h3{letter-spacing:-.055em;text-wrap:balance;line-height:1}
 p{color:#d6d9d6;line-height:1.5}
 small,figcaption,.team-title,.award,output{letter-spacing:.075em}
 :focus-visible{outline:3px solid #eaae32;outline-offset:3px}
-a:hover,summary:hover{color:inherit;text-decoration:underline;text-underline-offset:3px}
+a:hover,summary:hover{color:inherit}
 .pin{background:radial-gradient(ellipse at 52% 43%,#394246 0%,#23292b 48%,#191e21 85%);--sky:#c9f36a}
 .stage{isolation:isolate}
 .stage canvas{touch-action:none}
@@ -121,8 +121,6 @@ footer a{overflow-wrap:anywhere}
 .render.grain-split{--grain-base:#e0e7d7;--grain-reveal:#a9c57c}
 .mechanism:nth-child(3n+2) .render.grain-split{--grain-base:#e9cf9b;--grain-reveal:#d99d50}
 .mechanism:nth-child(3n+3) .render.grain-split{--grain-base:#d9dcf2;--grain-reveal:#a9b4e4}
-.continue-path.grain-split{--grain-base:#2346b9;--grain-reveal:#4266df}
-.team-feature.grain-split{--grain-base:#eec05d;--grain-reveal:#d9a644}
 @media(hover:hover) and (pointer:fine){
  .grain-split:hover .grain-layer>span:first-child{transform:translateX(-9%)}
  .grain-split:hover .grain-layer>span:last-child{transform:translateX(9%)}
@@ -267,17 +265,24 @@ footer a{overflow-wrap:anywhere}
 .editorial main>.thanks{
  background-image:url(grain.svg),radial-gradient(ellipse at 78% 21%,#b8d8f2,transparent 57%),linear-gradient(135deg,#e5edc4,#ecd2c2);
 }
-.continue-path.grain-split{--grain-base:#2346b9;--grain-reveal:#4e36a2}
-.continue-path.grain-split .grain-layer>span{
- background-image:url(grain.svg),linear-gradient(120deg,#1e48b6 0%,#5036a5 54%,#9d3266 100%);
- background-size:140px 140px,200% 100%;
+
+/* A single printed surface, with no split down the middle. */
+body::after{
+ content:'';position:fixed;inset:0;pointer-events:none;z-index:20;
+ background:url(grain.svg) repeat;background-size:140px 140px;opacity:.24;
 }
-.continue-path.grain-split .grain-layer>span:last-child{background-position:100% 0,100% 0}
-.team-feature.grain-split .grain-layer>span{
- background-image:url(grain.svg),linear-gradient(120deg,#f0ca78 0%,#e6bb65 54%,#e9a97d 100%);
- background-size:140px 140px,200% 100%;
+#our-story.team-feature{
+ background-image:url(grain.svg),radial-gradient(ellipse at 10% 0%,#f4d78e,transparent 63%),
+ linear-gradient(120deg,#eec05d,#e4aa73);
 }
-.team-feature.grain-split .grain-layer>span:last-child{background-position:100% 0,100% 0}
+.continue-path{
+ background-image:url(grain.svg),radial-gradient(ellipse at 8% 100%,#365a92,transparent 62%),
+ linear-gradient(115deg,#172744,#203d62 55%,#245755);
+ text-decoration:none;
+}
+.continue-path:is(:hover,:focus-visible){text-decoration:none}
+.continue-path:focus-visible{outline-offset:-5px}
+
 /* Desktop heat-light follows the pointer; it is purely decorative, local and
    disabled on coarse pointers and reduced-motion devices. */
 .heat-map{position:relative;isolation:isolate}
