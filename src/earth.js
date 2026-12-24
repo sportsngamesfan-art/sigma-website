@@ -14,17 +14,16 @@
   ctx.fillStyle='#102943';ctx.fillRect(0,0,size,size);
   function shape(s,color,fill=false){ctx.beginPath();path(s);if(fill){ctx.fillStyle=color;ctx.fill()}else{ctx.strokeStyle=color;ctx.lineWidth=.7;ctx.stroke()}}
   shape(grid,'#32516a');shape(land,'#8bc1de',true);shape(borders,'#497998');
-  if(focus>0){ctx.setLineDash([5,5]);shape({type:'LineString',coordinates:[points[focus-1],points[focus]]},'#fff');ctx.setLineDash([])}
   const shade=ctx.createRadialGradient(.76*c,.6*c,.24*c,c,c,c);
   shade.addColorStop(0,'#ffffff16');shade.addColorStop(.78,'#03122928');shade.addColorStop(1,'#000b2999');ctx.fillStyle=shade;ctx.fillRect(0,0,size,size);
-  points.forEach((p,i)=>{if(i>focus||d3.geoDistance([lon,lat],p)>Math.PI/2)return;const [x,y]=projection(p);ctx.beginPath();ctx.arc(x,y,i===focus?7:3,0,Math.PI*2);ctx.fillStyle=i===focus?'#ffec83':'#fff';ctx.fill();ctx.strokeStyle='#061831';ctx.lineWidth=2;ctx.stroke()});
+  if(points[focus]&&d3.geoDistance([lon,lat],points[focus])<=Math.PI/2){const [x,y]=projection(points[focus]);ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fillStyle='#ff1824';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}
   ctx.restore();
  }
  function update(){
    frame=0;
    const y=scrollY+innerHeight*(innerWidth<=700?.71:.5);
    let i=0;while(i+1<at.length&&y>=(at[i]+at[i+1])/2)i++;
-   if(focus!==i){focus=i;offset=[0,0];label.textContent=stops[i].querySelector('h1,h2').textContent.slice(0,-1);stops.forEach((s,j)=>s.classList.toggle('current',j===i));aimGlobe()}
+   if(focus!==i){focus=i;offset=[0,0];label.textContent=stops[i].querySelector('h1,h2').textContent.replace(/\.$/,'');stops.forEach((s,j)=>s.classList.toggle('current',j===i));if(globe)globe.pointsData(points[i]?[{lat:points[i][1],lng:points[i][0]}]:[]);aimGlobe()}
    const goal=points[i],dif=(goal[0]+offset[0]-view[0]+540)%360-180;
    const target=[view[0]+dif,Math.max(-80,Math.min(80,goal[1]+offset[1])),Math.max(1,goal[2]-Math.abs(dif)*.07)];
    let moving=false;
@@ -38,6 +37,7 @@
  }
  const warm=new IntersectionObserver(([entry])=>{
    if(!entry.isIntersecting)return;
+   if(matchMedia('(max-width:700px), (pointer:coarse)').matches){warm.disconnect();return;}
    warm.disconnect();
    const script=document.createElement('script');
    script.src='lib/globe.gl.min.js';
@@ -47,14 +47,15 @@
      canvas.after(host);
      try{
        const countries=topojson.feature(map,map.objects.countries).features;
-       const colors=['#f8bc67','#e78d86','#94d7bb','#a1a6f0','#83cbf2'];
+       const colors=['#9cd9e8','#b9d9a1','#83c6df','#a9c5e4','#7ab6cb'];
        globe=new Globe(host,{animateIn:false,rendererConfig:{alpha:true,antialias:true,powerPreference:'low-power'}})
          .backgroundColor('#00000000').atmosphereColor('#82bfff')
          .polygonsData(countries).polygonCapColor(d=>colors[Number(d.id||0)%colors.length])
          .polygonSideColor(()=> '#183e58').polygonStrokeColor(()=> '#183455').polygonAltitude(.011)
-         .pointsData(points.map(([lng,lat])=>({lat,lng}))).pointColor(()=> '#fff4ac').pointRadius(.40);
+         .pointsData(points[focus]?[{lat:points[focus][1],lng:points[focus][0]}]:[]).pointColor(()=> '#ff1824').pointRadius(.20);
        globe.globeMaterial().color.set('#255788');
        globe.controls().enableZoom=false;
+       globe.controls().enablePan=false;
        globe.renderer().setPixelRatio(Math.min(devicePixelRatio,1.5));
        function resize(){globe.width(host.clientWidth).height(host.clientHeight)}
        canvas.hidden=true;resize();new ResizeObserver(resize).observe(host);aimGlobe();
@@ -66,10 +67,10 @@
  warm.observe(canvas);
  function queue(){if(!frame)frame=requestAnimationFrame(update)}
  function measure(){
-  previous="";const w=canvas.clientWidth;size=Math.min(1080,Math.round(w*devicePixelRatio));canvas.height=canvas.width=size;projection.clipExtent([[0,0],[size,size]]);
+  previous="";const w=canvas.clientWidth; if(w>0){size=Math.min(1080,Math.round(w*devicePixelRatio));canvas.height=canvas.width=size;projection.clipExtent([[0,0],[size,size]]);}
   at=stops.map(s=>s.getBoundingClientRect().top+scrollY+s.offsetHeight/2);queue()
  }
- canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,...offset];canvas.setPointerCapture(e.pointerId)};
+ canvas.onpointerdown=e=>{if(e.pointerType==='touch')return;drag=[e.clientX,e.clientY,...offset];canvas.setPointerCapture(e.pointerId)};
  canvas.onpointermove=e=>{if(!drag)return;offset=[drag[2]-(e.clientX-drag[0])*.25/view[2],drag[3]+(e.clientY-drag[1])*.25/view[2]];queue()};
  canvas.onlostpointercapture=()=>drag=null;
  canvas.ondblclick=()=>{offset=[0,0];queue()};

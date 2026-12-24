@@ -2,7 +2,7 @@
 
 /* SIGMA · editorial system. Deep graphite is reserved for the robot; the
    rest of the site uses paper, cobalt, ochre and a muted terracotta. */
-:root{--ink:#191e21;--paper:#f8f7f1;--sky:#c9f36a;--rule:#ffffff30;--gap:clamp(20px,5vw,76px);--bar:74px;--cobalt:#2346b9;--cream:#f4f1e6;--rust:#b23d29;--gold:#eec05d}
+:root{--ink:#191e21;--paper:#f8f7f1;--sky:#c9f36a;--rule:#ffffff30;--gap:clamp(20px,5vw,76px);--bar:74px;--cobalt:#0077BE;--cream:#f4f1e6;--rust:#b23d29;--gold:#eec05d}
 html{scroll-padding-top:12px}
 body{background:#191e21;color:#f8f7f1}
 header{background:#191e21}
@@ -47,7 +47,7 @@ a:hover,summary:hover{color:inherit}
 .pin[data-scene="0"] .zoom:empty{display:none}
 
 /* Swiss window composition: hard edges, consistent grid and deliberate color breaks. */
-.editorial main>section,.team-feature{--rule:#222b2930;--sky:#2346b9;background:var(--cream);color:#191e21}
+.editorial main>section,.team-feature{--rule:#222b2930;--sky:#0077BE;background:var(--cream);color:#191e21}
 .editorial main>section p,.team-feature p{color:#424843}
 .editorial main>section small,.editorial main>section figcaption,.team-feature small,.team-feature figcaption{color:var(--sky)}
 .editorial main>section i,.team-feature i{font:inherit;letter-spacing:inherit;color:var(--sky)}
@@ -95,7 +95,7 @@ a:hover,summary:hover{color:inherit}
 .tear:before,.tear:after{background:#f4f1e6}
 .editorial main>.invitation{background:#2346b9;color:white;--sky:#e7f2a5;--rule:#ffffff45}
 .editorial main>.invitation p{color:#f5f6ef}
-.editorial main>.programs{background:#f4f1e6;--sky:#2346b9}
+.editorial main>.programs{background:#f4f1e6;--sky:#0077BE}
 .editorial main>.join-end,.editorial main>.ending{background:#b23d29;color:white;--sky:#ffedb9;--rule:#ffffff45}
 .editorial main>:is(.join-end,.ending) p{color:#fff3e3}
 .editorial main>#travel{background:#252d2d;color:white;--sky:#c9f36a;--rule:#ffffff40}
@@ -105,8 +105,8 @@ a:hover,summary:hover{color:inherit}
 #journal p{color:#202824}
 #journal .feature-note{background:#9c3727;color:#fff5e8}
 #journal .feature-note p,#journal .feature-note small{color:inherit}
-#history{background:#f4f1e6;--rule:#232b2840;--sky:#2346b9}
-.editorial main>.thanks{background:#dbe6c8;--sky:#2346b9;color:#202824}
+#history{background:#f4f1e6;--rule:#232b2840;--sky:#0077BE}
+.editorial main>.thanks{background:#dbe6c8;--sky:#0077BE;color:#202824}
 .continue-path{position:relative;isolation:isolate;background:#2346b9;color:#fff;overflow:hidden}
 .continue-path small{color:#e6edba}
 footer{background:#191e21;color:#f8f7f1}
@@ -345,3 +345,63 @@ body.editorial>header::after,.pin>header::after{
 #globe-webgl{width:min(93%,80svh);aspect-ratio:1;overflow:hidden;touch-action:pan-y}
 #globe-webgl canvas{touch-action:pan-y!important}
 @media(max-width:700px){#globe-webgl{width:min(95%,40svh)}}
+
+/* Keep the position walkthrough copy readable and centred on short, wide screens. */
+@media (min-width:701px) and (min-aspect-ratio:9/8){
+ #home:not(.inspector) .pin[data-scene="5"] .copy{width:min(36vw,460px);padding-inline:clamp(24px,4vw,64px);text-align:center}
+ #home:not(.inspector) .pin[data-scene="5"] .copy :is(h1,h3,p){margin-inline:auto}
+ #home:not(.inspector) .pin[data-scene="5"] .copy p{max-width:34ch}
+ #home:not(.inspector) .pin[data-scene="5"] .copy .controls{left:50%;transform:translateX(-50%);justify-content:center}
+}
+
+/* Keep mobile navigation as a scrollable row without a dropdown toggle. */
+@media (max-width:700px){
+ header>.menu-toggle,header>.nav-toggle{display:none!important}
+ header nav{display:flex!important;position:relative;inset:auto;flex:1 1 auto;min-width:0;max-width:calc(100vw - 150px);overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{flex:0 0 auto}
+}
+
+/* Separate the Learn more disclosure from the scene controls. */
+#home .pin .copy article details{margin-bottom:18px}
+#home .pin .copy article details summary{padding-block:4px}
+@media (min-width:701px) and (min-aspect-ratio:9/8){
+ #home:not(.inspector) .pin[data-scene="5"] .copy article{padding-bottom:76px}
+ #home:not(.inspector) .pin[data-scene="5"] .copy article details{margin-bottom:22px}
+}
+
+/* Keep the gold section edge static on phones; it previews the content below. */
+@media (max-width:700px){
+ #home .team-feature{animation:none!important;transition:none!important}
+}
+
+/* SIGMA blue, clear chapter panels and independent mechanical motion. */
+#home .welcome .poster svg{fill:#0077BE}
+#home .welcome .poster svg text{stroke:#b4e1ff;stroke-width:1.2;filter:none}
+#home .pin.welcome .poster,#home .pin.welcome .welcome-copy{filter:none}
+#team>ul{margin:0;align-self:start;min-width:0}
+#team li:not(.team-title){grid-template-columns:minmax(82px,28%) minmax(0,1fr);gap:12px;align-items:baseline;overflow-wrap:break-word}
+#team li b{white-space:nowrap}
+#home:not(.inspector) .pin[data-scene="5"] .right{grid-area:2/3;align-self:center;justify-self:stretch;width:auto;min-height:0;max-height:none;background:transparent;padding:0 16px 0 0;z-index:3;overflow:visible}
+#home:not(.inspector) .pin[data-scene="5"] .right #diagram{height:auto;width:100%;max-width:320px;border-radius:8px;opacity:.96}
+#home:not(.inspector) .pin[data-scene="5"] .copy{width:auto;text-align:left;padding-inline:var(--gap) 12px;background:transparent;backdrop-filter:none}
+#home:not(.inspector) .pin[data-scene="5"] .copy :is(h1,h3,p){margin-inline:0}
+#home:not(.inspector) .pin[data-scene="5"] .copy article{padding-bottom:0}
+#home:not(.inspector) .pin[data-scene="5"] .copy .controls{left:auto;transform:none}
+#journal .gear-spin{transform-origin:0 0;animation:gear-turn 24s linear infinite}
+#journal .gear-spin.small{animation:gear-turn 12s linear infinite reverse}
+@keyframes gear-turn{to{transform:rotate(360deg)}}
+footer{isolation:isolate;min-height:190px;padding-top:44px;border-top:0;background:#152b3d}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:32px;pointer-events:none;background:#0077BE;clip-path:polygon(0 0,100% 0,100% 25%,95% 25%,95% 50%,90% 50%,90% 75%,85% 75%,85% 100%,80% 100%,80% 50%,75% 50%,75% 25%,65% 25%,65% 75%,60% 75%,60% 50%,50% 50%,50% 100%,45% 100%,45% 75%,40% 75%,40% 25%,30% 25%,30% 50%,25% 50%,25% 100%,20% 100%,20% 75%,15% 75%,15% 25%,5% 25%,5% 50%,0 50%)}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){footer::before{animation:pixel-entry steps(7,end) both;animation-timeline:view();animation-range:entry 0% entry 100%}}
+}
+@keyframes pixel-entry{from{transform:scaleY(.08);transform-origin:top}to{transform:scaleY(1);transform-origin:top}}
+@media(max-width:700px),(max-aspect-ratio:9/8){
+ #home:not(.inspector) .pin[data-scene="5"] .right{grid-area:3/1;padding:4px var(--gap) 12px;justify-self:center;width:min(100%,320px)}
+ #home:not(.inspector) .pin[data-scene="5"] .copy{grid-area:4/1;padding:18px var(--gap) 22px;background:#242b2c}
+ #home:not(.inspector) .pin[data-scene="5"] .copy .controls{position:static}
+ #journal .cover svg{width:36%;max-width:180px}
+ footer{padding-top:42px;min-height:0}
+}
+@media(prefers-reduced-motion:reduce){#journal .gear-spin{animation:none}}

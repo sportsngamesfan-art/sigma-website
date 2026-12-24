@@ -122,8 +122,8 @@
     zoom = 1;
     control('back').disabled = index === 0;
     const next=control('next');
-    next.setAttribute('aria-label',index===5?'Follow our journey':'Next scene');
-    next.textContent=index===5?'Journey':'→';
+    next.setAttribute('aria-label',index===5?'Scroll down to more content':'Next scene');
+    next.textContent=index===5?'↓':'→';
     diagram.hidden = index < 3 || !context;
   }
   function jump(index) {
@@ -152,7 +152,7 @@
   control('back').onclick = () => jump(active - 1);
   control('next').onclick = () => {
     if(active<5)return jump(active+1);
-    location.assign('season.html');
+    document.querySelector('#our-story')?.scrollIntoView({behavior:'smooth',block:'start'});
   };
   setPaused(true);
   control('play').onclick = () => {
@@ -223,8 +223,8 @@
     c.fillStyle = '#e9eef5'; c.fillRect(0,0,w,h);
     c.font = '13px system-ui'; c.fillStyle = '#192632';
     if (active === 5) {
-      const error=16*Math.max(0,1-time/3.1);
-      const x = w/2 + error*4;
+      const error=(.42*180/Math.PI)*Math.max(0,1-time/3.1);
+      const x = w/2 + error*3.2;
       c.fillText('Simulated Limelight view',12,20);
       c.strokeStyle='#174fc4'; c.beginPath(); c.moveTo(w/2,32);c.lineTo(w/2,113);c.stroke();
       c.fillStyle='#182435';c.fillRect(x-22,53,44,44);
@@ -394,7 +394,7 @@
       for (const x of [.096,-.144]) {
         for (const z of [-.188,.188]) wheels.push(pivot(vector(x,.055,z),'z',3));
       }
-      const intake=pivot(vector(.178,.065,0),'z',1);
+      const intake=pivot(vector(.178,.065,0),'z',0);
       const launcher=pivot(vector(.028,.300,0),'z',2);
       const turret=pivot(vector(-.030,.241,0),'y',5);
       turret.add(launcher);
