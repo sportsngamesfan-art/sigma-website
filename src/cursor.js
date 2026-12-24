@@ -113,7 +113,7 @@
      const gate=document.createElement('div');
      gate.className=full?'workshop viewport-reveal':'workshop';gate.setAttribute('aria-hidden','true');
      gate.innerHTML='<div>Σ</div><div>20890</div>';
-     host.append(gate);
+     (full?document.body:host).append(gate);
      const timing={duration:1200,easing:'cubic-bezier(.42,0,.2,1)',fill:'forwards'};
      const doors=[...gate.children].map((leaf,i)=>leaf.animate([
        {transform:'rotateY(0deg)',opacity:1},
@@ -139,7 +139,7 @@
      reveal(entry.target);
    }
  },{threshold:0});
- document.querySelectorAll('#our-story,#journal .cover').forEach(el=>observer.observe(el));
+ document.querySelectorAll('#journal .cover').forEach(el=>observer.observe(el));
  document.addEventListener('sigma:story-reveal',()=>reveal(document.querySelector('#our-story')));
 })();
 

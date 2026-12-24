@@ -478,3 +478,47 @@ header .brand img,footer img{mix-blend-mode:normal;mask-image:none;filter:url("d
 
 /* Keep vertical touch scrolling native throughout the robot tour. */
 @media(max-width:700px),(max-aspect-ratio:9/8){#home:not(.inspector) .pin .stage canvas{touch-action:pan-y}}
+
+/* SIGMA editorial hero — bright cobalt, warm ivory and optically spaced lettering. */
+#home:not(.inspector) .pin{--scene-deep:#174baa;--scene-light:#368df1;--sky:#ffdb80;background:radial-gradient(ellipse at 53% 46%,var(--scene-light),var(--scene-deep) 80%);color:#fff}
+#home:not(.inspector) .pin[data-scene="1"]{--scene-deep:#1555b3;--scene-light:#298bd8}
+#home:not(.inspector) .pin[data-scene="2"]{--scene-deep:#392e89;--scene-light:#7569d1}
+#home:not(.inspector) .pin[data-scene="3"]{--scene-deep:#115875;--scene-light:#279bb6}
+#home:not(.inspector) .pin[data-scene="4"]{--scene-deep:#244db1;--scene-light:#547ee0}
+#home:not(.inspector) .pin[data-scene="5"]{--scene-deep:#213d96;--scene-light:#3f70d3}
+#home:not(.inspector) .pin>header{background:var(--scene-deep)}
+#home:not(.inspector) .pin>header nav{background:transparent;border-color:#ffffff40}
+#home:not(.inspector) .pin>header nav a{color:#fff}
+#home:not(.inspector) .pin>header nav [aria-current]{color:var(--sky)}
+#home:not(.inspector) .pin .nav-focus{background:#ffffff20}
+#home:not(.inspector) .pin .alliance{background:#1b4389ce}
+#home:not(.inspector) .pin .controls button:hover:not(:disabled),#home:not(.inspector) .welcome-copy button:hover:not(:disabled){background:#fff2dc;color:#17284a}
+#home:not(.inspector) .welcome .poster svg{width:99%;top:calc(var(--bar) + 16px);overflow:visible;fill:#fff2dc;letter-spacing:.015em}
+#home:not(.inspector) .welcome .poster svg text{stroke:#fff9ee;stroke-width:.7;filter:drop-shadow(0 4px 0 #173b8866) drop-shadow(0 10px 12px #12367866)}
+#home:not(.inspector) .welcome-copy h1{color:#fff2dc;-webkit-text-stroke:0;text-shadow:none}
+#home:not(.inspector) .welcome-copy small,#home:not(.inspector) .copy article small{color:#ffdc86;font-weight:650}
+#home:not(.inspector) .welcome-copy p,#home:not(.inspector) .copy p{color:#fff;line-height:1.5}
+#home:not(.inspector) .welcome-copy button#enter-tour,#home:not(.inspector) .primary,#home:not(.inspector) #replay,#home:not(.inspector) .pin[data-scene="5"] #next{background:#ffdd8a;color:#17284a;border-color:transparent}
+#home:not(.inspector) .copy h1 em,#our-story h2 i{font-family:Pen,Georgia,serif;font-style:normal;font-weight:400;font-size:1.12em;letter-spacing:-.025em;-webkit-text-stroke:0;text-shadow:none}
+#home:not(.inspector) .copy :is(h1,h3){letter-spacing:-.045em;text-wrap:balance}
+#home:not(.inspector) .copy h1 em{color:#ffdf94}
+#home:not(.inspector) .pin .copy details{color:#fff}
+#home:not(.inspector) .pin.fallback:not(.welcome) .controls{display:flex!important}
+#home:not(.inspector) .pin.fallback:not(.welcome) .controls :is(#play,#replay,#reset,.scrubber,.zoom){display:none!important}
+#home:not(.inspector) .pin.fallback:not(.welcome) .controls .player{display:flex;justify-content:space-between}
+#home:not(.inspector) .pin.fallback[data-scene="0"] .controls .player{display:none}
+#home [data-tour-locked][hidden]{display:none!important}
+body>.workshop.viewport-reveal{position:fixed;inset:0;width:100%;height:100dvh;z-index:80;pointer-events:none}
+body:has(>.workshop.viewport-reveal){overflow:visible}
+@media(min-width:701px) and (min-aspect-ratio:9/8){
+ #home:not(.inspector) .welcome .stage{inset:20% 9% 28%}
+ #home:not(.inspector) .welcome .welcome-copy small{top:69%}
+}
+@media(max-width:700px),(max-aspect-ratio:9/8){
+ #home:not(.inspector) .welcome .poster svg{top:3%;width:98%}
+ #home:not(.inspector) .pin:not(.welcome) .copy,#home:not(.inspector) .pin[data-scene="5"] .copy,#home:not(.inspector) .pin .right{background:transparent}
+ #home:not(.inspector) .pin>header.expanded nav{background:var(--scene-deep)}
+ #home:not(.inspector) .pin .scene-nav select{background:#163f86;color:white}
+ #home:not(.inspector) .pin .controls #direction{background:#163f86}
+ #home:not(.inspector) .pin.fallback:not(.welcome) .controls{width:100%;max-width:none;position:static;transform:none}
+}

@@ -26,7 +26,7 @@
     wake();pin.dataset.reveal='complete';
   }
   let loadPollen=()=>{};
-  let active = -1, time = 0, paused = reduced;
+  let active = -1, time = 0, paused = reduced, storyUnlocked = false;
   let yaw = .48, pitch = .35, zoom = 1, render = () => {};
   let inspecting = false;
   const durations=[14,6,6,2.8,6,5];
@@ -100,7 +100,7 @@
     pin.dataset.scene=index;
     if(control('chapter-select'))control('chapter-select').value=String(index);
     if(canAnimate && index>0){
-      articles[index].animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
+      gsap.fromTo(articles[index].querySelectorAll('small,h1,h3,p,details'), {opacity:0,y:14}, {opacity:1,y:0,duration:.42,stagger:.045,ease:'power2.out',overwrite:'auto',clearProps:'opacity,transform'});
     }
     time = 0;
     control('replay').textContent=actions[index];
@@ -122,7 +122,7 @@
     zoom = 1;
     control('back').disabled = index === 0;
     const next=control('next');
-    next.setAttribute('aria-label',index===5?'Scroll down to more content':'Next scene');
+    next.setAttribute('aria-label',index===5?'Reveal Built in Mumbai':'Next scene');
     next.textContent=index===5?'↓':'→';
     diagram.hidden = index < 3 || !context;
   }
@@ -154,10 +154,32 @@
     if(active<5)return jump(active+1);
     const story=document.querySelector('#our-story');
     if(story){
-      document.dispatchEvent(new Event('sigma:story-reveal'));
+      if(!storyUnlocked){
+        storyUnlocked=true;
+        document.querySelectorAll('[data-tour-locked]').forEach(el=>{el.hidden=false});
+        document.dispatchEvent(new Event('sigma:story-reveal'));
+        window.ScrollTrigger?.refresh(true);
+      }
       story.scrollIntoView({behavior:'instant',block:'start'});
     }
   };
+  // Keep ordinary reading scroll native; advance only when swiping beyond a chapter.
+  let swipe=null;
+  if(!inspection){
+    tour.addEventListener('touchstart',event=>{
+      swipe=null;
+      if(!compact.matches||storyUnlocked||event.touches.length!==1||event.target.closest('button,a,select,input,summary,textarea,label'))return;
+      if(tour.getBoundingClientRect().bottom>innerHeight+32)return;
+      const t=event.touches[0];swipe={x:t.clientX,y:t.clientY,scene:active};
+    },{passive:true});
+    tour.addEventListener('touchcancel',()=>{swipe=null},{passive:true});
+    tour.addEventListener('touchend',event=>{
+      const start=swipe;swipe=null;
+      if(!start||!compact.matches||storyUnlocked||start.scene!==active||active>=5||event.changedTouches.length!==1)return;
+      const end=event.changedTouches[0],dy=start.y-end.clientY,dx=Math.abs(start.x-end.clientX);
+      if(dy>65&&dy>dx*1.5)jump(active+1);
+    },{passive:true});
+  }
   setPaused(true);
   control('play').onclick = () => {
     if(paused && time>=durations[active])time=0;
