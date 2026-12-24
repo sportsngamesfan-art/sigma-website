@@ -11,13 +11,13 @@
   const [lon,lat,k]=view,c=size/2;
   ctx.clearRect(0,0,size,size);ctx.save();ctx.beginPath();ctx.arc(c,c,c-2,0,2*Math.PI);ctx.clip();
   projection.translate([c,c]).rotate([-lon,-lat]).scale((c-2)*k);
-  ctx.fillStyle='#101957';ctx.fillRect(0,0,size,size);
+  ctx.fillStyle='#102943';ctx.fillRect(0,0,size,size);
   function shape(s,color,fill=false){ctx.beginPath();path(s);if(fill){ctx.fillStyle=color;ctx.fill()}else{ctx.strokeStyle=color;ctx.lineWidth=.7;ctx.stroke()}}
-  shape(grid,'#435aa7');shape(land,'#839ade',true);shape(borders,'#3d57aa');
+  shape(grid,'#32516a');shape(land,'#8bc1de',true);shape(borders,'#497998');
   if(focus>0){ctx.setLineDash([5,5]);shape({type:'LineString',coordinates:[points[focus-1],points[focus]]},'#fff');ctx.setLineDash([])}
   const shade=ctx.createRadialGradient(.76*c,.6*c,.24*c,c,c,c);
   shade.addColorStop(0,'#ffffff16');shade.addColorStop(.78,'#03122928');shade.addColorStop(1,'#000b2999');ctx.fillStyle=shade;ctx.fillRect(0,0,size,size);
-  points.forEach((p,i)=>{if(i>focus||d3.geoDistance([lon,lat],p)>Math.PI/2)return;const [x,y]=projection(p);ctx.beginPath();ctx.arc(x,y,i===focus?7:3,0,Math.PI*2);ctx.fillStyle=i===focus?'#f2dcac':'#fff';ctx.fill();ctx.strokeStyle='#061831';ctx.lineWidth=2;ctx.stroke()});
+  points.forEach((p,i)=>{if(i>focus||d3.geoDistance([lon,lat],p)>Math.PI/2)return;const [x,y]=projection(p);ctx.beginPath();ctx.arc(x,y,i===focus?7:3,0,Math.PI*2);ctx.fillStyle=i===focus?'#ffec83':'#fff';ctx.fill();ctx.strokeStyle='#061831';ctx.lineWidth=2;ctx.stroke()});
   ctx.restore();
  }
  function update(now){

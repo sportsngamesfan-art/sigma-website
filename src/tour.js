@@ -37,7 +37,7 @@
     tour.append(rail);tour.classList.add('mobile-story');
   }
   const reveal={intake:0,turret:0,yaw:0,push:0};
-  let introTween=null;
+  let introTween=null,cycleTime=0,overviewPaused=false,manualUntil=0;
   const skip=control('skip-assembly');
   function finishReveal(){
     introTween?.kill();
@@ -47,9 +47,17 @@
     delete pin.dataset.assemblyStep;
     reveal.yaw=0;reveal.push=0;
     wake();pin.dataset.reveal='complete';
-    skip.hidden=true;
+    updateMotionControl();
   }
-  skip.onclick=finishReveal;
+  function updateMotionControl(){
+    skip.hidden=inspection||!canAnimate||active!==0||pin.classList.contains('fallback');
+    skip.textContent=overviewPaused?'Resume motion':'Pause motion';
+  }
+  skip.onclick=()=>{
+    overviewPaused=!overviewPaused;
+    if(overviewPaused&&introTween){introTween.kill();introTween=null}
+    updateMotionControl();wake();
+  };
   let loadPollen=()=>{};
   let active = -1, time = 0, paused = reduced;
   let yaw = .48, pitch = .35, zoom = 1, render = () => {};
@@ -111,12 +119,13 @@
   });
   function select(index) {
     if (index === active) return;
-    if(index>0 && introTween){
-      introTween.kill();
+    if(index>0 && canAnimate && (introTween||reveal.intake||reveal.turret)){
+      introTween?.kill();
       introTween=gsap.to(reveal,{intake:0,turret:0,yaw:0,push:0,duration:.94,ease:'sine.inOut',onComplete:finishReveal});
     }
     if(index!==0)opening(false);
     active = index;
+    cycleTime=0;delete pin.dataset.assemblyCycle;updateMotionControl();
     if(index===1||index===2)loadPollen();
     wake();
     if(control('assembly-replay') && canAnimate)control('assembly-replay').hidden=index!==0;
@@ -199,7 +208,7 @@
       ArrowDown: () => pitch = Math.max(-.55, pitch - .12),
       '+': () => magnify(1.13), '=': () => magnify(1.13), '-': () => magnify(1/1.13)
     };
-    if (keys[event.key]) { if(introTween)finishReveal(); inspecting=true; event.preventDefault(); keys[event.key](); }
+    if (keys[event.key]) { if(introTween)finishReveal(); inspecting=true;manualUntil=performance.now()+2000;event.preventDefault();keys[event.key]();wake(); }
   };
   // Pointer tracking uses actual coordinates so touch, mouse and pinch share one path.
   const fingers = new Map();
@@ -228,7 +237,7 @@
   });
   function releasePointer(event){
     fingers.delete(event.pointerId);
-    if(!fingers.size)delete canvas.dataset.drag;
+    if(!fingers.size){delete canvas.dataset.drag;manualUntil=performance.now()+1600;wake()}
   }
   for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,releasePointer);
   canvas.addEventListener('wheel',event=>{
@@ -369,9 +378,20 @@
     if(document.hidden)return;
     const dt=Math.min(.05,(now-prior)/1000);prior=now;
     if(!inView)return;
-    const orbit=!inspection&&!reduced&&active===0&&!inspecting&&!introTween;
-    if(paused && !introTween && !orbit && now>awakeUntil)return;
-    if(orbit)yaw+=dt*.19;
+    const looping=!inspection&&canAnimate&&active===0&&!overviewPaused&&!pin.classList.contains('fallback');
+    if(paused && !introTween && !looping && now>awakeUntil)return;
+    if(looping&&!introTween&&!fingers.size&&now>=manualUntil){
+      yaw+=dt*.22;
+      cycleTime=(cycleTime+dt)%10;
+      // The intake moves first. The turret follows, then seats first on return.
+      const t=cycleTime;
+      const ease=n=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,n)));
+      reveal.intake=ease((t-1)/2.0)*(1-ease((t-6.1)/2.2));
+      reveal.turret=ease((t-1.65)/2.05)*(1-ease((t-5.4)/2.2));
+      reveal.push=.12*Math.max(reveal.intake,reveal.turret);
+      const phase=t<1||t>=8.3?'assembled':t<3.7?'separating':t<5.4?'exploded':'reassembling';
+      if(pin.dataset.assemblyCycle!==phase)pin.dataset.assemblyCycle=phase;
+    }
     if(!frameId)frameId=requestAnimationFrame(frame);
     if(!paused){
       wake();
@@ -579,8 +599,7 @@
         replayReveal.hidden=active!==0;
         replayReveal.onclick=playReveal;
       }
-      if(!inspection && canAnimate && active===0 && scrollY<30 && !inspecting)playReveal();
-      else finishReveal();
+      finishReveal();
       if(inspection){
         const article=control('part1'),heading=article.querySelector('h1'),original=heading.innerHTML;
         const options=[...document.querySelectorAll('[data-isolate]')];
@@ -613,7 +632,7 @@
       let viewYaw=yaw+reveal.yaw,viewPitch=pitch,viewDistance=introTween?1.16:1.04,viewHeight=-.018;
       let cameraChapter=-1,litChapter=-1;
       let slowFrames=0,lastDraw=0,lightweight=false,restore=false;
-      let lastGap=-1;
+      let lastGap=-1,lastIntake=-1,lastTurret=-1;
       const chapterPose={distance:1.0,height:-.018};
       const labelPoint=new THREE.Vector3();
       render=(dt)=>{
@@ -672,12 +691,12 @@
           carriage.position.set(.09*Math.sin(Math.PI*progress),0,.18*(progress-.5));
           carriage.rotation.y=-.9*progress;
         }
-        if(gap!==lastGap || introTween)for(const {batch,offset,assembly} of separation){
+        if(gap!==lastGap||reveal.intake!==lastIntake||reveal.turret!==lastTurret)for(const {batch,offset,assembly} of separation){
           const progress=inspection?gap:reveal[assembly]||0;
           batch.position.set(offset[0]*progress,offset[1]*progress,offset[2]*progress);
           batch.updateMatrix();
         }
-        lastGap=gap;
+        lastGap=gap;lastIntake=reveal.intake;lastTurret=reveal.turret;
         if(callouts.hidden!==(gap>.02))callouts.hidden=gap>.02;
         pollen.visible=active===1||active===2;
         guideSurface.visible=active===2;

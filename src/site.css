@@ -16,7 +16,7 @@ h1,h2,h3{letter-spacing:-.055em;text-wrap:balance;line-height:1}
 p{color:#d6d9d6;line-height:1.5}
 small,figcaption,.team-title,.award,output{letter-spacing:.075em}
 :focus-visible{outline:3px solid #eaae32;outline-offset:3px}
-a:hover,summary:hover{color:inherit;text-decoration:underline;text-underline-offset:3px}
+a:hover,summary:hover{color:inherit}
 .pin{background:radial-gradient(ellipse at 52% 43%,#394246 0%,#23292b 48%,#191e21 85%);--sky:#c9f36a}
 .stage{isolation:isolate}
 .stage canvas{touch-action:none}
@@ -346,120 +346,23 @@ footer{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.9fr);ali
  #home.inspector .part-picker select{margin-left:8px;border-radius:12px;corner-shape:squircle}
 }
 
-/* SIGMA cobalt and champagne. The homepage opening keeps its existing stage. */
-:root{
- --night:#080d24;
- --ultramarine:#2447d9;
- --blue-ink:#0e193f;
- --raised:#192957;
- --champagne:#fff1d6;
- --parchment:#f7ebd3;
- --porcelain:var(--champagne);
- --curve:cubic-bezier(.22,1,.36,1);
-}
-body{background:var(--night);color:var(--porcelain)}
-.editorial main>section{--sky:var(--ultramarine);background:var(--parchment);color:var(--blue-ink)}
-.editorial main>section p{color:#343d61}
-.editorial main>section:is(#support,#team,#mechanisms,#history,.programs,.fieldwork,#journal,.thanks){
- background:linear-gradient(180deg,var(--parchment),var(--champagne));
-}
-.editorial main>section:is(.invitation,.join-end,.ending,.outreach,#travel,.headline:not(.invitation)){
- --sky:var(--champagne);--rule:#f1e1bd55;
- background:linear-gradient(155deg,#111b51,var(--ultramarine) 56%,#14246f);
- color:var(--porcelain);
-}
-.editorial main>section:is(.invitation,.join-end,.ending,.outreach,#travel,.headline:not(.invitation)) p{color:var(--porcelain)}
-#home .team-feature{--sky:#233c97;background:linear-gradient(180deg,var(--parchment),var(--champagne))}
-.team-feature.grain-split .grain-layer>span{background-image:url(grain.svg),linear-gradient(155deg,var(--parchment),var(--champagne))}
-.continue-path.grain-split .grain-layer>span{background-image:url(grain.svg),linear-gradient(155deg,var(--ultramarine),#131f5e)}
-.continue-path small{color:var(--champagne)}
-#travel .planet{background:radial-gradient(ellipse,#263a82,transparent 72%)}
-#travel canvas{touch-action:pan-y pinch-zoom}
-#journal .feature-note{background:var(--raised);color:var(--porcelain)}
-.cards .card{--stock:#fff7e5;border-color:#202d6a35}
-.cards .card:nth-child(even){--stock:#f5e9ce}
-.mechanism{background:var(--porcelain);border-color:#202d6a35}
-.tear:before,.tear:after{background:var(--champagne)}
-.editorial .render.grain-split .grain-layer>span{background-image:url(grain.svg),linear-gradient(145deg,#ecedfa,#ced8f7)}
-.editorial header{background:var(--night)}
-.editorial header nav{background:#172659}
-#home .pin :is(.preview-list,.nav-preview),.editorial header :is(.preview-list,.nav-preview){
- background:var(--porcelain);color:var(--blue-ink);
-}
-#home .pin .preview-list a:hover,.preview-list a:hover{background:var(--champagne);color:var(--blue-ink)}
-#home .pin :is(#callouts>*,.diagram-toggle),.journey-progress{
- background:#263c89ee;color:var(--porcelain);border-color:#dce0ff58;
-}
-:is(.card,.feature-note,.preview-list,.nav-preview,.part-picker,.cta,.inspect-link,.feature-links a,.intro-links a){
- border-radius:16px;corner-shape:squircle;
-}
+/* Layout refinements use the archive's existing palette. */
 :where(h1,h2,h3,.path-title,.footer-next a){text-wrap:balance}
 :where(p,figcaption,li){text-wrap:pretty}
-:focus-visible{outline-color:#be831f}
-:is(button,select,.cta,.inspect-link,.feature-links a){touch-action:manipulation}
-footer{
- background:linear-gradient(155deg,#18265e,var(--night) 68%);
- border-top:1px solid #f1e1bd55;
- padding-block:clamp(34px,6vw,88px);
-}
-.footer-next small,.footer-map a:is(:hover,:focus-visible){color:var(--champagne)}
+#travel canvas{touch-action:pan-y pinch-zoom}
 .footer-map a{display:inline-flex;align-items:center;min-height:44px}
-.footer-map img{flex:none}
-.footer-next>a{line-height:1.1;color:var(--porcelain)}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- :is(.footer-next>a,.cta,.inspect-link,.feature-links a){transition:transform 180ms var(--curve),background-color 180ms ease,color 180ms ease}
- :is(.footer-next>a,.cta,.inspect-link,.feature-links a):hover{transform:translateY(-2px)}
-}
-@media(prefers-reduced-motion:no-preference){
- :is(button,.cta,.inspect-link,.feature-links a):active{transform:scale(.98)}
-}
+#award-art #award-name{font-size:clamp(34px,8vw,96px);overflow-wrap:break-word}
+.award-actions{flex-wrap:wrap}
 @media(max-width:700px){
- :root{--gap:clamp(16px,5vw,24px)}
  .editorial main>section{padding-inline:var(--gap)}
- .editorial .page-title,.editorial #team .page-title,.editorial .headline :is(h1,h2){
-  font-size:clamp(40px,12vw,64px);line-height:1.04;letter-spacing:-.045em;overflow-wrap:anywhere;
- }
- .editorial .lead,.editorial .spread>*{min-width:0;max-width:100%}
- .editorial :is(.programs,.invitation,#history)>p{max-width:100%}
- .editorial .cards{row-gap:32px}
- .editorial .card{min-width:0}
- .editorial .card a{max-width:100%;white-space:normal}
  .editorial #travel .planet{height:clamp(220px,34svh,315px)}
- #home.inspector .part-picker{background:var(--raised);top:8px;backdrop-filter:none}
- #home.inspector .player{flex-wrap:wrap;justify-content:center}
- #home .alliance button{min-height:44px}
- footer{gap:18px}
+ .editorial .card a{max-width:100%;white-space:normal}
  .footer-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:0 14px;justify-items:start}
  .footer-map img{margin:0;grid-column:1/-1}
  .footer-map a[href^="mailto"]{grid-column:1/-1}
-}
-.continue-path.grain-split .grain-layer>span:first-child{
- background-image:url(grain.svg),linear-gradient(155deg,var(--ultramarine),#131f5e);
-}
-.shuffle>span,#journal .shuffle>span{color:var(--shuffle-ink,var(--blue-ink))}
-#home.inspector .pin .copy .primary{background:var(--champagne);color:var(--blue-ink)}
-#home.inspector .pin .copy article small,#home.inspector .pin .copy article em{color:var(--champagne)}
-@media(max-width:700px){
- #home.inspector .pin .copy{background:var(--night)}
-}
-
-#home.inspector .pin .copy .intro-links :is(button,a){white-space:normal}
-#home.inspector .pin .part-key [aria-pressed=true]{color:var(--night);background:var(--champagne)}
-#award-art{background:radial-gradient(ellipse at 15% 95%,var(--raised),var(--night) 80%)}
-#award-art #award-name{font-size:clamp(34px,8vw,96px);overflow-wrap:break-word}
-.award-actions{flex-wrap:wrap}
-.award-actions button[aria-pressed=true]{background:var(--champagne);color:var(--blue-ink)}
-@media(max-width:700px){
  #award-art .pane{padding:12px}
  #award-art #bars{height:clamp(105px,18svh,165px);gap:6px}
  #award-art #bars small{font-size:10px;line-height:1.15;overflow-wrap:anywhere}
- #award-art #award-name{margin-bottom:12px}
-}
-
-#home .pin .brand img{width:auto;height:auto;max-width:100%;max-height:calc(var(--bar) - 12px)}
-@media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) .scroll-tour .pin #part3 h3{font-size:clamp(22px,6.4vw,30px)}
- #home:not(.inspector) .scroll-tour .pin #part3 p{text-wrap:pretty}
 }
 
 /* Keep the instrument panel clear and let chapters carry the story. */
@@ -494,39 +397,23 @@ footer{
  #home:not(.inspector) .mobile-story .pin :is(.copy,.welcome-copy,.alliance,.right){display:none!important}
  #home:not(.inspector) .mobile-story>.mobile-chapters{
   display:block!important;padding-top:var(--sigma-phone-stage);
-  background:linear-gradient(180deg,var(--night),var(--raised) 58%,var(--night));color:var(--champagne)
+  background:#191e21;color:#f8f7f1
  }
  .mobile-chapters section{
   padding:clamp(22px,5.5vw,34px) var(--gap);min-height:clamp(182px,33svh,282px);
   scroll-margin-top:var(--sigma-phone-stage);border-top:1px solid var(--rule)
  }
  .mobile-chapters :is(h1,h2){font-size:clamp(25px,7.4vw,41px);line-height:1.05;margin:.28em 0 .42em;text-wrap:balance}
- .mobile-chapters p{color:var(--champagne);line-height:1.5;max-width:40ch;text-wrap:pretty}
- .mobile-chapters small{color:var(--champagne);font-size:12px}
+ .mobile-chapters p{color:#d5dbd7;line-height:1.5;max-width:40ch;text-wrap:pretty}
+ .mobile-chapters small{color:#c9f36a;font-size:12px}
  .mobile-chapters summary{min-height:44px;align-content:center}
- .mobile-chapters .cta{display:inline-flex;align-items:center;padding:8px 14px;background:var(--champagne);color:var(--night)}
+ .mobile-chapters .cta{display:inline-flex;align-items:center;padding:8px 14px;background:#c9f36a;color:#191e21}
  #home.inspector .pin .stage{height:clamp(215px,39svh,400px)}
  #journal .journal-gears{top:-12px;right:3%;width:34%}
 }
 .mobile-chapters #diagram:not([hidden]){display:block;width:min(100%,246px);height:auto;margin:12px 0 0;border-radius:12px;corner-shape:squircle}
 
-/* Carry SIGMA’s blue stage onto the archive build. */
-#home .pin{
- --ink:#121b54;--sky:#c9f36a;--rule:#e1eaff42;
- background:radial-gradient(ellipse at 50% 56%,#2349e9,#1235d6 52%,#0b1d93);
- color:var(--champagne)
-}
-#home .pin header{background:#0c208fc7}
-#home .pin header nav{background:#122b9e;border-color:var(--rule)}
-#home .pin .expanded nav,#home .pin header.expanded nav{background:#162777}
-#home .pin .nav-focus{background:#4165e6}
-#home .pin .poster svg{fill:var(--champagne)}
-#home .pin .copy p,#home .pin .welcome-copy p{color:#f3f4fb}
 #home .pin .brand img{width:112px;height:112px;max-width:none;max-height:none;object-fit:contain}
-#home .pin #skip-assembly{background:#102681;color:var(--champagne);border-color:var(--rule)}
 @media(max-width:700px),(max-aspect-ratio:9/8){
  #home:not(.inspector) .mobile-story .pin.welcome #skip-assembly{top:auto;bottom:8px;right:var(--gap);min-height:44px}
- #home:not(.inspector) .mobile-story>.mobile-chapters{
-  background:linear-gradient(180deg,#0b1d57,var(--raised) 58%,var(--night))
- }
 }
