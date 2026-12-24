@@ -113,7 +113,7 @@
      const gate=document.createElement('div');
      gate.className=full?'workshop viewport-reveal':'workshop';gate.setAttribute('aria-hidden','true');
      gate.innerHTML='<div>Σ</div><div>20890</div>';
-     host.append(gate);
+     (full?document.body:host).append(gate);
      const timing={duration:1200,easing:'cubic-bezier(.42,0,.2,1)',fill:'forwards'};
      const doors=[...gate.children].map((leaf,i)=>leaf.animate([
        {transform:'rotateY(0deg)',opacity:1},
@@ -127,7 +127,10 @@
        gate.remove();
        for(const anim of [...doors,pass])anim.cancel();
      }
-     pass.onfinish=clear;
+     pass.onfinish=()=>{
+       if(full)scrollTo({top:Math.round(scrollY+host.getBoundingClientRect().top),behavior:'instant'});
+       clear();
+     };
      host.addEventListener('focusin',clear);
      motion.addEventListener('change',clear);
  }
@@ -148,12 +151,26 @@
  const header=document.querySelector('header'),nav=header.querySelector('nav');
  const captions=['Meet 20890 and follow the ball','Rotate seven individual assemblies','Meet our eight students','Explore the globe, journal and awards','Compare four sponsorship options','Find your first robotics program'];
  const preview=document.createElement('div');preview.className='nav-preview';preview.setAttribute('aria-hidden','true');header.append(preview);
+ let previewLink=null;
+ function positionPreview(){
+   if(!previewLink)return;
+   const r=previewLink.getBoundingClientRect(),h=header.getBoundingClientRect();
+   const half=preview.offsetWidth/2;
+   const center=r.left+r.width/2-h.left;
+   preview.style.left=Math.max(half+8,Math.min(h.width-half-8,center))+'px';
+   preview.style.top=(r.bottom-h.top+8)+'px';
+ }
  nav.querySelectorAll('a').forEach((a,i)=>{
    a.dataset.preview=captions[i];
-   const show=()=>{preview.textContent=captions[i];preview.classList.add('visible')};
+   const show=()=>{
+     previewLink=a;preview.textContent=captions[i];
+     positionPreview();preview.classList.add('visible');
+   };
    a.addEventListener('pointerenter',show);a.addEventListener('focus',show);
  });
- function hide(){preview.classList.remove('visible')}
+ function hide(){previewLink=null;preview.classList.remove('visible')}
+ addEventListener('resize',positionPreview,{passive:true});
+ nav.addEventListener('scroll',positionPreview,{passive:true});
  nav.addEventListener('pointerleave',hide);nav.addEventListener('focusout',hide);
  header.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
  for(const card of document.querySelectorAll('.card')){
