@@ -4,6 +4,7 @@
  const map=await fetch('lib/world.json').then(r=>r.json());
  const land=topojson.feature(map,map.objects.land),borders=topojson.mesh(map,map.objects.countries,(a,b)=>a!==b);
  const grid=d3.geoGraticule10(), projection=d3.geoOrthographic().clipAngle(90).precision(.55),path=d3.geoPath(projection,ctx);
+ let globe=null;
  let previous="",size=0,focus=-1,frame=0,view=[72,19,1],drag,offset=[0,0],at=[];
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  function paint(){
@@ -23,13 +24,46 @@
    frame=0;
    const y=scrollY+innerHeight*(innerWidth<=700?.71:.5);
    let i=0;while(i+1<at.length&&y>=(at[i]+at[i+1])/2)i++;
-   if(focus!==i){focus=i;offset=[0,0];label.textContent=stops[i].querySelector('h1,h2').textContent.slice(0,-1);stops.forEach((s,j)=>s.classList.toggle('current',j===i))}
+   if(focus!==i){focus=i;offset=[0,0];label.textContent=stops[i].querySelector('h1,h2').textContent.slice(0,-1);stops.forEach((s,j)=>s.classList.toggle('current',j===i));aimGlobe()}
    const goal=points[i],dif=(goal[0]+offset[0]-view[0]+540)%360-180;
    const target=[view[0]+dif,Math.max(-80,Math.min(80,goal[1]+offset[1])),Math.max(1,goal[2]-Math.abs(dif)*.07)];
    let moving=false;
    view=view.map((v,j)=>{let d=target[j]-v;if(reduce.matches||drag||Math.abs(d)<.004)return target[j];moving=true;return v+d*.14});
-   const key=[focus,...view].join(":");if(key!==previous){paint();previous=key}if(moving)queue()
+   const key=[focus,...view].join(":");if(key!==previous&&!globe){paint();previous=key}if(moving)queue()
  }
+ function aimGlobe(){
+   if(!globe||!points[focus])return;
+   const [lng,lat,zoom]=points[focus];
+   globe.pointOfView({lat,lng,altitude:2.35/zoom},reduce.matches?0:780);
+ }
+ const warm=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)return;
+   warm.disconnect();
+   const script=document.createElement('script');
+   script.src='lib/globe.gl.min.js';
+   script.onload=()=>{
+     const host=document.createElement('div');host.id='globe-webgl';
+     host.setAttribute('aria-hidden','true');
+     canvas.after(host);
+     try{
+       const countries=topojson.feature(map,map.objects.countries).features;
+       const colors=['#f8bc67','#e78d86','#94d7bb','#a1a6f0','#83cbf2'];
+       globe=new Globe(host,{animateIn:false,rendererConfig:{alpha:true,antialias:true,powerPreference:'low-power'}})
+         .backgroundColor('#00000000').atmosphereColor('#82bfff')
+         .polygonsData(countries).polygonCapColor(d=>colors[Number(d.id||0)%colors.length])
+         .polygonSideColor(()=> '#183e58').polygonStrokeColor(()=> '#183455').polygonAltitude(.011)
+         .pointsData(points.map(([lng,lat])=>({lat,lng}))).pointColor(()=> '#fff4ac').pointRadius(.40);
+       globe.globeMaterial().color.set('#255788');
+       globe.controls().enableZoom=false;
+       globe.renderer().setPixelRatio(Math.min(devicePixelRatio,1.5));
+       function resize(){globe.width(host.clientWidth).height(host.clientHeight)}
+       canvas.hidden=true;resize();new ResizeObserver(resize).observe(host);aimGlobe();
+       new IntersectionObserver(([e])=>e.isIntersecting?globe.resumeAnimation():globe.pauseAnimation()).observe(host);
+     }catch{globe?.pauseAnimation();globe=null;host.remove();canvas.hidden=false;measure()}
+   };
+   document.head.append(script);
+ },{rootMargin:'180px'});
+ warm.observe(canvas);
  function queue(){if(!frame)frame=requestAnimationFrame(update)}
  function measure(){
   previous="";const w=canvas.clientWidth;size=Math.min(1080,Math.round(w*devicePixelRatio));canvas.height=canvas.width=size;projection.clipExtent([[0,0],[size,size]]);

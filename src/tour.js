@@ -16,7 +16,6 @@
     ? new Lenis({autoRaf:false,smoothWheel:false,syncTouch:false}) : null;
   const reveal={intake:0,turret:0,yaw:0,push:0};
   let introTween=null;
-  const skip=control('skip-assembly');
   function finishReveal(){
     introTween?.kill();
     introTween=null;
@@ -25,9 +24,7 @@
     delete pin.dataset.assemblyStep;
     reveal.yaw=0;reveal.push=0;
     wake();pin.dataset.reveal='complete';
-    skip.hidden=true;
   }
-  skip.onclick=finishReveal;
   let loadPollen=()=>{};
   let active = -1, time = 0, paused = reduced;
   let yaw = .48, pitch = .35, zoom = 1, render = () => {};
@@ -126,7 +123,7 @@
     control('back').disabled = index === 0;
     const next=control('next');
     next.setAttribute('aria-label',index===5?'Follow our journey':'Next scene');
-    next.textContent=index===5?'Journey ↗':'→';
+    next.textContent=index===5?'Journey':'→';
     diagram.hidden = index < 3 || !context;
   }
   function jump(index) {
@@ -529,7 +526,6 @@
         reveal.yaw=-.53;reveal.push=.10;
         pin.dataset.reveal='playing';
         pin.dataset.assemblyStep='intake';
-        skip.hidden=false;
         introTween=gsap.timeline({onComplete:finishReveal})
           .to(reveal,{intake:0,duration:2.35,ease:'sine.inOut'},.55)
           .call(()=>pin.dataset.assemblyStep='turret',[],2.95)

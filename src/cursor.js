@@ -11,6 +11,16 @@
    const el=document.elementFromPoint(x,y);
    if(!el||!fine.matches){hide();return}
    dot.style.transform='translate3d('+x+'px,'+y+'px,0)';
+   let color=[25,30,33];
+   for(let surface=el;surface;surface=surface.parentElement){
+     const style=getComputedStyle(surface);
+     const match=(style.backgroundImage.match(/rgba?\([^)]+\)/)?.[0]||style.backgroundColor).match(/[\d.]+/g)?.map(Number);
+     if(match&&match.length>=3&&match[3]!==0){color=match;break}
+   }
+   const [r,g,b]=color;
+   dot.style.setProperty('--pointer-color',.2126*r+.7152*g+.0722*b>145?'#16337a':b>r*1.25?'#ffdb88':'#83ceff');
+   root.style.setProperty('--grain-x',x+'px');
+   root.style.setProperty('--grain-y',y+'px');
    root.classList.add('blue-pointer');
  }
  function queue(){if(visible&&!frame)frame=requestAnimationFrame(paint)}
