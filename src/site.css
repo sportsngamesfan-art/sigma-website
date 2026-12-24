@@ -471,7 +471,9 @@ header .brand{isolation:auto}
 /* Remove near-black background without dimming saturated logo colours. */
 header .brand img,footer img{mix-blend-mode:normal;mask-image:none;filter:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cfilter%20id%3D%22clear%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%221%200%200%200%200%200%201%200%200%200%200%200%201%200%200%204%204%204%200%20-0.16%22%2F%3E%3C%2Ffilter%3E%3C%2Fsvg%3E#clear");background:transparent}
 
-#home:not(.inspector) .welcome .poster{z-index:2;pointer-events:none}
+#home:not(.inspector) .welcome .poster{z-index:0;pointer-events:none}
 #home:not(.inspector) .welcome .poster svg text:first-child{font-family:Arial, sans-serif;font-weight:900;letter-spacing:0;stroke:none}
 #home:not(.inspector) .welcome .poster svg{top:12%}
 @media(max-width:700px),(max-aspect-ratio:9/8){#home:not(.inspector) .welcome .poster svg{top:4%}}
+
+@media(max-width:700px){#home .pin:has(header.expanded){overflow:visible;z-index:60}header.expanded{isolation:isolate;z-index:100!important}header.expanded nav{position:absolute;top:100%;left:0;right:0;bottom:auto;height:auto;max-height:calc(100dvh - var(--bar));overflow-y:auto;z-index:101}header.expanded::after{display:none}}
