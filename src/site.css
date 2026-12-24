@@ -450,3 +450,13 @@ footer img{width:clamp(180px,22vw,270px);height:clamp(130px,17vw,210px);max-heig
  #home:not(.inspector) .pin .controls .player button{padding-inline:4px}
  #home:not(.inspector) .pin .controls .zoom{justify-content:center}
 }
+
+/* Align roster with the actual photo, not the heading above it. */
+#team{row-gap:clamp(18px,2.4vw,32px)}
+#team>.team-photo{border:0;padding:0}
+#team>.team-photo .team-placeholder{margin:0}
+@media(min-width:1001px){
+ #team>.team-heading{grid-column:1/-1;grid-row:1}
+ #team>.team-photo{grid-column:1;grid-row:2;align-self:center}
+ #team>ul{grid-column:2;grid-row:2;align-self:center}
+}

@@ -410,7 +410,7 @@
         let parent=rig;
         if(/^drive_(swyft|wheel|6708|683|bearing|m3|roller)/.test(name)){
           parent=wheels[(position.x<0?2:0)+(position.z>0?1:0)];
-        }else if(/^intake_(tread|yellow|lime|wheel|intake)/.test(name))parent=intake;
+        }else if(/^intake_(?:tread|yellow|lime|wheel|intake[ _-]*shaft)/.test(name))parent=intake;
         else if(/^shooter_(lime|drum)/.test(name))parent=launcher;
         else if(/^(shooter|turret)_/.test(name) && !fixedTurret)parent=turret;
         const shooterCover=position.z>0 && /^shooter_(round|upper|lower|bearing|axle|cheek)/.test(name);
