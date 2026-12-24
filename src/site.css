@@ -640,26 +640,26 @@ body::after{opacity:.36}
  .continue-path span{font-size:clamp(25px,7vw,38px)}
 }
 
-/* Printed grain across every page, independent of pointer position. */
+/* Grain on every page, blended into surfaces instead of greying out colours. */
 body::after,html.blue-pointer body::after{
   position:fixed;inset:0;z-index:99990;pointer-events:none;
   background:url(grain.svg) repeat;background-size:140px 140px;
-  opacity:.9;mask-image:none;-webkit-mask-image:none;
+  opacity:.75;mix-blend-mode:soft-light;filter:grayscale(1);
+  mask-image:none;-webkit-mask-image:none;
 }
-/* One viewport-wide cursor light, not clipped by individual sections. */
+/* The small native-feeling dot is exact; its separate, soft halo eases behind it. */
 body .heat-map .heat-light{display:none!important}
+.sigma-pointer::before{inset:-3px;width:6px;height:6px;box-shadow:0 0 0 1px #fff9}
 @media(any-pointer:fine) and (forced-colors:none) and (prefers-reduced-motion:no-preference){
-  .blue-pointer .sigma-pointer::after{
-    content:'';position:absolute;left:-260px;top:-260px;
-    width:520px;height:520px;border-radius:50%;pointer-events:none;
-    background-image:url(grain.svg),
-      radial-gradient(circle,#ffe994b0 0%,#ef8c6b85 14%,#db5a9680 31%,#8e5ae660 48%,#4d80ef36 62%,transparent 73%);
-    background-size:140px 140px,100% 100%;
-    mask-image:radial-gradient(circle,#000 12%,#000c 38%,transparent 71%);
-    -webkit-mask-image:radial-gradient(circle,#000 12%,#000c 38%,transparent 71%);
-    z-index:0;opacity:.9;
+  body::before{
+    content:'';position:fixed;left:-110px;top:-110px;
+    width:220px;height:220px;pointer-events:none;z-index:99989;
+    background:radial-gradient(circle,#ffe7a045 0%,#f5ad9f30 23%,#b99aff22 44%,#7895ed10 59%,transparent 72%);
+    transform:translate3d(var(--grain-x,50vw),var(--grain-y,50vh),0);
+    transition:transform 85ms cubic-bezier(.2,.75,.2,1),opacity 150ms ease;
+    will-change:transform;opacity:0;
   }
-  .sigma-pointer::before{z-index:1}
+  html.blue-pointer body::before{opacity:1}
 }
 /* Warm, printed journal and awards; reserve blue/lime for robot navigation. */
 #journal .feature-note{background:var(--ink);color:var(--paper);border-color:var(--gold)}
@@ -675,3 +675,18 @@ body .heat-map .heat-light{display:none!important}
 #history .award-actions button:disabled{opacity:.45}
 #journal :focus-visible,#history :focus-visible{outline-color:var(--ink)}
 #journal .feature-note:focus-visible{outline-color:var(--paper)}
+
+/* Pure original lime for primary actions; secondary controls stay neutral. */
+:root{--action:#C9F36A;--action-ink:#191E21}
+body :is(.primary,#enter-tour,#replay,.cta),
+#home:not(.inspector) .welcome-copy button#enter-tour,
+#home:not(.inspector) .pin .copy .controls #replay,
+#home:not(.inspector) .pin[data-scene="5"] #next,
+.card a,.editorial main>section :is(.feature-links a,.cta,.inspect-link),
+.team-feature .feature-links a{background:#C9F36A;color:#191E21}
+body :is(.primary,#enter-tour,#replay,.cta):hover:not(:disabled),
+#home:not(.inspector) .welcome-copy button#enter-tour:hover,
+#home:not(.inspector) .pin .copy .controls #replay:hover,
+#home:not(.inspector) .pin[data-scene="5"] #next:hover,
+.card a:hover,.editorial main>section :is(.feature-links a,.cta,.inspect-link):hover,
+.team-feature .feature-links a:hover{background:#D8FA93;color:#191E21}
