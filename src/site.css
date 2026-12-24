@@ -460,3 +460,8 @@ footer img{width:clamp(180px,22vw,270px);height:clamp(130px,17vw,210px);max-heig
  #team>.team-photo{grid-column:1;grid-row:2;align-self:center}
  #team>ul{grid-column:2;grid-row:2;align-self:center}
 }
+
+/* Blend black artwork into the header/footer rather than a visible image tile. */
+header .brand{mix-blend-mode:screen;background:transparent}
+header .brand img{mix-blend-mode:normal;background:transparent;filter:contrast(1.06)}
+footer img{mix-blend-mode:screen;background:transparent;filter:contrast(1.06)}

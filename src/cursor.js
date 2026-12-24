@@ -105,13 +105,11 @@
 (()=>{
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  if(motion.matches || !window.IntersectionObserver || !Element.prototype.animate)return;
- const observer=new IntersectionObserver(entries=>{
-   for(const entry of entries){
-     if(!entry.isIntersecting)continue;
-     const host=entry.target,full=host.id==='our-story';
-     if(full&&entry.intersectionRatio<.45)continue;
-     observer.unobserve(host);
-     if(motion.matches||host.matches(':focus-within')||(!full&&entry.boundingClientRect.top<0))continue;
+ const played=new WeakSet();
+ function reveal(host){
+     if(!host||played.has(host)||motion.matches||host.matches(':focus-within'))return;
+     played.add(host);observer.unobserve(host);
+     const full=host.id==='our-story';
      const gate=document.createElement('div');
      gate.className=full?'workshop viewport-reveal':'workshop';gate.setAttribute('aria-hidden','true');
      gate.innerHTML='<div>Σ</div><div>20890</div>';
@@ -132,9 +130,18 @@
      pass.onfinish=clear;
      host.addEventListener('focusin',clear);
      motion.addEventListener('change',clear);
+ }
+ const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+     if(!entry.isIntersecting)continue;
+     const full=entry.target.id==='our-story';
+     if(full&&entry.intersectionRatio<.45)continue;
+     if(!full&&entry.boundingClientRect.top<0){observer.unobserve(entry.target);continue}
+     reveal(entry.target);
    }
- },{rootMargin:'0px 0px 0px 0px',threshold:[0,.45]});
+ },{threshold:[0,.45]});
  document.querySelectorAll('#our-story,#journal .cover').forEach(el=>observer.observe(el));
+ document.addEventListener('sigma:story-reveal',()=>reveal(document.querySelector('#our-story')));
 })();
 
 (()=>{

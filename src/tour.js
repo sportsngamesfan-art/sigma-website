@@ -152,7 +152,11 @@
   control('back').onclick = () => jump(active - 1);
   control('next').onclick = () => {
     if(active<5)return jump(active+1);
-    document.querySelector('#our-story')?.scrollIntoView({behavior:'smooth',block:'start'});
+    const story=document.querySelector('#our-story');
+    if(story){
+      document.dispatchEvent(new Event('sigma:story-reveal'));
+      story.scrollIntoView({behavior:'instant',block:'start'});
+    }
   };
   setPaused(true);
   control('play').onclick = () => {
