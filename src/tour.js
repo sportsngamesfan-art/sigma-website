@@ -127,9 +127,9 @@
     diagram.hidden = index < 3 || !context;
   }
   function jump(index) {
-    if(compact.matches)opening(false);
+    opening(false);
     select(index);
-    const top=tour.offsetTop+index*pin.offsetHeight;
+    const top=tour.offsetTop+(index+1)*pin.offsetHeight;
     if(smooth)smooth.scrollTo(top,{immediate:true,force:true});
     else scrollTo({top,behavior:'instant'});
   }
@@ -140,9 +140,9 @@
     ['Overview','Intake','Flywheels','Mecanum drive','Pinpoint','Limelight'].forEach((name,i)=>chooser.add(new Option(name,String(i))));
     chooser.addEventListener('change',()=>jump(Number(chooser.value)));
     nav.append(label,chooser);
-    control('enter-tour').onclick=()=>{jump(1);control('play').focus({preventScroll:true})};
+    control('enter-tour').onclick=()=>{finishReveal();jump(0);control('begin')?.focus({preventScroll:true})};
     control('explore-robot').onclick=()=>{
-      finishReveal();opening(false);
+      finishReveal();jump(0);
       wake();canvas.focus({preventScroll:true});
     };
   }
@@ -288,8 +288,8 @@
   const requested = Number(new URLSearchParams(location.search).get('scene'));
   if(!inspection && Number.isInteger(requested) && requested>=1 && requested<=6){
     select(requested-1);
-    if(compact.matches)opening(false);
-    scrollTo(0,(requested-1)*pin.offsetHeight);
+    opening(false);
+    scrollTo(0,requested*pin.offsetHeight);
     // Restore explicit scene links after the browser and ScrollTrigger finish startup.
     addEventListener('pageshow', event=>{
       if(!event.persisted && performance.getEntriesByType('navigation')[0]?.type==='navigate')
@@ -300,18 +300,18 @@
     if(inspection)return;
     const progress=Math.max(0,-tour.getBoundingClientRect().top/pin.offsetHeight);
     const step=Math.round(progress);
-    if(step===0 && active>0)opening(true);
+    opening(step===0);
     if(pin.classList.contains('welcome') && !reduced){
       const amount=Math.min(1,progress*2);
       pin.style.setProperty('--leave',amount);
     }
-    select(Math.max(0,Math.min(articles.length-1,step)));
+    select(Math.max(0,Math.min(articles.length-1,step-1)));
   }
   if(!inspection && window.gsap && window.ScrollTrigger){
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.create({trigger:tour,start:'top top',end:'bottom bottom',onUpdate:syncScene,onRefresh:syncScene});
   }
-  compact.addEventListener('change',()=>{if(!inspection)requestAnimationFrame(()=>jump(Math.max(0,active)));});
+  compact.addEventListener('change',()=>{if(!inspection)requestAnimationFrame(()=>{if(pin.classList.contains('welcome'))scrollTo({top:tour.offsetTop,behavior:'instant'});else jump(Math.max(0,active))});});
   let prior=0,lastDiagram='',inView=true;
   let width=canvas.clientWidth,height=canvas.clientHeight;
   new ResizeObserver(()=>{

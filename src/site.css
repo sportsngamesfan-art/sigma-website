@@ -539,7 +539,7 @@ body :is(.primary,#enter-tour,#replay,.cta):hover:not(:disabled),#home:not(.insp
  #home:not(.inspector) .pin:not(.welcome) .copy .controls{left:var(--gap);right:auto;transform:none;align-items:flex-start;justify-content:flex-start}
 }
 @media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) #tour{height:600svh}
+ #home:not(.inspector) #tour{height:700svh}
  #home:not(.inspector) .pin{position:sticky;top:0;height:100svh;min-height:100svh;max-height:100svh;grid-template-rows:var(--bar) minmax(0,1fr) auto;align-items:stretch}
  #home:not(.inspector) .pin.welcome{grid-template-rows:var(--bar) minmax(0,1fr) auto}
  #home:not(.inspector) .pin.welcome .stage{height:100%;min-height:0}
@@ -560,9 +560,9 @@ body :is(.primary,#enter-tour,#replay,.cta):hover:not(:disabled),#home:not(.insp
 /* Four-colour brand system: SIGMA blue, pollen green, charcoal and paper. */
 :root{--cobalt:#0077BE;--action:#C9F36A;--action-ink:#191E21;--ink:#191E21;--paper:#F8F7F1;--cream:var(--paper);--sky:var(--action)}
 #home:not(.inspector) .pin{--scene-deep:var(--cobalt);--scene-light:var(--cobalt);--sky:var(--action);background:var(--cobalt);color:var(--paper)}
-#home:not(.inspector) .pin:is([data-scene="2"],[data-scene="4"]){--scene-deep:var(--ink);--scene-light:var(--ink);background:var(--ink)}
+#home:not(.inspector) .pin:is([data-scene="2"],[data-scene="4"]){--scene-deep:var(--cobalt);--scene-light:var(--cobalt);background:var(--cobalt)}
 #home:not(.inspector) .pin:is([data-scene="1"],[data-scene="3"],[data-scene="5"]){--scene-deep:var(--cobalt);--scene-light:var(--cobalt);background:var(--cobalt)}
-#home:not(.inspector) .welcome .poster svg{fill:var(--action)}
+#home:not(.inspector) .welcome .poster svg{fill:var(--paper)}
 #home:not(.inspector) .welcome .poster svg text{stroke:none;filter:drop-shadow(0 3px 0 #191e2145)}
 #home:not(.inspector) .welcome-copy h1,#home:not(.inspector) .welcome-copy p,#home:not(.inspector) .copy p{color:var(--paper)}
 #home:not(.inspector) .welcome-copy small,#home:not(.inspector) .copy article small,#home:not(.inspector) .copy h1 em{color:var(--action)}
@@ -602,3 +602,16 @@ body .heat-map .heat-light{background:radial-gradient(circle 180px at var(--heat
 .pool span{background:var(--action);color:var(--ink);box-shadow:0 10px 36px #191e2140}
 body.editorial>header{background:var(--ink)}
 body :focus-visible{outline-color:var(--action)}
+
+/* One extra scroll chapter gives the overview its own stop. Keep blue continuous. */
+#home:not(.inspector) #tour{height:700svh}
+#home:not(.inspector) .pin[data-scene]{--scene-deep:var(--cobalt);--scene-light:var(--cobalt);background:radial-gradient(ellipse at 52% 45%,var(--cobalt) 35%,color-mix(in srgb,var(--cobalt) 88%,var(--ink)) 100%);transition:background-color .35s ease}
+#home:not(.inspector) .welcome .poster svg{fill:var(--paper)}
+#home:not(.inspector) .welcome .poster svg text{filter:drop-shadow(0 3px 0 #191e2138)}
+@font-face{font-family:Manrope;src:url(lib/manrope-regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(lib/manrope-bold.woff) format("woff");font-weight:700;font-display:swap}
+body{font-family:Manrope,"Helvetica Neue",Arial,sans-serif}
+body :is(button,select,input,summary,textarea){font-family:Manrope,"Helvetica Neue",Arial,sans-serif}
+body :is(h1,h2,h3){font-family:Space,Manrope,Arial,sans-serif}
+body :is(h1,h2)>i,#home .copy h1 em{font-family:Pen,Georgia,serif}
+@media(prefers-reduced-motion:reduce){#home:not(.inspector) .pin[data-scene]{transition:none}}
