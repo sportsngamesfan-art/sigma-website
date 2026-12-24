@@ -417,3 +417,26 @@ footer{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.9fr);ali
 @media(max-width:700px),(max-aspect-ratio:9/8){
  #home:not(.inspector) .mobile-story .pin.welcome #skip-assembly{top:auto;bottom:8px;right:var(--gap);min-height:44px}
 }
+
+/* Frosted navigation uses the archive’s warm paper colour. */
+header.expanded>nav,header>.preview-list,header>.nav-preview{
+ color:#191e21;
+ background:#f8f7f1;
+ border:1px solid #ffffffa8;
+ border-radius:18px;
+ corner-shape:squircle;
+ box-shadow:0 15px 38px #111b2940,inset 0 1px 0 #ffffffbf;
+}
+@supports(backdrop-filter:blur(12px)){
+ header.expanded>nav,header>.preview-list,header>.nav-preview{
+  background:#f8f7f1d6;
+  backdrop-filter:blur(16px) saturate(1.18);
+ }
+}
+header.expanded>nav a,header>.preview-list a{border-radius:12px;corner-shape:squircle}
+header.expanded>nav a:is(:hover,:focus-visible),header>.preview-list a:is(:hover,:focus-visible){background:#fff8;color:#191e21}
+header.expanded>nav a:after,header>.preview-list span{color:#46514b}
+@media(max-width:700px){
+ header.expanded>nav{padding:7px;max-height:calc(100svh - var(--bar) - 12px)}
+ #home:not(.inspector) .mobile-story>.pin:has(header.expanded){overflow:visible}
+}
