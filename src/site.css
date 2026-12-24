@@ -615,3 +615,11 @@ body :is(button,select,input,summary,textarea){font-family:Manrope,"Helvetica Ne
 body :is(h1,h2,h3){font-family:Space,Manrope,Arial,sans-serif}
 body :is(h1,h2)>i,#home .copy h1 em{font-family:Pen,Georgia,serif}
 @media(prefers-reduced-motion:reduce){#home:not(.inspector) .pin[data-scene]{transition:none}}
+
+/* Restore SIGMA's original five brand colours; keep each robot chapter consistently blue. */
+:root{--gold:#EEC05D}
+#home:not(.inspector) .pin>header{background:var(--ink)}
+#home:not(.inspector) .pin>header.expanded nav{background:var(--ink)}
+#our-story.team-feature,#journal,.editorial main>.fieldwork{background:var(--gold);color:var(--ink);--sky:var(--ink);--rule:#191e2140}
+#our-story :is(small,figcaption),#journal :is(small,figcaption),.editorial main>.fieldwork :is(small,figcaption){color:var(--ink)}
+#our-story h2 i,#journal :is(h1,h2)>i,.editorial main>.fieldwork :is(h1,h2)>i{color:var(--ink)}
