@@ -509,3 +509,24 @@ footer{
  #journal .journal-gears{top:-12px;right:3%;width:34%}
 }
 .mobile-chapters #diagram:not([hidden]){display:block;width:min(100%,246px);height:auto;margin:12px 0 0;border-radius:12px;corner-shape:squircle}
+
+/* Carry SIGMA’s blue stage onto the archive build. */
+#home .pin{
+ --ink:#121b54;--sky:#c9f36a;--rule:#e1eaff42;
+ background:radial-gradient(ellipse at 50% 56%,#2349e9,#1235d6 52%,#0b1d93);
+ color:var(--champagne)
+}
+#home .pin header{background:#0c208fc7}
+#home .pin header nav{background:#122b9e;border-color:var(--rule)}
+#home .pin .expanded nav,#home .pin header.expanded nav{background:#162777}
+#home .pin .nav-focus{background:#4165e6}
+#home .pin .poster svg{fill:var(--champagne)}
+#home .pin .copy p,#home .pin .welcome-copy p{color:#f3f4fb}
+#home .pin .brand img{width:112px;height:112px;max-width:none;max-height:none;object-fit:contain}
+#home .pin #skip-assembly{background:#102681;color:var(--champagne);border-color:var(--rule)}
+@media(max-width:700px),(max-aspect-ratio:9/8){
+ #home:not(.inspector) .mobile-story .pin.welcome #skip-assembly{top:auto;bottom:8px;right:var(--gap);min-height:44px}
+ #home:not(.inspector) .mobile-story>.mobile-chapters{
+  background:linear-gradient(180deg,#0b1d57,var(--raised) 58%,var(--night))
+ }
+}
