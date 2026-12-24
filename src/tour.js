@@ -61,7 +61,7 @@
   if(explode)explode.onclick=()=>separate(explode.textContent==='Explode');
   const actions=['Replay','Intake','Shoot','Drive','Track','Aim'];
   function run(){time=0;setPaused(false);wake()}
-  direction.onchange=()=>{time=0;setPaused(reduced);wake()};
+  direction.onchange=()=>{time=0;diagram.setAttribute('aria-label','Mecanum drive top view: '+direction.value);setPaused(reduced);wake()};
   const callouts=control('callouts');
   const annotations=[
     [['Intake',[.19,.09,.12]],['Flywheel',[.012,.38,.015]],['Mecanum drive',[-.14,.052,.19]]],
@@ -125,6 +125,7 @@
     next.setAttribute('aria-label',index===5?'Scroll down to more content':'Next scene');
     next.textContent=index===5?'↓':'→';
     diagram.hidden = index < 3 || !context;
+    if(!diagram.hidden)diagram.setAttribute('aria-label',index===3?'Mecanum drive top view: '+direction.value:index===4?'Pinpoint estimated robot position':'Simulated Limelight camera view');
   }
   function jump(index) {
     if(compact.matches)opening(false);
@@ -219,7 +220,7 @@
   },{passive:false});
 
   const driveCommands=[[1,0,0],[0,1,0],[.7,.7,0],[0,0,1]];
-  const moves = [[0,-1,0,'Forward'],[1,0,0,'Sideways'],[.7,-.7,0,'Diagonal'],[0,0,1,'Turn']];
+  const moves = [[0,-1,0,'Forward'],[1,0,0,'Strafe'],[.7,-.7,0,'Diagonal'],[0,0,1,'Turn']];
   function sketch() {
     if (!context || active < 3) return;
     const c=context,w=245,h=154;
@@ -248,6 +249,13 @@
     const x = active===3 ? 109+dx*47*phase : 44+Math.min(1,time/5.8)*149;
     const y = active===3 ? 90+dy*31*phase : 105-39*Math.sin((x-44)/149*Math.PI);
     const heading = active===3 ? turn*phase*2 : (x-44)/149*.9;
+    if(active===3){
+      c.save();c.strokeStyle='#7891aa';c.setLineDash([4,3]);
+      c.strokeRect(95,78,28,24);
+      if(!turn){c.beginPath();c.moveTo(109,90);c.lineTo(109+dx*47,90+dy*31);c.stroke();}
+      else{c.beginPath();c.arc(109,90,24,-Math.PI/2,Math.PI*.7);c.stroke();}
+      c.restore();
+    }
     c.save(); c.translate(x,y); c.rotate(heading); c.strokeStyle='#174fc4';c.lineWidth=2;
     c.strokeRect(-14,-12,28,24);c.beginPath();c.moveTo(0,0);c.lineTo(0,-20);c.stroke();c.restore();
     if(active===3){

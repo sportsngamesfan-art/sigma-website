@@ -4,8 +4,8 @@
    rest of the site uses paper, cobalt, ochre and a muted terracotta. */
 :root{--ink:#191e21;--paper:#f8f7f1;--sky:#c9f36a;--rule:#ffffff30;--gap:clamp(20px,5vw,76px);--bar:74px;--cobalt:#0077BE;--cream:#f4f1e6;--rust:#b23d29;--gold:#eec05d}
 html{scroll-padding-top:12px}
-body{background:#191e21;color:#f8f7f1}
-header{background:#191e21}
+body{background:#222b30;color:#f8f7f1}
+header{background:#273135}
 header,footer{padding-inline:var(--gap)}
 nav{background:#292e30;border-color:#ffffff30}
 .nav-focus{background:#454c48}
@@ -17,7 +17,7 @@ p{color:#d6d9d6;line-height:1.5}
 small,figcaption,.team-title,.award,output{letter-spacing:.075em}
 :focus-visible{outline:3px solid #eaae32;outline-offset:3px}
 a:hover,summary:hover{color:inherit}
-.pin{background:radial-gradient(ellipse at 52% 43%,#394246 0%,#23292b 48%,#191e21 85%);--sky:#c9f36a}
+.pin{background:radial-gradient(ellipse at 52% 43%,#536169 0%,#344148 50%,#222b30 87%);--sky:#c9f36a}
 .stage{isolation:isolate}
 .stage canvas{touch-action:none}
 .welcome .stage canvas{touch-action:pan-y}
@@ -134,7 +134,7 @@ footer a{overflow-wrap:anywhere}
  #home .pin{position:relative;top:auto;height:auto;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;align-items:start;overflow:hidden}
  #home .pin header{grid-area:1/1;min-width:0}
  #home .pin:not(.welcome) .stage{grid-area:2/1;height:clamp(240px,42svh,460px);margin:0;min-width:0}
- #home .pin:not(.welcome) .copy{grid-area:4/1;align-self:stretch;max-height:none;overflow:visible;display:flex;flex-direction:column;min-height:0;padding:18px var(--gap) max(22px,env(safe-area-inset-bottom));text-align:left;gap:14px;background:#242b2c;border-top:1px solid #ffffff18}
+ #home .pin:not(.welcome) .copy{grid-area:4/1;align-self:stretch;max-height:none;overflow:visible;display:flex;flex-direction:column;min-height:0;padding:18px var(--gap) max(22px,env(safe-area-inset-bottom));text-align:left;gap:14px;background:#303b40;border-top:1px solid #ffffff18}
  #home .pin .copy article{overflow:visible;max-height:none;padding:0;flex:none}
  #home .pin .copy :is(h1,h3){font-size:clamp(30px,8vw,44px);line-height:1.05;margin:7px 0 10px}
  #home .pin .copy p{font-size:15px;line-height:1.47;margin:0 0 12px;max-width:58ch}
@@ -187,7 +187,7 @@ footer a{overflow-wrap:anywhere}
 }
 @media(max-width:700px){
  header{padding-inline:16px}
- .expanded nav{background:#242b2c;border-radius:7px;left:12px;right:12px}
+ .expanded nav{background:#303b40;border-radius:7px;left:12px;right:12px}
  .menu-toggle{border-radius:6px;font-size:14px;min-width:85px}
  section:not(#tour,#travel),main>details{padding:44px var(--gap)}
  .spread{grid-template-columns:minmax(0,1fr);gap:18px}
@@ -230,7 +230,7 @@ footer a{overflow-wrap:anywhere}
 }
 @media(max-width:700px),(max-aspect-ratio:9/8){
  #home .pin:not(.welcome) .copy{grid-area:3/1}
- #home .pin .right{grid-area:4/1;padding:12px var(--gap) 22px;background:#242b2c}
+ #home .pin .right{grid-area:4/1;padding:12px var(--gap) 22px;background:#303b40}
  #home .pin .copy article details p{margin-top:5px}
  #home .pin .controls .zoom:empty{display:none}
  #home:not(.inspector) .pin.fallback:not(.welcome) .controls{display:flex!important;flex-direction:column;gap:10px}
@@ -317,7 +317,7 @@ body::after{
  }
 }
 .sigma-pointer:before{background:var(--pointer-color,#83ceff)}
-body.editorial>header{position:sticky;top:0;z-index:20;background:#191e21e8;backdrop-filter:blur(14px)}
+body.editorial>header{position:sticky;top:0;z-index:20;background:#273135f2;backdrop-filter:blur(14px)}
 body.editorial>header::after,.pin>header::after{
  content:'';position:absolute;inset:100% 0 auto;height:26px;pointer-events:none;
  background:linear-gradient(#191e21aa,transparent);backdrop-filter:blur(5px);
@@ -391,10 +391,10 @@ body.editorial>header::after,.pin>header::after{
 #journal .gear-spin{transform-origin:0 0;animation:gear-turn 24s linear infinite}
 #journal .gear-spin.small{animation:gear-turn 12s linear infinite reverse}
 @keyframes gear-turn{to{transform:rotate(360deg)}}
-footer{isolation:isolate;min-height:190px;padding-top:44px;border-top:0;background:#152b3d}
+footer{isolation:isolate;min-height:190px;padding-top:44px;border-top:0;background:#20384a}
 @media(max-width:700px),(max-aspect-ratio:9/8){
  #home:not(.inspector) .pin[data-scene="5"] .right{grid-area:3/1;padding:4px var(--gap) 12px;justify-self:center;width:min(100%,320px)}
- #home:not(.inspector) .pin[data-scene="5"] .copy{grid-area:4/1;padding:18px var(--gap) 22px;background:#242b2c}
+ #home:not(.inspector) .pin[data-scene="5"] .copy{grid-area:4/1;padding:18px var(--gap) 22px;background:#303b40}
  #home:not(.inspector) .pin[data-scene="5"] .copy .controls{position:static}
  #journal .cover svg{width:36%;max-width:180px}
  footer{padding-top:42px;min-height:0}
@@ -479,3 +479,62 @@ body>.workshop.viewport-reveal{position:fixed;inset:0;width:100%;max-width:none;
 body:has(>.workshop.viewport-reveal){overflow:visible}
 /* Fine white keyline, preserving the original blue wordmark. */
 #home .welcome .poster svg text{stroke:#fff;stroke-width:1.8;paint-order:stroke fill}
+
+/* Hero wordmark: wider proportions, a brighter SIGMA blue, and a restrained keyline. */
+#home .welcome .poster svg{
+ fill:url(#sigma-wordmark-fill);font-family:"Arial Black",Arial,sans-serif;
+ font-size:270px;font-weight:900;
+}
+#home .welcome .poster svg text{
+ stroke:#fff;stroke-width:1.8;stroke-linejoin:round;paint-order:stroke fill;
+ filter:drop-shadow(0 2px 0 #0b4d7a) drop-shadow(0 5px 0 #102c4966) drop-shadow(0 9px 9px #102c4950)
+}
+@media(min-width:701px) and (min-aspect-ratio:9/8){
+ #home:not(.inspector) .welcome .stage{inset:18% 9% 25%}
+}
+@media(max-width:700px),(max-aspect-ratio:9/8){
+ #home:not(.inspector) .pin.welcome .stage{top:clamp(5px,1.2svh,12px)}
+}
+
+/* Match the Limelight panel's scale and placement for the mecanum top view. */
+#home:not(.inspector) .pin[data-scene="3"] .right{
+ grid-area:2/3;align-self:center;justify-self:stretch;width:auto;min-height:0;
+ max-height:none;background:transparent;padding:0 16px 0 0;z-index:3;overflow:visible
+}
+#home:not(.inspector) .pin[data-scene="3"] .right #diagram{
+ display:block;width:100%;height:auto;max-width:320px;margin-inline:auto;border-radius:8px;opacity:.96
+}
+#home:not(.inspector) .pin.fallback[data-scene="3"] .controls{display:flex!important}
+@media(max-width:700px),(max-aspect-ratio:9/8){
+ #home:not(.inspector) .pin[data-scene="3"] .right{
+  grid-area:3/1;padding:4px var(--gap) 12px;justify-self:center;width:min(100%,320px)
+ }
+ #home:not(.inspector) .pin[data-scene="3"] .copy{grid-area:4/1}
+}
+
+/* Continuous-corner controls where supported; rounded-rectangle fallback elsewhere. */
+body :is(button,select,.cta,.inspect-link,.intro-links a,.feature-links a,.card a,.hotspot,.rail a,.part-key a),#callouts button{
+ border-radius:12px;
+ transition:translate .22s cubic-bezier(.2,.75,.25,1),background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease
+}
+@supports(corner-shape:squircle){
+ body :is(button,select,.cta,.inspect-link,.intro-links a,.feature-links a,.card a,.hotspot,.rail a,.part-key a),#callouts button{
+  border-radius:19px;corner-shape:squircle
+ }
+}
+@media(hover:hover) and (pointer:fine){
+ body :is(button,select,.cta,.inspect-link,.intro-links a,.feature-links a,.card a,.hotspot,.rail a,.part-key a):not(:disabled):hover{
+  translate:0 -3px;background-color:#0077BE!important;color:#fff!important;
+  border-color:#ffffff75;box-shadow:0 5px 12px #1427352b
+ }
+ body :is(.primary,#enter-tour,#replay,.cta,.card a,.inspect-link,.feature-links a):not(:disabled):hover{
+  background-color:#d9fa92!important;color:#191e21!important
+ }
+ body button[data-side=blue]:not(:disabled):hover{background-color:#528afa!important;color:#fff!important}
+ body button[data-side=red]:not(:disabled):hover{background-color:#d34d44!important;color:#fff!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body :is(button,select,.cta,.inspect-link,.intro-links a,.feature-links a,.card a,.hotspot,.rail a,.part-key a){
+  transition:none!important;translate:none!important
+ }
+}
