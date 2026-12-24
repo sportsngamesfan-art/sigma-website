@@ -462,6 +462,6 @@ footer img{width:clamp(180px,22vw,270px);height:clamp(130px,17vw,210px);max-heig
 }
 
 /* Blend black artwork into the header/footer rather than a visible image tile. */
-header .brand{mix-blend-mode:screen;background:transparent}
-header .brand img{mix-blend-mode:normal;background:transparent;filter:contrast(1.06)}
+header .brand{mix-blend-mode:normal;background:transparent}
+header .brand img{mix-blend-mode:normal;background:transparent;filter:none;mask-image:url("sigma-logo.webp");mask-mode:luminance;mask-size:contain;mask-position:center;mask-repeat:no-repeat}
 footer img{mix-blend-mode:screen;background:transparent;filter:contrast(1.06)}
