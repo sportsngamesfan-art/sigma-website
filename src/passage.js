@@ -10,7 +10,7 @@
  let visible=false,broken=false,unavailable=false,drawFrame=0,animationHost,glassScene,glassCamera,glassMaterial;
  const random=()=>((seed=seed*16807%2147483647)/2147483647);
  function ready(){
-   return setup??=Promise.all([load('lib/three.min.js'),load('lib/gsap.min.js'),fetch('glass.json').then(r=>{if(!r.ok)throw new Error('Glass geometry unavailable');return r.json()})]).then(([, ,cells])=>{
+   return setup??=Promise.all([window.THREE||load('lib/three.min.js'),window.gsap||load('lib/gsap.min.js'),fetch('glass.json').then(r=>{if(!r.ok)throw new Error('Glass geometry unavailable');return r.json()})]).then(([, ,cells])=>{
      renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
      renderer.domElement.className='passage';renderer.domElement.setAttribute('aria-hidden','true');
      renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();showFallback()});
@@ -58,7 +58,7 @@
          float bevel=1.-smoothstep(2.,25.,-distance);
          float rim=exp(-pow((-distance-2.4)/1.65,2.));
          float innerRim=exp(-pow((-distance-9.5)/4.3,2.));
-         vec2 warped=point-norm*pow(bevel,1.8)*27.*pixel;
+         vec2 warped=point-norm*pow(bevel,1.8)*34.*pixel;
          vec2 sampleUv=(warped-artBox.xy)/artBox.zw;
          vec2 inside=step(vec2(0.),sampleUv)*step(sampleUv,vec2(1.));
          vec4 award=texture2D(art,clamp(sampleUv,0.,1.));
@@ -68,7 +68,7 @@
          float shine=clamp(.52+dot(norm,vec2(-.3,.38)),.18,.95);
          vec3 light=mix(glass,vec3(.73,.86,1.),clamp(rim*shine+innerRim*.30,0.,1.));
          float mask=1.-smoothstep(-.65,.65,distance);
-         float tint=(.044+.62*bevel+.31*rim)*mask;
+         float tint=(.075+.72*bevel+.35*rim)*mask;
          float alpha=award.a+(1.-award.a)*tint;
          gl_FragColor=vec4((award.rgb*award.a+light*tint*(1.-award.a))/max(alpha,.001),alpha);
        }

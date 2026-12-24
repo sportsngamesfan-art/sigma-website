@@ -305,101 +305,6 @@ footer a{overflow-wrap:anywhere}
  #home:not(.inspector) .pin.fallback #player .scene-nav{width:100%}
 }
 
-/* Interaction polish — preserve the editorial layout and its existing palette. */
-a:hover,summary:hover{text-decoration:none}
-@media(hover:hover) and (pointer:fine){
- footer a:hover,.award:hover,.onward:hover,#journal .edition a:hover,main details a:hover{
-   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;
- }
- .feature-links a,.intro-links a,.cta,.inspect-link,.card a{transition:background .24s ease,color .24s ease,box-shadow .24s ease}
- .feature-links a:hover,.intro-links a:hover,.cta:hover,.inspect-link:hover,.card a:hover{box-shadow:0 4px 0 #0002}
-}
-.continue-path small,.continue-path>span,.feature-note b{transition:transform .4s cubic-bezier(.2,.75,.25,1),letter-spacing .4s ease}
-.continue-path small{letter-spacing:.075em}
-.continue-path:is(:hover,:focus-visible) small{letter-spacing:.15em}
-.continue-path:is(:hover,:focus-visible)>span{transform:translateX(-9px)}
-.feature-note b{text-decoration:none}
-.feature-note:is(:hover,:focus-visible) b{transform:translateX(6px)}
-
-/* A single oversized gradient moves as one surface: absolutely no panel seam. */
-.grain-split .grain-layer{inset:0;background:var(--grain-base);overflow:hidden}
-.grain-split .grain-layer>span:first-child{
- inset:-8%;width:auto;height:auto;background-color:var(--grain-base);
- background-image:url(grain.svg),radial-gradient(ellipse at 75% 40%,var(--grain-reveal),transparent 75%);
- background-size:140px 140px,125% 125%;background-position:0 0,50% 50%;
- transition:transform .65s cubic-bezier(.22,.7,.2,1),background-position .65s cubic-bezier(.22,.7,.2,1);
-}
-.grain-split .grain-layer>span:last-child:not(:first-child){display:none}
-.continue-path.grain-split .grain-layer>span:first-child{
- background-image:url(grain.svg),linear-gradient(120deg,#1e48b6 0%,#5036a5 54%,#9d3266 100%);
- background-size:140px 140px,125% 125%;background-position:0 0,50% 50%;
-}
-.team-feature.grain-split .grain-layer>span:first-child{
- background-image:url(grain.svg),linear-gradient(120deg,#f0ca78 0%,#e6bb65 54%,#e9a97d 100%);
- background-size:140px 140px,125% 125%;background-position:0 0,50% 50%;
-}
-.grain-split:is(.grain-open,:focus-within) .grain-layer>span:first-child{transform:scale(1.06);background-position:0 0,78% 50%}
-@media(hover:hover) and (pointer:fine){
- .grain-split:hover .grain-layer>span:first-child{transform:scale(1.06);background-position:0 0,78% 50%}
-}
-/* Sticky frosted navigation and a feathered top edge as content passes under it. */
-.editorial>header{position:sticky;top:0;z-index:20}
-header{transition:background-color .25s ease}
-.has-scrolled header{background:rgba(25,30,33,.82);-webkit-backdrop-filter:blur(13px);backdrop-filter:blur(13px)}
-.editorial{scroll-padding-top:calc(var(--bar) + 12px)}
-html:has(body.editorial){scroll-padding-top:calc(var(--bar) + 12px)}
-.page-edge{position:fixed;inset:0 0 auto;height:42px;z-index:9;opacity:0;pointer-events:none;
- -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
- -webkit-mask-image:linear-gradient(#000 0%,transparent 100%);mask-image:linear-gradient(#000 0%,transparent 100%);
- transition:opacity .26s ease}
-.editorial .page-edge{top:var(--bar)}
-.has-scrolled .editorial .page-edge,.past-tour #home:not(.inspector) .page-edge{opacity:1}
-.welcome .poster,.welcome .welcome-copy{filter:blur(calc(5px * var(--leave,0)));transition:opacity .14s linear,transform .18s ease-out,filter .18s ease-out}
-.diagram-toggle{display:none}
-
-/* Full-viewport native portrait tour, without hijacking the finger's scroll. */
-@media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) #tour.scroll-tour{height:600svh;overflow:visible}
- #home:not(.inspector) .scroll-tour .pin{
-   position:sticky;top:0;height:100svh;min-height:0;padding-bottom:0;
-   grid-template-rows:var(--bar) minmax(95px,1fr) minmax(0,auto);overflow:hidden;align-items:stretch;
- }
- #home:not(.inspector) .scroll-tour .pin.welcome{grid-template-rows:var(--bar) minmax(115px,1fr) auto}
- #home:not(.inspector) .scroll-tour .pin .stage{grid-area:2/1;height:100%;min-height:0;align-self:stretch;margin:0}
- #home:not(.inspector) .scroll-tour .pin .stage canvas{touch-action:pan-y pinch-zoom}
- #home:not(.inspector) .scroll-tour .pin.welcome .poster{inset:var(--bar) 0 auto;height:calc(100% - var(--bar));opacity:calc(1 - var(--leave,0));transform:translateY(calc(-6svh * var(--leave,0)))}
- #home:not(.inspector) .scroll-tour .pin.welcome .poster svg{top:12%;height:25%}
- #home:not(.inspector) .scroll-tour .pin.welcome .welcome-copy{padding:8px var(--gap) max(24px,env(safe-area-inset-bottom));gap:9px;opacity:calc(1 - .55 * var(--leave,0))}
- #home:not(.inspector) .scroll-tour .pin.welcome .welcome-copy h1{font-size:clamp(36px,10.5vw,66px)}
- #home:not(.inspector) .scroll-tour .pin.welcome .welcome-copy p{font-size:clamp(14px,2.2svh,17px)}
- #home:not(.inspector) .scroll-tour .pin:not(.welcome) .copy{
-   grid-area:3/1;max-height:62svh;overflow:visible;min-height:0;padding:10px var(--gap) max(12px,env(safe-area-inset-bottom));gap:8px;align-self:end;
- }
- #home:not(.inspector) .scroll-tour .pin .copy article{flex:1 1 auto;min-height:0;max-height:29svh;overflow:auto;scrollbar-width:thin;overscroll-behavior:auto}
- #home:not(.inspector) .scroll-tour .pin .copy :is(h1,h3){font-size:clamp(26px,7vw,39px);margin:4px 0 6px}
- #home:not(.inspector) .scroll-tour .pin .copy p{font-size:clamp(13px,1.9svh,15px);line-height:1.34;margin:0 0 5px}
- #home:not(.inspector) .scroll-tour .pin .copy summary{min-height:36px}
- #home:not(.inspector) .scroll-tour .pin .copy .controls{gap:6px}
- #home:not(.inspector) .scroll-tour .pin .scene-nav{padding-top:0}
- #home:not(.inspector) .scroll-tour .pin .scene-nav select{min-height:44px}
- #home:not(.inspector) .scroll-tour .pin .right{
-   grid-area:2/1;align-self:end;justify-self:end;padding:0;margin:0 8px 15px 0;width:min(34vw,150px);max-height:100%;background:transparent;z-index:6;position:relative;pointer-events:auto;
- }
- #home:not(.inspector) .scroll-tour .pin .right.diagram-expanded{width:min(82vw,320px);z-index:7}
- #home:not(.inspector) .scroll-tour .pin #diagram{width:100%;max-height:30svh;object-fit:contain}
- #home:not(.inspector) .scroll-tour .pin .diagram-toggle{display:grid;place-items:center;position:absolute;right:0;bottom:0;width:44px;height:44px;padding:0;background:#191e21db;font-size:20px;border-radius:7px}
- #home:not(.inspector) .scroll-tour .pin:not(.welcome) .stage canvas{inset:35px 0 17px;height:calc(100% - 52px)}
- #home:not(.inspector) .scroll-tour .pin .gesture-hint{bottom:0;font-size:10px;text-align:left;padding-left:var(--gap)}
- #home:not(.inspector) .scroll-tour .pin .alliance{top:calc(var(--bar) + 3px)}
- #home:not(.inspector) .scroll-tour .pin .alliance button{min-height:34px;padding:4px 10px}
-}
-@media(max-width:700px) and (max-height:640px){
- #home:not(.inspector) .scroll-tour .pin .copy article{max-height:25svh}
- #home:not(.inspector) .scroll-tour .pin .copy small{font-size:10px}
- #home:not(.inspector) .scroll-tour .pin .copy summary{min-height:30px}
- #home:not(.inspector) .scroll-tour .pin .copy{padding-top:6px;gap:5px}
- #home:not(.inspector) .scroll-tour .pin.welcome .welcome-copy{gap:6px;padding-bottom:12px}
-}
 /* Living journal: real links remain in their original reading order. */
 #journal .journal-gears{display:block;width:100%;padding:0;background:none;border:0;min-height:0;position:relative;cursor:pointer;transition:transform .35s ease}
 #journal .journal-gears svg{display:block;position:static;width:100%;height:auto;pointer-events:none}
@@ -413,157 +318,6 @@ html:has(body.editorial){scroll-padding-top:calc(var(--bar) + 12px)}
  #journal .journal-gears{position:absolute;top:-26px;right:0;width:38%}
  #journal #journal-title{position:relative;z-index:1;pointer-events:none}
 }
-@media(prefers-reduced-motion:reduce){
- .grain-split .grain-layer>span,.page-edge,.continue-path small,.continue-path>span,.journal-gears,#journal .story *,#journal .feature-note *{transition:none!important}
- .grain-split .grain-layer>span:first-child,.continue-path>span,.journal-gears,#journal .story *,#journal .feature-note h3{transform:none!important}
- .welcome .poster,.welcome .welcome-copy{filter:none}
-}
-@media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) .scroll-tour .pin:not([data-scene="0"]) #skip-assembly{display:none!important}
-}
-
-/* A confident editorial sign-off: bold Space Grotesk and a clean drawn arrow. */
-.continue-path .path-title{
- display:inline-flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2.3vw,35px);
- font-family:Space,"Helvetica Neue",Arial,sans-serif;font-weight:700;
- font-size:clamp(32px,4.65vw,82px);line-height:.99;letter-spacing:-.055em;
- text-wrap:balance;min-width:0;color:#fff;
-}
-.continue-path small{font-weight:600;color:#f2edff}
-.continue-path .path-arrow{
- position:relative;display:block;flex:0 0 .72em;width:.72em;height:.72em;
- font:inherit;letter-spacing:0;line-height:1;
- transition:transform .35s cubic-bezier(.2,.75,.25,1);
-}
-.continue-path .path-arrow::before,.continue-path .path-arrow::after{
- content:"";position:absolute;display:block;box-sizing:border-box;
-}
-.continue-path .path-arrow::before{
- width:116%;height:clamp(2px,.045em,4px);background:currentColor;border-radius:2px;
- left:-8%;top:50%;transform:translateY(-50%) rotate(-45deg);
-}
-.continue-path .path-arrow::after{
- top:0;right:0;width:59%;height:59%;
- border-top:clamp(2px,.045em,4px) solid currentColor;border-right:clamp(2px,.045em,4px) solid currentColor;
-}
-.continue-path:is(:hover,:focus-visible) .path-arrow{transform:translate(5px,-5px)}
-@media(max-width:700px){
- .continue-path{display:grid;grid-template-columns:minmax(0,1fr);gap:17px;padding:30px var(--gap) 34px}
- .continue-path .path-title{justify-content:space-between;text-align:left;font-size:clamp(31px,8.4vw,54px);gap:12px}
- .continue-path:is(:hover,:focus-visible)>.path-title{transform:none}
-}
-@media(prefers-reduced-motion:reduce){
- .continue-path .path-arrow{transition:none;transform:none!important}
-}
-
-/* SIGMA electric-cobalt palette. The cream wordmark and lime controls
-   echo the original BIOBUZZ introduction, with editorial colors retained. */
-:root{
- --sigma-blue:#1132d0;--sigma-electric:#2449ed;--sigma-deep:#0a1d9d;
- --sigma-ink:#101b70;--sigma-cream:#f9f6e8;--sigma-lime:#c9f36a;
-}
-#home .pin{
- --sky:var(--sigma-lime);--ink:#121b54;--rule:#e1eaff42;
- background:radial-gradient(ellipse at 50% 57%,#2149eb 0%,#1235dc 45%,#0a219f 81%,#091988 100%);
- color:var(--sigma-cream);
-}
-#home .pin header{background:transparent}
-.has-scrolled #home .pin header{background:#0b229ebd}
-#home .pin header nav{background:#102897b8;border-color:#b7cbff3d}
-#home .pin .nav-focus{background:#4165e6}
-#home .pin .expanded nav,#home .pin header.expanded nav{background:#112880f5}
-#home .pin .nav-preview,#home .pin .preview-list{background:#0c2189}
-#home .pin .preview-list a:is(:hover,:focus-visible){background:#2547b9}
-#home .pin .brand{mix-blend-mode:screen}
-#home .pin .poster svg{fill:var(--sigma-cream)}
-#home .pin .poster svg text{
- stroke:#fff8e8;stroke-width:1;filter:drop-shadow(2px 4px 0 #091c984d);
-}
-#home .pin .welcome-copy h1{color:var(--sigma-cream);-webkit-text-stroke:0;text-shadow:none}
-#home .pin .copy h1 em{-webkit-text-stroke:.3px #edffc3;text-shadow:1px 1px 0 #0b219e85}
-#home .pin .copy p,#home .pin .welcome-copy p{color:#f3f4fb}
-#home .pin .copy details,#home .pin .copy details p{color:#dce8ff}
-#home .pin .welcome-copy small,#home .pin .copy article small{color:#d8f78d}
-#home .pin .stage canvas{filter:drop-shadow(0 0 1px #f4f6ff88) drop-shadow(0 16px 15px #07136588)}
-#home .pin .alliance{background:#0d228abf;border-color:#c9d5ff50}
-#home .pin .alliance button[data-side=blue][aria-pressed=true]{background:#4168f1;color:white}
-#home .pin #callouts>*{background:#102477ef;border-color:#beccff66}
-#home .pin #skip-assembly{background:#0d218ebf;border-color:#ccd8ff50}
-#home .pin .gesture-hint{color:#e0e9ff}
-#home .pin .heat-light{
- background:radial-gradient(circle 140px at var(--heat-x,50%) var(--heat-y,50%),#9daeff32,transparent 90%),
- radial-gradient(circle 280px at var(--heat-x,50%) var(--heat-y,50%),#807bff34 10%,#7d9aff24 44%,transparent 100%);
-}
-#home .pin .copy .intro-links a,#home .pin #explore-robot{border-color:#92adff80;background:#1b36be57;color:#fff}
-#home .pin .copy .intro-links a:hover,#home .pin #explore-robot:hover{background:#ffffff23}
-#home .pin :is(#enter-tour,#begin,#replay){color:#121d53}
-#home .pin .controls select{background:#112790;color:#fff;border-color:#a9bfff56}
-#home .pin .part-key [aria-pressed=true]{background:#d9ecff27;color:#e9ffb1}
-#home .pin .viewer-status{color:#e1eaff}
-@media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) .scroll-tour .pin:not(.welcome) .copy{
-   background:linear-gradient(180deg,#102cb8,#102486);
-   border-top:1px solid #a5baff45;
- }
- #home .pin .controls #direction,#home .pin .scene-nav select{background:#10247c;color:#fff}
- #home .pin .diagram-toggle{background:#10247ce8}
- #home .pin .copy .controls .player button:not(#replay){border-color:#c0ceff55}
-}
-
-/* Repeat cobalt where it gives the story rhythm; retain the purple "Up next"
-   banners, cream reading surfaces, ochre journal and warm closing sections. */
-.editorial header .nav-focus{background:#293eb6}
-.editorial main>.outreach,.editorial main>.invitation,.editorial main>.join-end{
- --sky:#d7f591;--rule:#ecf1ff50;color:var(--sigma-cream);
- background-color:var(--sigma-blue);
- background-image:url(grain.svg),radial-gradient(ellipse at 76% 12%,#677cfb8c,transparent 55%),linear-gradient(124deg,#102da8 2%,#1538d3 52%,#10299e 100%);
-}
-.editorial main>:is(.outreach,.invitation,.join-end) p{color:#f1f4ff}
-.editorial main>#travel{
- --sky:#c9f36a;color:var(--sigma-cream);
- background:linear-gradient(145deg,#0c2083,#102a9e 45%,#101d64);
-}
-#travel .planet{background:radial-gradient(ellipse at center,#203cae,#101e75 72%)}
-#travel p{color:#e9eeff}
-.editorial main>section :is(.feature-links a,.inspect-link,.cta),.team-feature .feature-links a{
- background:#1738c1;color:#fff;border-color:transparent;
-}
-.editorial main>section :is(.feature-links a,.inspect-link,.cta):hover,.team-feature .feature-links a:hover{background:#102a96;color:#fff}
-.editorial main>:is(.outreach,.invitation,.join-end,.ending) :is(.feature-links a,.inspect-link,.cta){
- background:var(--sigma-cream);color:#102573;
-}
-.editorial main>:is(.outreach,.invitation,.join-end,.ending) :is(.feature-links a,.inspect-link,.cta):hover{
- background:var(--sigma-lime);color:#102573;
-}
-.mechanism:nth-child(3n+3) .render{background:#d6e2ff}
-.mechanism:nth-child(3n+3) .render.grain-split{--grain-base:#d6e2ff;--grain-reveal:#9db8f4}
-/* Give the original dark-backed logo a cobalt backdrop to screen against. */
-#home .pin header{background:linear-gradient(90deg,#0b1d96,#112bc0 50%,#0b1d96)}
-#home .pin .brand{mix-blend-mode:normal}
-.has-scrolled #home .pin header{background:#0b229ebd}
-/* The scroll-pinned walkthrough must also work with reduced motion enabled. */
-#home:not(.inspector) #tour.scroll-tour .pin{position:sticky;top:0}
-
-/* Keep every letter of SIGMA legible: separate the wordmark from the model's
-   silhouette, while retaining the centered robot and full-viewport intro. */
-@media(min-width:701px) and (min-aspect-ratio:9/8){
- #home:not(.inspector) .pin.welcome .poster svg{
-   top:calc(var(--bar) + 30px);height:23.5%;width:92%;left:4%;
- }
- #home:not(.inspector) .pin.welcome .stage{inset:30% 9% 27%}
- #home:not(.inspector) .pin.welcome #skip-assembly{top:auto;bottom:7px;right:4%}
- #home:not(.inspector) .pin.welcome .welcome-copy small{top:calc(var(--bar) + 8px)}
-}
-@media(max-width:700px),(max-aspect-ratio:9/8){
- #home:not(.inspector) .scroll-tour .pin.welcome .poster svg{
-   top:2%;height:15.5%;width:96%;left:2%;
- }
- #home:not(.inspector) .scroll-tour .pin.welcome .stage canvas{
-   top:clamp(42px,9svh,86px);height:calc(100% - clamp(42px,9svh,86px));
- }
- #home:not(.inspector) .scroll-tour .pin.welcome #skip-assembly{top:auto;bottom:8px;right:var(--gap)}
-}
-
 /* Page-specific footer navigation, in the existing editorial palette. */
 footer{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.9fr);align-items:center;gap:24px 5vw;min-height:190px;padding-block:30px;background:#191e21}
 .footer-next{display:grid;gap:9px;align-content:center}
@@ -707,3 +461,51 @@ footer{
  #home:not(.inspector) .scroll-tour .pin #part3 h3{font-size:clamp(22px,6.4vw,30px)}
  #home:not(.inspector) .scroll-tour .pin #part3 p{text-wrap:pretty}
 }
+
+/* Keep the instrument panel clear and let chapters carry the story. */
+:root{--sigma-radius:15px;--sigma-phone-stage:clamp(230px,46svh,368px)}
+:is(button,select,.cta,.inspect-link,.feature-links a,.intro-links a,.card a){
+ border-radius:var(--sigma-radius);corner-shape:squircle
+}
+#home:not(.inspector) .controls,#home.inspector .controls :is(.player,.scrubber),.diagram-toggle,.mobile-chapters{display:none!important}
+#home .pin .brand img{width:auto;height:auto;max-width:100%;max-height:calc(var(--bar) - 12px)}
+#home .pin .poster svg{font:900 286px Arial}
+@media(max-width:700px),(max-aspect-ratio:9/8){
+ #home:not(.inspector) #tour.mobile-story{
+  display:grid;grid-template-columns:minmax(0,1fr);height:auto;overflow:clip
+ }
+ #home:not(.inspector) .mobile-story>.pin,
+ #home:not(.inspector) .mobile-story>.mobile-chapters{grid-area:1/1;min-width:0}
+ #home:not(.inspector) .mobile-story>.pin{
+  position:sticky;top:0;z-index:3;align-self:start;height:var(--sigma-phone-stage);
+  display:grid;grid-template-rows:var(--bar) minmax(0,1fr);isolation:isolate;overflow:clip
+ }
+ #home:not(.inspector) .mobile-story .pin header{grid-area:1/1;z-index:10}
+ #home:not(.inspector) .mobile-story .pin .stage{
+  grid-area:2/1;position:relative;inset:auto;margin:0;height:100%;align-self:stretch
+ }
+ #home:not(.inspector) .mobile-story .pin .stage canvas{
+  inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom
+ }
+ #home:not(.inspector) .mobile-story .pin.welcome .poster{inset:var(--bar) 0 0;height:auto;z-index:0}
+ #home:not(.inspector) .mobile-story .pin.welcome .poster svg{top:3%;left:6%;width:88%;height:32%}
+ #home:not(.inspector) .mobile-story .pin.welcome .stage canvas{top:15%;height:85%}
+ #home:not(.inspector) .mobile-story .pin .gesture-hint{bottom:4px;font-size:10px}
+ #home:not(.inspector) .mobile-story .pin :is(.copy,.welcome-copy,.alliance,.right){display:none!important}
+ #home:not(.inspector) .mobile-story>.mobile-chapters{
+  display:block!important;padding-top:var(--sigma-phone-stage);
+  background:linear-gradient(180deg,var(--night),var(--raised) 58%,var(--night));color:var(--champagne)
+ }
+ .mobile-chapters section{
+  padding:clamp(22px,5.5vw,34px) var(--gap);min-height:clamp(182px,33svh,282px);
+  scroll-margin-top:var(--sigma-phone-stage);border-top:1px solid var(--rule)
+ }
+ .mobile-chapters :is(h1,h2){font-size:clamp(25px,7.4vw,41px);line-height:1.05;margin:.28em 0 .42em;text-wrap:balance}
+ .mobile-chapters p{color:var(--champagne);line-height:1.5;max-width:40ch;text-wrap:pretty}
+ .mobile-chapters small{color:var(--champagne);font-size:12px}
+ .mobile-chapters summary{min-height:44px;align-content:center}
+ .mobile-chapters .cta{display:inline-flex;align-items:center;padding:8px 14px;background:var(--champagne);color:var(--night)}
+ #home.inspector .pin .stage{height:clamp(215px,39svh,400px)}
+ #journal .journal-gears{top:-12px;right:3%;width:34%}
+}
+.mobile-chapters #diagram:not([hidden]){display:block;width:min(100%,246px);height:auto;margin:12px 0 0;border-radius:12px;corner-shape:squircle}

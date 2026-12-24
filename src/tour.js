@@ -2,6 +2,7 @@
   const canvas = document.querySelector('.stage canvas');
   const diagram = document.querySelector('#diagram');
   const context = diagram.getContext('2d');
+  const diagramHome=diagram.parentElement;
   diagram.width=366; diagram.height=226;
   const articles = [...document.querySelectorAll('#tour article')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,8 +11,31 @@
   const pin = tour.querySelector('.pin');
   const inspection = document.body.classList.contains('inspector');
   const compact = matchMedia('(max-width:700px), (max-aspect-ratio:9/8)');
-  if(!inspection)tour.classList.add('scroll-tour');
   const canAnimate = !reduced && !!window.gsap;
+  const chapters=[];
+  if(!inspection){
+    const rail=document.createElement('div');
+    rail.className='mobile-chapters';
+    articles.forEach((article,index)=>{
+      const chapter=document.createElement('section');
+      if(index===0){
+        const intro=pin.querySelector('.welcome-copy');
+        chapter.append(...[...intro.children].slice(0,3).map(el=>el.cloneNode(true)));
+        const start=document.createElement('a');
+        start.href='#mobile-chapter-1';start.className='cta';start.textContent='Follow the ball ↓';
+        chapter.append(start);
+      }else{
+        const heading=document.createElement('h2');
+        heading.textContent=article.querySelector('h3').textContent;
+        chapter.append(article.querySelector('small').cloneNode(true),heading,article.querySelector('p').cloneNode(true));
+        const notes=article.querySelector('details');
+        if(notes)chapter.append(notes.cloneNode(true));
+      }
+      chapter.id='mobile-chapter-'+index;
+      rail.append(chapter);chapters.push(chapter);
+    });
+    tour.append(rail);tour.classList.add('mobile-story');
+  }
   const reveal={intake:0,turret:0,yaw:0,push:0};
   let introTween=null;
   const skip=control('skip-assembly');
@@ -56,7 +80,6 @@
     spread.amount=time/durations[0];
     const apply=()=>{time=spread.amount*durations[0];wake()};
     explode.textContent=open?'Reassemble':'Explode';
-    explode.setAttribute('aria-pressed',String(open));
     if(canAnimate)gsap.to(spread,{amount:+open,duration:1.15,ease:'power2.inOut',onUpdate:apply});
     else {spread.amount=+open;apply()}
   }
@@ -89,7 +112,6 @@
   function select(index) {
     if (index === active) return;
     if(index>0 && introTween){
-      skip.hidden=true;
       introTween.kill();
       introTween=gsap.to(reveal,{intake:0,turret:0,yaw:0,push:0,duration:.94,ease:'sine.inOut',onComplete:finishReveal});
     }
@@ -99,12 +121,11 @@
     wake();
     if(control('assembly-replay') && canAnimate)control('assembly-replay').hidden=index!==0;
     inspecting = false;
-    articles.forEach((article,i) => {article.hidden = i !== index;if(i===index)article.scrollTop=0});
-    const enlarged=pin.querySelector('.diagram-toggle[aria-expanded=true]');if(enlarged)enlarged.click();
+    articles.forEach((article,i) => article.hidden = i !== index);
     pin.dataset.scene=index;
     if(control('chapter-select'))control('chapter-select').value=String(index);
-    if(canAnimate && index>0 && !compact.matches){
-      articles[index].animate([{opacity:.72,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'});
+    if(canAnimate && index>0&&!compact.matches){
+      articles[index].animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
     }
     time = 0;
     control('replay').textContent=actions[index];
@@ -115,7 +136,7 @@
       const element=document.createElement(index===0?'button':'span');
       if(index===0){
         element.className='hotspot';
-        element.onclick=()=>{jump([1,2,3][i]);control('play').focus({preventScroll:true})};
+        element.onclick=()=>{jump([1,2,3][i]);canvas.focus({preventScroll:true})};
         element.setAttribute('aria-label','Explore '+label);
       }
       element.textContent=label;
@@ -129,12 +150,14 @@
     next.setAttribute('aria-label',index===5?'Follow our journey':'Next scene');
     next.textContent=index===5?'Journey ↗':'→';
     diagram.hidden = index < 3 || !context;
+    placeDiagram(index);
   }
   function jump(index) {
     if(compact.matches)opening(false);
     select(index);
-    const top=tour.offsetTop+index*sceneDistance();
-    scrollTo({top,behavior:'instant'});
+    if(compact.matches){chapters[index].scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});return;}
+    const top=tour.offsetTop+index*pin.offsetHeight;
+    scrollTo({top,behavior:reduced?'instant':'smooth'});
   }
   if(!inspection){
     const nav=document.querySelector('.scene-nav');
@@ -143,20 +166,10 @@
     ['Overview','Intake','Flywheels','Mecanum drive','Pinpoint','Limelight'].forEach((name,i)=>chooser.add(new Option(name,String(i))));
     chooser.addEventListener('change',()=>jump(Number(chooser.value)));
     nav.append(label,chooser);
-    control('enter-tour').onclick=()=>{jump(1);control('play').focus({preventScroll:true})};
+    control('enter-tour').onclick=()=>{jump(1);canvas.focus({preventScroll:true})};
     control('explore-robot').onclick=()=>{
       finishReveal();opening(false);
       wake();canvas.focus({preventScroll:true});
-    };
-  }
-  if(!inspection){
-    const right=diagram.parentElement, enlarge=document.createElement('button');
-    enlarge.className='diagram-toggle';enlarge.type='button';enlarge.textContent='+';
-    enlarge.setAttribute('aria-label','Enlarge diagram');enlarge.setAttribute('aria-expanded','false');
-    right.append(enlarge);
-    enlarge.onclick=()=>{
-      const expanded=right.classList.toggle('diagram-expanded');
-      enlarge.setAttribute('aria-expanded',String(expanded));enlarge.setAttribute('aria-label',expanded?'Minimize diagram':'Enlarge diagram');enlarge.textContent=expanded?'−':'+';
     };
   }
   const begin=control('begin');
@@ -192,9 +205,9 @@
   const fingers = new Map();
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   canvas.addEventListener('pointerdown',event=>{
-    if(event.pointerType==='touch' && !inspection && pin.classList.contains('welcome'))return;
     if(event.pointerType==='mouse' && event.button!==0)return;
-    if(event.pointerType!=='touch'||inspection||!compact.matches){if(introTween)finishReveal();inspecting=true;wake()}
+    if(introTween)finishReveal();
+    inspecting=true; wake();
     fingers.set(event.pointerId,{x:event.clientX,y:event.clientY});
     canvas.setPointerCapture(event.pointerId);
     canvas.dataset.drag='1';
@@ -208,10 +221,8 @@
       const oldDistance=distance(previous,other);
       if(oldDistance>5)magnify(distance(current,other)/oldDistance);
     }else if(fingers.size===1){
-      const dx=current.x-previous.x,dy=current.y-previous.y;
-      if(event.pointerType==='touch'&&!inspection&&compact.matches){
-        if(Math.abs(dx)>Math.abs(dy)){inspecting=true;yaw+=dx*.012}
-      }else{yaw+=dx*.012;pitch=Math.max(-.55,Math.min(1.2,pitch+dy*.009))}
+      yaw+=(current.x-previous.x)*.012;
+      if(event.pointerType!=='touch'||inspection)pitch=Math.max(-.55,Math.min(1.2,pitch+(current.y-previous.y)*.009));
     }
     fingers.set(event.pointerId,current);wake();
   });
@@ -221,7 +232,7 @@
   }
   for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,releasePointer);
   canvas.addEventListener('wheel',event=>{
-    if(document.activeElement!==canvas || event.ctrlKey || (!inspection && compact.matches))return;
+    if(!inspection||document.activeElement!==canvas||event.ctrlKey)return;
     event.preventDefault();event.stopPropagation();inspecting=true;
     const pixels=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?innerHeight:1);
     magnify(Math.exp(-Math.max(-120,Math.min(120,pixels))*.0013));wake();
@@ -298,18 +309,25 @@
   const requested = Number(new URLSearchParams(location.search).get('scene'));
   if(!inspection && Number.isInteger(requested) && requested>=1 && requested<=6){
     select(requested-1);
-    if(compact.matches)opening(false);
-    scrollTo(0,tour.offsetTop+(requested-1)*sceneDistance());
+    if(compact.matches)opening(false);else scrollTo(0,(requested-1)*pin.offsetHeight);
     // Restore explicit scene links after the browser and ScrollTrigger finish startup.
     addEventListener('pageshow', event=>{
       if(!event.persisted && performance.getEntriesByType('navigation')[0]?.type==='navigate')
         requestAnimationFrame(()=>jump(requested-1));
     },{once:true});
   }
-  function sceneDistance(){return Math.max(1,(tour.offsetHeight-pin.offsetHeight)/(articles.length-1))}
   function syncScene(){
     if(inspection)return;
-    const progress=Math.max(0,-tour.getBoundingClientRect().top/sceneDistance());
+    if(compact.matches){
+      const edge=pin.getBoundingClientRect().bottom;
+      const threshold=edge+Math.max(44,(innerHeight-edge)*.28);
+      let current=0;
+      chapters.forEach((section,index)=>{if(section.getBoundingClientRect().top<=threshold)current=index});
+      opening(current===0);
+      select(current);
+      return;
+    }
+    const progress=Math.max(0,-tour.getBoundingClientRect().top/pin.offsetHeight);
     const step=Math.round(progress);
     if(step===0 && active>0)opening(true);
     if(pin.classList.contains('welcome') && !reduced){
@@ -318,12 +336,15 @@
     }
     select(Math.max(0,Math.min(articles.length-1,step)));
   }
-  const hasScrollTrigger = !inspection && window.gsap && window.ScrollTrigger;
-  if(hasScrollTrigger){
+  if(!inspection && window.gsap && window.ScrollTrigger){
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.create({trigger:tour,start:'top top',end:'bottom bottom',onUpdate:syncScene,onRefresh:syncScene});
   }
-  compact.addEventListener('change',()=>{if(!inspection && tour.getBoundingClientRect().bottom>0)jump(Math.max(0,active));});
+  function placeDiagram(index){
+    const host=!inspection&&compact.matches&&index>=3?chapters[index]:diagramHome;
+    if(diagram.parentElement!==host)host.append(diagram);
+  }
+  compact.addEventListener('change',()=>{placeDiagram(active);syncScene()});
   let prior=0,lastDiagram='',inView=true;
   let width=canvas.clientWidth,height=canvas.clientHeight;
   new ResizeObserver(()=>{
@@ -331,10 +352,7 @@
     syncScene();
   }).observe(canvas);
   new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;wake()}).observe(canvas);
-  if(!inspection && !hasScrollTrigger){
-    let scrollFrame=0;
-    addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;syncScene()})},{passive:true});
-  }
+  if(!inspection && !window.ScrollTrigger)addEventListener('scroll',syncScene,{passive:true});
 
   // Avoid layout and UI updates while the viewer is settled.
   function wake(){
@@ -351,7 +369,9 @@
     if(document.hidden)return;
     const dt=Math.min(.05,(now-prior)/1000);prior=now;
     if(!inView)return;
-    if(paused && !introTween && now>awakeUntil)return;
+    const orbit=!inspection&&!reduced&&active===0&&!inspecting&&!introTween;
+    if(paused && !introTween && !orbit && now>awakeUntil)return;
+    if(orbit)yaw+=dt*.19;
     if(!frameId)frameId=requestAnimationFrame(frame);
     if(!paused){
       wake();
@@ -598,12 +618,12 @@
       const labelPoint=new THREE.Vector3();
       render=(dt)=>{
         const blend=(reduced||canvas.dataset.drag)?1:1-Math.exp(-dt*(inspecting?24:11));
-        const rawYaw=yaw+reveal.yaw;
-        const targetYaw=viewYaw+Math.atan2(Math.sin(rawYaw-viewYaw),Math.cos(rawYaw-viewYaw));
+        const deltaYaw=yaw+reveal.yaw-viewYaw;
+        const targetYaw=viewYaw+Math.atan2(Math.sin(deltaYaw),Math.cos(deltaYaw));
         const gap=isolated?0:inspection?time/durations[0]:Math.max(reveal.intake,reveal.turret);
         if(cameraChapter!==active){
           const pose={
-            distance:active===2?(compact.matches?.88:.72):active===1?1.10:active===3?1.42:1.06,
+            distance:active===2?(compact.matches?.95:.72):active===1?1.10:active===3?1.42:1.06,
             height:active===2?.116:active===1?-.06:-.018
           };
           if(canAnimate && cameraChapter>=0){

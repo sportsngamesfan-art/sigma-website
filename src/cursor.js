@@ -73,7 +73,7 @@
  const word=match[0],piece=node.splitText(match.index);
  piece.splitText(word.length);
  const wrap=document.createElement('span'),ink=document.createElement('span');
- wrap.className='shuffle';wrap.style.setProperty('--shuffle-ink',getComputedStyle(heading).color);ink.setAttribute('aria-hidden','true');
+ wrap.className='shuffle';ink.setAttribute('aria-hidden','true');
  piece.replaceWith(wrap);wrap.append(piece,ink);
  const observer=new IntersectionObserver(([entry])=>{
    if(!entry.isIntersecting)return;
@@ -81,10 +81,10 @@
    if(motion.matches)return;
    const start=performance.now();
    function print(){
-     const step=Math.floor((performance.now()-start)/36);
+     const step=Math.floor((performance.now()-start)/55);
      if(step>=word.length+3||motion.matches){wrap.replaceWith(piece);return}
      ink.textContent=Array.from(word,(c,i)=>i<step-2?c:word[(i+step+2)%word.length]).join('');
-     setTimeout(print,36);
+     setTimeout(print,55);
    }
    wrap.classList.add('printing');print();
  },{threshold:.75});
@@ -181,13 +181,13 @@
  document.addEventListener('pointerdown',e=>{if(!list.contains(e.target)&&!button.contains(e.target))open(false)});
 })();
 
-// Animate one continuous textured window on hover, keyboard focus and touch without intercepting
+// Split textured windows on hover, keyboard focus and touch without intercepting
 // taps or vertical scrolling. The original content always stays above the effect.
 (()=>{
  for(const host of document.querySelectorAll('.library .render,.continue-path,#our-story')){
    host.classList.add('grain-split');
    const grain=document.createElement('div');grain.className='grain-layer';
-   grain.setAttribute('aria-hidden','true');grain.innerHTML='<span></span>';
+   grain.setAttribute('aria-hidden','true');grain.innerHTML='<span></span><span></span>';
    host.prepend(grain);
    let timer;
    host.addEventListener('pointerdown',event=>{
@@ -217,18 +217,6 @@
    const clear=()=>{cancelAnimationFrame(frame);frame=0;host.classList.remove('heat-active')};
    host.addEventListener('pointerleave',clear,{passive:true});eligible.addEventListener('change',clear);
  }
-})();
-
-// Keep the top of the page softly frosted, without covering navigation or taps.
-(()=>{
- const root=document.documentElement, edge=document.createElement('div');
- edge.className='page-edge';edge.setAttribute('aria-hidden','true');document.body.append(edge);
- const tour=document.querySelector('#tour');
- let frame=0;
- function update(){frame=0;root.classList.toggle('has-scrolled',scrollY>12);
-   root.classList.toggle('past-tour',!!tour&&tour.getBoundingClientRect().bottom<72);}
- function queue(){if(!frame)frame=requestAnimationFrame(update)}
- addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});update();
 })();
 
 // A moving editorial journal: scroll-linked gears, a tactile spin control
@@ -309,4 +297,17 @@
   }
  }
  footer.append(map);
+})();
+
+// Let headings settle into view without hiding content or taking over scroll.
+(()=>{
+ if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ gsap.registerPlugin(ScrollTrigger);
+ document.querySelectorAll('main > section:not(#tour) > :is(h1,h2),.mobile-chapters h2,.continue-path .path-title').forEach(title=>{
+   if(!title.getClientRects().length)return;
+   ScrollTrigger.create({trigger:title,start:'top 92%',once:true,onEnter:()=>{
+     if(title.matches(':focus-within'))return;
+     gsap.fromTo(title,{y:7,opacity:.8},{y:0,opacity:1,duration:.35,ease:'power2.out',clearProps:'transform,opacity'});
+   }});
+ });
 })();
