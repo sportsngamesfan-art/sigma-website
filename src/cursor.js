@@ -172,25 +172,6 @@
  }
 })();
 
-(()=>{
- const header=document.querySelector('header'),nav=header.querySelector('nav');
- const button=document.createElement('button');
- button.className='preview-toggle';button.textContent='⌄';
- button.setAttribute('aria-label','Preview all pages');button.setAttribute('aria-expanded','false');
- const list=document.createElement('div');list.className='preview-list';list.id='page-preview';list.hidden=true;
- button.setAttribute('aria-controls',list.id);
- for(const a of nav.querySelectorAll('a')){
-   const item=document.createElement('a'),sub=document.createElement('span');
-   item.href=a.href;item.textContent=a.textContent+' ↗';sub.textContent=a.dataset.preview;item.append(sub);list.append(item);
- }
- header.append(button,list);
- function open(value){button.setAttribute('aria-expanded',String(value));list.hidden=!value}
- button.onclick=()=>open(list.hidden);
- header.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){open(false);button.focus()}});
- header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget))open(false)});
- document.addEventListener('pointerdown',e=>{if(!list.contains(e.target)&&!button.contains(e.target))open(false)});
-})();
-
 // Split textured windows on hover, keyboard focus and touch without intercepting
 // taps or vertical scrolling. The original content always stays above the effect.
 (()=>{

@@ -657,7 +657,7 @@
         const signs=[forward+strafe+spin*2.37,forward-strafe-spin*2.37,forward-strafe+spin*2.37,forward+strafe-spin*2.37];
         let i=0;
         for(const part of rotating){
-          part.root.rotation[part.axis]=part.kind===3 ? (active===3?-t*.26/.055*signs[i]:active===4?-t*3:0) :
+          part.root.rotation[part.axis]=part.kind===0 ? (!inspection && active===1?time*6:0) : part.kind===3 ? (active===3?-t*.26/.055*signs[i]:active===4?-t*3:0) :
             part.kind===5 ? (active===5?-.42*Math.max(0,1-time/3.1):0) :
             active===part.kind?time*(part.kind===2?-16:6):0;
           if(part.kind===3)i++;

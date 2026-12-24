@@ -402,8 +402,31 @@ footer{isolation:isolate;min-height:190px;padding-top:44px;border-top:0;backgrou
 @media(prefers-reduced-motion:reduce){#journal .gear-spin{animation:none}}
 
 /* Navigation and arrow alignment. */
-#home header :is(.preview-toggle,.preview-list){display:none!important}
+header :is(.preview-toggle,.preview-list){display:none!important}
 #home #enter-tour{display:inline-flex;align-items:center;justify-content:center;gap:.45em}
 #home #enter-tour .button-arrow{display:inline-grid;place-items:center;line-height:1;font-family:Arial,sans-serif;transform:translateY(-.04em)}
 #home .pin[data-scene="5"] #next{display:inline-grid;place-items:center;min-width:44px;padding:0;line-height:1;text-align:center;font-family:Arial,sans-serif;font-size:20px}
 #join .programs>p{max-width:42ch;margin:1.5em auto 2em;text-align:center}
+
+/* Shared desktop navigation and full-height touch layout. */
+#home:not(.inspector) .welcome .poster svg{left:50%;width:96%;transform:translateX(-50%);overflow:visible;letter-spacing:0}
+footer img{width:clamp(180px,22vw,270px);height:clamp(130px,17vw,210px);max-height:none;object-fit:contain;flex:none}
+@media(min-width:701px) and (min-aspect-ratio:9/8){
+ #home:not(.inspector) .pin:is([data-scene="2"],[data-scene="4"],[data-scene="5"]) .copy .controls{position:absolute;left:50%;right:auto;bottom:2%;transform:translateX(-50%);justify-content:center;max-width:calc(100% - 32px);width:max-content}
+ #home:not(.inspector) .pin .controls .player{justify-content:center;align-items:center}
+}
+@media(max-width:700px){
+ header>.menu-toggle{display:inline-flex!important;margin-left:auto;align-items:center;justify-content:center}
+ header nav{display:none!important}
+ header.expanded{z-index:50}
+ header.expanded nav{display:flex!important;position:fixed;inset:var(--bar) 0 0;max-width:none;max-height:none;width:100%;height:auto;margin:0;padding:20px var(--gap) max(28px,env(safe-area-inset-bottom));border-radius:0;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow-y:auto;white-space:normal;background:#191e21;overscroll-behavior:contain}
+ header.expanded nav a{padding:18px 12px;font-size:20px;border-bottom:1px solid #ffffff25}
+ header.expanded nav a::after{display:none}
+ #home:not(.inspector) .pin.welcome{min-height:100svh;grid-template-rows:var(--bar) minmax(270px,1fr) auto;align-items:stretch}
+ #home:not(.inspector) .pin.welcome .poster{position:relative;grid-area:2/1;inset:auto;height:100%;width:100%;min-height:0}
+ #home:not(.inspector) .pin.welcome .stage{min-height:270px}
+ #home:not(.inspector) .pin:not(.welcome){min-height:100svh}
+ #home:not(.inspector) .pin .controls .player{justify-content:center;align-items:center;margin-inline:auto;max-width:420px}
+ #home:not(.inspector) .pin .controls .zoom{justify-content:center}
+ footer img{width:min(250px,75vw);height:160px;justify-self:center;margin:0;grid-column:1/-1}
+}
