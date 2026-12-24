@@ -139,7 +139,7 @@
      reveal(entry.target);
    }
  },{threshold:0});
- document.querySelectorAll('#journal .cover').forEach(el=>observer.observe(el));
+ document.querySelectorAll('#our-story,#journal .cover').forEach(el=>observer.observe(el));
  document.addEventListener('sigma:story-reveal',()=>reveal(document.querySelector('#our-story')));
 })();
 

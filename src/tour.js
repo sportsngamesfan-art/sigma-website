@@ -26,7 +26,7 @@
     wake();pin.dataset.reveal='complete';
   }
   let loadPollen=()=>{};
-  let active = -1, time = 0, paused = reduced, storyUnlocked = false;
+  let active = -1, time = 0, paused = reduced;
   let yaw = .48, pitch = .35, zoom = 1, render = () => {};
   let inspecting = false;
   const durations=[14,6,6,2.8,6,5];
@@ -129,7 +129,6 @@
   function jump(index) {
     if(compact.matches)opening(false);
     select(index);
-    if(compact.matches){ tour.scrollIntoView({block:'start',behavior:'instant'}); return; }
     const top=tour.offsetTop+index*pin.offsetHeight;
     if(smooth)smooth.scrollTo(top,{immediate:true,force:true});
     else scrollTo({top,behavior:'instant'});
@@ -154,32 +153,10 @@
     if(active<5)return jump(active+1);
     const story=document.querySelector('#our-story');
     if(story){
-      if(!storyUnlocked){
-        storyUnlocked=true;
-        document.querySelectorAll('[data-tour-locked]').forEach(el=>{el.hidden=false});
-        document.dispatchEvent(new Event('sigma:story-reveal'));
-        window.ScrollTrigger?.refresh(true);
-      }
+      document.dispatchEvent(new Event('sigma:story-reveal'));
       story.scrollIntoView({behavior:'instant',block:'start'});
     }
   };
-  // Keep ordinary reading scroll native; advance only when swiping beyond a chapter.
-  let swipe=null;
-  if(!inspection){
-    tour.addEventListener('touchstart',event=>{
-      swipe=null;
-      if(!compact.matches||storyUnlocked||event.touches.length!==1||event.target.closest('button,a,select,input,summary,textarea,label'))return;
-      if(tour.getBoundingClientRect().bottom>innerHeight+32)return;
-      const t=event.touches[0];swipe={x:t.clientX,y:t.clientY,scene:active};
-    },{passive:true});
-    tour.addEventListener('touchcancel',()=>{swipe=null},{passive:true});
-    tour.addEventListener('touchend',event=>{
-      const start=swipe;swipe=null;
-      if(!start||!compact.matches||storyUnlocked||start.scene!==active||active>=5||event.changedTouches.length!==1)return;
-      const end=event.changedTouches[0],dy=start.y-end.clientY,dx=Math.abs(start.x-end.clientX);
-      if(dy>65&&dy>dx*1.5)jump(active+1);
-    },{passive:true});
-  }
   setPaused(true);
   control('play').onclick = () => {
     if(paused && time>=durations[active])time=0;
@@ -311,7 +288,8 @@
   const requested = Number(new URLSearchParams(location.search).get('scene'));
   if(!inspection && Number.isInteger(requested) && requested>=1 && requested<=6){
     select(requested-1);
-    if(compact.matches)opening(false);else scrollTo(0,(requested-1)*pin.offsetHeight);
+    if(compact.matches)opening(false);
+    scrollTo(0,(requested-1)*pin.offsetHeight);
     // Restore explicit scene links after the browser and ScrollTrigger finish startup.
     addEventListener('pageshow', event=>{
       if(!event.persisted && performance.getEntriesByType('navigation')[0]?.type==='navigate')
@@ -319,7 +297,7 @@
     },{once:true});
   }
   function syncScene(){
-    if(inspection||compact.matches)return;
+    if(inspection)return;
     const progress=Math.max(0,-tour.getBoundingClientRect().top/pin.offsetHeight);
     const step=Math.round(progress);
     if(step===0 && active>0)opening(true);
@@ -333,7 +311,7 @@
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.create({trigger:tour,start:'top top',end:'bottom bottom',onUpdate:syncScene,onRefresh:syncScene});
   }
-  compact.addEventListener('change',()=>{if(!inspection && !compact.matches)jump(Math.max(0,active));});
+  compact.addEventListener('change',()=>{if(!inspection)requestAnimationFrame(()=>jump(Math.max(0,active)));});
   let prior=0,lastDiagram='',inView=true;
   let width=canvas.clientWidth,height=canvas.clientHeight;
   new ResizeObserver(()=>{
