@@ -73,7 +73,7 @@
  const word=match[0],piece=node.splitText(match.index);
  piece.splitText(word.length);
  const wrap=document.createElement('span'),ink=document.createElement('span');
- wrap.className='shuffle';ink.setAttribute('aria-hidden','true');
+ wrap.className='shuffle';wrap.style.setProperty('--shuffle-ink',getComputedStyle(heading).color);ink.setAttribute('aria-hidden','true');
  piece.replaceWith(wrap);wrap.append(piece,ink);
  const observer=new IntersectionObserver(([entry])=>{
    if(!entry.isIntersecting)return;
@@ -81,10 +81,10 @@
    if(motion.matches)return;
    const start=performance.now();
    function print(){
-     const step=Math.floor((performance.now()-start)/55);
+     const step=Math.floor((performance.now()-start)/36);
      if(step>=word.length+3||motion.matches){wrap.replaceWith(piece);return}
      ink.textContent=Array.from(word,(c,i)=>i<step-2?c:word[(i+step+2)%word.length]).join('');
-     setTimeout(print,55);
+     setTimeout(print,36);
    }
    wrap.classList.add('printing');print();
  },{threshold:.75});

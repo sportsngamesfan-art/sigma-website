@@ -12,9 +12,6 @@
   const compact = matchMedia('(max-width:700px), (max-aspect-ratio:9/8)');
   if(!inspection)tour.classList.add('scroll-tour');
   const canAnimate = !reduced && !!window.gsap;
-  // The camera animates chapter changes. Keep the sticky scroll position in sync immediately.
-  const smooth = !inspection && canAnimate && window.Lenis
-    ? new Lenis({autoRaf:false,smoothWheel:false,syncTouch:false}) : null;
   const reveal={intake:0,turret:0,yaw:0,push:0};
   let introTween=null;
   const skip=control('skip-assembly');
@@ -57,8 +54,9 @@
   function separate(open){
     window.gsap?.killTweensOf(spread);
     spread.amount=time/durations[0];
-    const apply=()=>{time=spread.amount*durations[0]};
+    const apply=()=>{time=spread.amount*durations[0];wake()};
     explode.textContent=open?'Reassemble':'Explode';
+    explode.setAttribute('aria-pressed',String(open));
     if(canAnimate)gsap.to(spread,{amount:+open,duration:1.15,ease:'power2.inOut',onUpdate:apply});
     else {spread.amount=+open;apply()}
   }
@@ -105,8 +103,8 @@
     const enlarged=pin.querySelector('.diagram-toggle[aria-expanded=true]');if(enlarged)enlarged.click();
     pin.dataset.scene=index;
     if(control('chapter-select'))control('chapter-select').value=String(index);
-    if(canAnimate && index>0){
-      articles[index].animate(compact.matches?[{opacity:.35},{opacity:1}]:[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:compact.matches?280:420,easing:'ease-out'});
+    if(canAnimate && index>0 && !compact.matches){
+      articles[index].animate([{opacity:.72,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'});
     }
     time = 0;
     control('replay').textContent=actions[index];
@@ -136,8 +134,7 @@
     if(compact.matches)opening(false);
     select(index);
     const top=tour.offsetTop+index*sceneDistance();
-    if(smooth)smooth.scrollTo(top,{immediate:true,force:true});
-    else scrollTo({top,behavior:'instant'});
+    scrollTo({top,behavior:'instant'});
   }
   if(!inspection){
     const nav=document.querySelector('.scene-nav');
@@ -321,7 +318,8 @@
     }
     select(Math.max(0,Math.min(articles.length-1,step)));
   }
-  if(!inspection && window.gsap && window.ScrollTrigger){
+  const hasScrollTrigger = !inspection && window.gsap && window.ScrollTrigger;
+  if(hasScrollTrigger){
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.create({trigger:tour,start:'top top',end:'bottom bottom',onUpdate:syncScene,onRefresh:syncScene});
   }
@@ -333,7 +331,7 @@
     syncScene();
   }).observe(canvas);
   new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;wake()}).observe(canvas);
-  if(!inspection){
+  if(!inspection && !hasScrollTrigger){
     let scrollFrame=0;
     addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;syncScene()})},{passive:true});
   }
@@ -600,11 +598,12 @@
       const labelPoint=new THREE.Vector3();
       render=(dt)=>{
         const blend=(reduced||canvas.dataset.drag)?1:1-Math.exp(-dt*(inspecting?24:11));
-        const targetYaw=yaw+reveal.yaw;
+        const rawYaw=yaw+reveal.yaw;
+        const targetYaw=viewYaw+Math.atan2(Math.sin(rawYaw-viewYaw),Math.cos(rawYaw-viewYaw));
         const gap=isolated?0:inspection?time/durations[0]:Math.max(reveal.intake,reveal.turret);
         if(cameraChapter!==active){
           const pose={
-            distance:active===2?.72:active===1?1.10:active===3?1.42:1.06,
+            distance:active===2?(compact.matches?.88:.72):active===1?1.10:active===3?1.42:1.06,
             height:active===2?.116:active===1?-.06:-.018
           };
           if(canAnimate && cameraChapter>=0){
