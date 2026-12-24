@@ -7,15 +7,8 @@
    if(index===current)return;
    current=index;
    const row=rows[index],values=[...row.cells].slice(1).map(td=>+td.dataset.n);
-   const total=values.reduce((a,b)=>a+b),text='0'+(index+1)+' / 0'+rows.length+'  ·  '+total+' award'+(total===1?'':'s');
-   const counter=$('counter');counter.setAttribute('role','status');counter.setAttribute('aria-live','polite');counter.setAttribute('aria-label',text);
-   counter.replaceChildren(...Array.from(text,char=>{
-     if(!/\d/.test(char))return document.createTextNode(char);
-     const window=document.createElement('span'),strip=document.createElement('span');
-     window.className='odo';window.setAttribute('aria-hidden','true');strip.className='odo-strip';
-     strip.style.setProperty('--roll','-'+char+'em');strip.innerHTML=Array.from({length:10},(_,n)=>'<span>'+n+'</span>').join('');
-     window.append(strip);return window;
-   }));
+   $('counter').textContent='0'+(index+1)+' / 05  ·  '+values.reduce((a,b)=>a+b)+' awards';
+   if(values.reduce((a,b)=>a+b)===1)$('counter').textContent=$('counter').textContent.slice(0,-1);
    $('award-name').textContent=row.cells[0].textContent;
    $('bars').replaceChildren(...values.map((value,i)=>{
      const col=document.createElement('div');

@@ -2,7 +2,6 @@
   const canvas = document.querySelector('.stage canvas');
   const diagram = document.querySelector('#diagram');
   const context = diagram.getContext('2d');
-  const diagramHome=diagram.parentElement;
   diagram.width=366; diagram.height=226;
   const articles = [...document.querySelectorAll('#tour article')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,32 +11,11 @@
   const inspection = document.body.classList.contains('inspector');
   const compact = matchMedia('(max-width:700px), (max-aspect-ratio:9/8)');
   const canAnimate = !reduced && !!window.gsap;
-  const chapters=[];
-  if(!inspection){
-    const rail=document.createElement('div');
-    rail.className='mobile-chapters';
-    articles.forEach((article,index)=>{
-      const chapter=document.createElement('section');
-      if(index===0){
-        const intro=pin.querySelector('.welcome-copy');
-        chapter.append(...[...intro.children].slice(0,3).map(el=>el.cloneNode(true)));
-        const start=document.createElement('a');
-        start.href='#mobile-chapter-1';start.className='cta';start.textContent='Follow the ball ↓';
-        chapter.append(start);
-      }else{
-        const heading=document.createElement('h2');
-        heading.textContent=article.querySelector('h3').textContent;
-        chapter.append(article.querySelector('small').cloneNode(true),heading,article.querySelector('p').cloneNode(true));
-        const notes=article.querySelector('details');
-        if(notes)chapter.append(notes.cloneNode(true));
-      }
-      chapter.id='mobile-chapter-'+index;
-      rail.append(chapter);chapters.push(chapter);
-    });
-    tour.append(rail);tour.classList.add('mobile-story');
-  }
+  // The camera animates chapter changes. Keep the sticky scroll position in sync immediately.
+  const smooth = !inspection && canAnimate && window.Lenis
+    ? new Lenis({autoRaf:false,smoothWheel:false,syncTouch:false}) : null;
   const reveal={intake:0,turret:0,yaw:0,push:0};
-  let introTween=null,cycleTime=0,overviewPaused=false,manualUntil=0;
+  let introTween=null;
   const skip=control('skip-assembly');
   function finishReveal(){
     introTween?.kill();
@@ -47,17 +25,9 @@
     delete pin.dataset.assemblyStep;
     reveal.yaw=0;reveal.push=0;
     wake();pin.dataset.reveal='complete';
-    updateMotionControl();
+    skip.hidden=true;
   }
-  function updateMotionControl(){
-    skip.hidden=inspection||!canAnimate||active!==0||pin.classList.contains('fallback');
-    skip.textContent=overviewPaused?'Resume motion':'Pause motion';
-  }
-  skip.onclick=()=>{
-    overviewPaused=!overviewPaused;
-    if(overviewPaused&&introTween){introTween.kill();introTween=null}
-    updateMotionControl();wake();
-  };
+  skip.onclick=finishReveal;
   let loadPollen=()=>{};
   let active = -1, time = 0, paused = reduced;
   let yaw = .48, pitch = .35, zoom = 1, render = () => {};
@@ -86,7 +56,7 @@
   function separate(open){
     window.gsap?.killTweensOf(spread);
     spread.amount=time/durations[0];
-    const apply=()=>{time=spread.amount*durations[0];wake()};
+    const apply=()=>{time=spread.amount*durations[0]};
     explode.textContent=open?'Reassemble':'Explode';
     if(canAnimate)gsap.to(spread,{amount:+open,duration:1.15,ease:'power2.inOut',onUpdate:apply});
     else {spread.amount=+open;apply()}
@@ -119,13 +89,12 @@
   });
   function select(index) {
     if (index === active) return;
-    if(index>0 && canAnimate && (introTween||reveal.intake||reveal.turret)){
-      introTween?.kill();
+    if(index>0 && introTween){
+      introTween.kill();
       introTween=gsap.to(reveal,{intake:0,turret:0,yaw:0,push:0,duration:.94,ease:'sine.inOut',onComplete:finishReveal});
     }
     if(index!==0)opening(false);
     active = index;
-    cycleTime=0;delete pin.dataset.assemblyCycle;updateMotionControl();
     if(index===1||index===2)loadPollen();
     wake();
     if(control('assembly-replay') && canAnimate)control('assembly-replay').hidden=index!==0;
@@ -133,7 +102,7 @@
     articles.forEach((article,i) => article.hidden = i !== index);
     pin.dataset.scene=index;
     if(control('chapter-select'))control('chapter-select').value=String(index);
-    if(canAnimate && index>0&&!compact.matches){
+    if(canAnimate && index>0){
       articles[index].animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
     }
     time = 0;
@@ -145,7 +114,7 @@
       const element=document.createElement(index===0?'button':'span');
       if(index===0){
         element.className='hotspot';
-        element.onclick=()=>{jump([1,2,3][i]);canvas.focus({preventScroll:true})};
+        element.onclick=()=>{jump([1,2,3][i]);control('play').focus({preventScroll:true})};
         element.setAttribute('aria-label','Explore '+label);
       }
       element.textContent=label;
@@ -159,14 +128,14 @@
     next.setAttribute('aria-label',index===5?'Follow our journey':'Next scene');
     next.textContent=index===5?'Journey ↗':'→';
     diagram.hidden = index < 3 || !context;
-    placeDiagram(index);
   }
   function jump(index) {
     if(compact.matches)opening(false);
     select(index);
-    if(compact.matches){chapters[index].scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});return;}
+    if(compact.matches){ tour.scrollIntoView({block:'start',behavior:'instant'}); return; }
     const top=tour.offsetTop+index*pin.offsetHeight;
-    scrollTo({top,behavior:reduced?'instant':'smooth'});
+    if(smooth)smooth.scrollTo(top,{immediate:true,force:true});
+    else scrollTo({top,behavior:'instant'});
   }
   if(!inspection){
     const nav=document.querySelector('.scene-nav');
@@ -175,7 +144,7 @@
     ['Overview','Intake','Flywheels','Mecanum drive','Pinpoint','Limelight'].forEach((name,i)=>chooser.add(new Option(name,String(i))));
     chooser.addEventListener('change',()=>jump(Number(chooser.value)));
     nav.append(label,chooser);
-    control('enter-tour').onclick=()=>{jump(1);canvas.focus({preventScroll:true})};
+    control('enter-tour').onclick=()=>{jump(1);control('play').focus({preventScroll:true})};
     control('explore-robot').onclick=()=>{
       finishReveal();opening(false);
       wake();canvas.focus({preventScroll:true});
@@ -208,12 +177,13 @@
       ArrowDown: () => pitch = Math.max(-.55, pitch - .12),
       '+': () => magnify(1.13), '=': () => magnify(1.13), '-': () => magnify(1/1.13)
     };
-    if (keys[event.key]) { if(introTween)finishReveal(); inspecting=true;manualUntil=performance.now()+2000;event.preventDefault();keys[event.key]();wake(); }
+    if (keys[event.key]) { if(introTween)finishReveal(); inspecting=true; event.preventDefault(); keys[event.key](); }
   };
   // Pointer tracking uses actual coordinates so touch, mouse and pinch share one path.
   const fingers = new Map();
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   canvas.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch' && pin.classList.contains('welcome'))return;
     if(event.pointerType==='mouse' && event.button!==0)return;
     if(introTween)finishReveal();
     inspecting=true; wake();
@@ -231,17 +201,17 @@
       if(oldDistance>5)magnify(distance(current,other)/oldDistance);
     }else if(fingers.size===1){
       yaw+=(current.x-previous.x)*.012;
-      if(event.pointerType!=='touch'||inspection)pitch=Math.max(-.55,Math.min(1.2,pitch+(current.y-previous.y)*.009));
+      pitch=Math.max(-.55,Math.min(1.2,pitch+(current.y-previous.y)*.009));
     }
     fingers.set(event.pointerId,current);wake();
   });
   function releasePointer(event){
     fingers.delete(event.pointerId);
-    if(!fingers.size){delete canvas.dataset.drag;manualUntil=performance.now()+1600;wake()}
+    if(!fingers.size)delete canvas.dataset.drag;
   }
   for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,releasePointer);
   canvas.addEventListener('wheel',event=>{
-    if(!inspection||document.activeElement!==canvas||event.ctrlKey)return;
+    if(document.activeElement!==canvas || event.ctrlKey)return;
     event.preventDefault();event.stopPropagation();inspecting=true;
     const pixels=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?innerHeight:1);
     magnify(Math.exp(-Math.max(-120,Math.min(120,pixels))*.0013));wake();
@@ -326,16 +296,7 @@
     },{once:true});
   }
   function syncScene(){
-    if(inspection)return;
-    if(compact.matches){
-      const edge=pin.getBoundingClientRect().bottom;
-      const threshold=edge+Math.max(44,(innerHeight-edge)*.28);
-      let current=0;
-      chapters.forEach((section,index)=>{if(section.getBoundingClientRect().top<=threshold)current=index});
-      opening(current===0);
-      select(current);
-      return;
-    }
+    if(inspection||compact.matches)return;
     const progress=Math.max(0,-tour.getBoundingClientRect().top/pin.offsetHeight);
     const step=Math.round(progress);
     if(step===0 && active>0)opening(true);
@@ -349,11 +310,7 @@
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.create({trigger:tour,start:'top top',end:'bottom bottom',onUpdate:syncScene,onRefresh:syncScene});
   }
-  function placeDiagram(index){
-    const host=!inspection&&compact.matches&&index>=3?chapters[index]:diagramHome;
-    if(diagram.parentElement!==host)host.append(diagram);
-  }
-  compact.addEventListener('change',()=>{placeDiagram(active);syncScene()});
+  compact.addEventListener('change',()=>{if(!inspection && !compact.matches)jump(Math.max(0,active));});
   let prior=0,lastDiagram='',inView=true;
   let width=canvas.clientWidth,height=canvas.clientHeight;
   new ResizeObserver(()=>{
@@ -378,20 +335,7 @@
     if(document.hidden)return;
     const dt=Math.min(.05,(now-prior)/1000);prior=now;
     if(!inView)return;
-    const looping=!inspection&&canAnimate&&active===0&&!overviewPaused&&!pin.classList.contains('fallback');
-    if(paused && !introTween && !looping && now>awakeUntil)return;
-    if(looping&&!introTween&&!fingers.size&&now>=manualUntil){
-      yaw+=dt*.22;
-      cycleTime=(cycleTime+dt)%10;
-      // The intake moves first. The turret follows, then seats first on return.
-      const t=cycleTime;
-      const ease=n=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,n)));
-      reveal.intake=ease((t-1)/2.0)*(1-ease((t-6.1)/2.2));
-      reveal.turret=ease((t-1.65)/2.05)*(1-ease((t-5.4)/2.2));
-      reveal.push=.12*Math.max(reveal.intake,reveal.turret);
-      const phase=t<1||t>=8.3?'assembled':t<3.7?'separating':t<5.4?'exploded':'reassembling';
-      if(pin.dataset.assemblyCycle!==phase)pin.dataset.assemblyCycle=phase;
-    }
+    if(paused && !introTween && now>awakeUntil)return;
     if(!frameId)frameId=requestAnimationFrame(frame);
     if(!paused){
       wake();
@@ -599,7 +543,8 @@
         replayReveal.hidden=active!==0;
         replayReveal.onclick=playReveal;
       }
-      finishReveal();
+      if(!inspection && canAnimate && active===0 && scrollY<30 && !inspecting)playReveal();
+      else finishReveal();
       if(inspection){
         const article=control('part1'),heading=article.querySelector('h1'),original=heading.innerHTML;
         const options=[...document.querySelectorAll('[data-isolate]')];
@@ -632,17 +577,16 @@
       let viewYaw=yaw+reveal.yaw,viewPitch=pitch,viewDistance=introTween?1.16:1.04,viewHeight=-.018;
       let cameraChapter=-1,litChapter=-1;
       let slowFrames=0,lastDraw=0,lightweight=false,restore=false;
-      let lastGap=-1,lastIntake=-1,lastTurret=-1;
+      let lastGap=-1;
       const chapterPose={distance:1.0,height:-.018};
       const labelPoint=new THREE.Vector3();
       render=(dt)=>{
         const blend=(reduced||canvas.dataset.drag)?1:1-Math.exp(-dt*(inspecting?24:11));
-        const deltaYaw=yaw+reveal.yaw-viewYaw;
-        const targetYaw=viewYaw+Math.atan2(Math.sin(deltaYaw),Math.cos(deltaYaw));
+        const targetYaw=yaw+reveal.yaw;
         const gap=isolated?0:inspection?time/durations[0]:Math.max(reveal.intake,reveal.turret);
         if(cameraChapter!==active){
           const pose={
-            distance:active===2?(compact.matches?.95:.72):active===1?1.10:active===3?1.42:1.06,
+            distance:active===2?.72:active===1?1.10:active===3?1.42:1.06,
             height:active===2?.116:active===1?-.06:-.018
           };
           if(canAnimate && cameraChapter>=0){
@@ -691,12 +635,12 @@
           carriage.position.set(.09*Math.sin(Math.PI*progress),0,.18*(progress-.5));
           carriage.rotation.y=-.9*progress;
         }
-        if(gap!==lastGap||reveal.intake!==lastIntake||reveal.turret!==lastTurret)for(const {batch,offset,assembly} of separation){
+        if(gap!==lastGap || introTween)for(const {batch,offset,assembly} of separation){
           const progress=inspection?gap:reveal[assembly]||0;
           batch.position.set(offset[0]*progress,offset[1]*progress,offset[2]*progress);
           batch.updateMatrix();
         }
-        lastGap=gap;lastIntake=reveal.intake;lastTurret=reveal.turret;
+        lastGap=gap;
         if(callouts.hidden!==(gap>.02))callouts.hidden=gap>.02;
         pollen.visible=active===1||active===2;
         guideSurface.visible=active===2;
