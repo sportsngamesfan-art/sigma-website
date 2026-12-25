@@ -580,3 +580,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #eec0
 .copy :is(h1,h3){text-shadow:0 2px 0 #101a2580,0 5px 12px #101a2538}
 @media(min-width:701px) and (min-aspect-ratio:9/8){#home .welcome .welcome-copy p{left:50%;width:min(90%,760px);transform:translateX(-50%);top:auto;bottom:17.5%;font-size:clamp(14px,2.15svh,24px)}#home .welcome .welcome-copy>div{top:auto;bottom:8%}}
 @media(max-width:700px),(max-aspect-ratio:9/8){#home .pin.welcome .welcome-copy p{align-items:flex-start;text-align:left;text-shadow:none;gap:5px}}
+
+/* Event photographs retain their original framing. */
+.event-photos{padding:clamp(64px,8vw,128px) 5vw}.event-photos h2{font-size:clamp(2rem,5vw,4rem);max-width:18ch;text-wrap:balance;margin:20px 0 48px}.event-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}.event-photo-grid figure{margin:0;min-width:0}.event-photo-grid a{display:block}.event-photo-grid img{display:block;width:100%;height:auto;border-radius:12px}.event-photo-grid figcaption{font-size:clamp(15px,1.2vw,19px);line-height:1.5;margin-top:14px;text-wrap:pretty}@media(max-width:640px){.event-photo-grid{grid-template-columns:1fr;gap:36px}.event-photos h2{margin-bottom:32px}}
