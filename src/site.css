@@ -621,3 +621,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #eec0
 #journal .entry-photos{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px}
 #journal .entry-photos img{width:auto;height:auto;max-width:min(100%,420px);max-height:300px;object-fit:contain;flex:0 1 auto}
 @media(max-width:760px){#journal .entry-photos img{max-width:min(100%,280px);max-height:210px}}
+
+/* Centre the single-photo session entries within the journal width. */
+#journal :is(#journal-event-0,#journal-event-1,#journal-event-2) .entry-content{padding-left:0}
+#journal :is(#journal-event-0,#journal-event-1,#journal-event-2) .entry-photos{justify-content:center}
