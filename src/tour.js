@@ -123,7 +123,7 @@
     control('back').disabled = index === 0;
     const next=control('next');
     next.setAttribute('aria-label',index===5?'Scroll down to more content':'Next scene');
-    next.textContent=index===5?'↓':'→';
+    next.textContent=index===5?'Journey':'Next';
     diagram.hidden = index < 3 || !context;
     if(!diagram.hidden)diagram.setAttribute('aria-label',index===3?'Mecanum drive top view: '+direction.value:index===4?'Pinpoint estimated robot position':'Simulated Limelight camera view');
   }
@@ -360,7 +360,7 @@
     render(dt);
     if(key!==lastDiagram){sketch();lastDiagram=key;}
   }
-  function fallback(){pin.classList.add('fallback');if(!inspection){const overview=control('explore-robot');overview.textContent='Robot overview ↗';}finishReveal();setPaused(true);render=()=>{};control('viewer-status').textContent='Static view · 3D unavailable';control('viewer-status').hidden=false;}
+  function fallback(){pin.classList.add('fallback');if(!inspection){const overview=control('explore-robot');overview.textContent='Robot overview';}finishReveal();setPaused(true);render=()=>{};control('viewer-status').textContent='Static view · 3D unavailable';control('viewer-status').hidden=false;}
   try {
     const renderer = new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
     renderer.outputEncoding=THREE.sRGBEncoding;

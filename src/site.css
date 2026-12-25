@@ -154,7 +154,7 @@ footer a{overflow-wrap:anywhere}
  #home .pin .controls .player{display:grid;grid-template-columns:44px 1fr 1.2fr 44px 44px;gap:5px;width:100%;margin:0}
  #home .pin .controls .player button{font-size:13px;min-width:0;padding:7px 5px;min-height:44px;white-space:nowrap}
  #home .pin[data-scene="5"] #next{font-size:0;padding:0}
- #home .pin[data-scene="5"] #next:after{content:"↗";font-size:20px}
+ #home .pin[data-scene="5"] #next:after{content:"";font-size:20px}
  #home:not(.inspector) .pin[data-scene="0"] .controls .player{display:none}
  #home .pin .controls .scrubber{width:100%;margin:0}
  #home .pin .controls #driving{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}

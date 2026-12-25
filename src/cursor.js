@@ -182,11 +182,11 @@
    const label=card.querySelector('h3').textContent;
    function toggle(){
      const torn=card.classList.toggle('torn');
-     button.textContent=torn?'Reattach ticket ↶':'Tear here →';
+     button.textContent=torn?'Reattach ticket':'Tear here';
      button.setAttribute('aria-label',button.textContent+' '+label);
      button.setAttribute('aria-pressed',String(torn));stub.style.transform='';
    }
-   button.textContent='Tear here →';button.setAttribute('aria-label','Tear here '+label);button.setAttribute('aria-pressed','false');
+   button.textContent='Tear here';button.setAttribute('aria-label','Tear here '+label);button.setAttribute('aria-pressed','false');
    let start,dx=0;
    button.onpointerdown=e=>{start=e.clientX;dx=0;button.setPointerCapture(e.pointerId)};
    button.onpointermove=e=>{

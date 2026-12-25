@@ -48,7 +48,7 @@ figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:
 .render{position:relative;display:grid;place-items:center;background:linear-gradient(#26487b14 1px,transparent 1px),linear-gradient(90deg,#26487b14 1px,transparent 1px),#d6e6f4;background-size:26px 26px;overflow:hidden}
 .render :is(img,svg){height:clamp(215px,27vw,480px);width:100%;object-fit:contain;transition:transform .6s ease}
 .render:hover :is(img,svg){transform:scale(1.06)}
-.render:after{content:'Play ↗';position:absolute;right:14px;bottom:12px;color:#0b2948;font-size:14px}
+.render:after{content:'Play';position:absolute;right:14px;bottom:12px;color:#0b2948;font-size:14px}
 main>details a{text-decoration:underline}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:6vw}
 .card{--stock:#f3f1e9;display:flex;flex-direction:column;padding:clamp(21px,2.4vw,42px);background:var(--stock);color:var(--ink);border-radius:13px;position:relative;mask:radial-gradient(circle at left calc(100% - 128px),transparent 12px,#000 13px) left/51% 100% no-repeat,radial-gradient(circle at right calc(100% - 128px),transparent 12px,#000 13px) right/51% 100% no-repeat}
@@ -221,7 +221,7 @@ body:not(.inspector) .copy article{max-height:calc(100svh - var(--bar) - 125px);
 .welcome .welcome-copy{opacity:calc(1 - .84 * var(--leave,0));transform:translateY(calc(3svh * var(--leave,0)));transition:opacity .14s linear,transform .18s ease-out}
 .pin:not(.welcome) .copy article{overflow-anchor:none}
 }
-.render.cad:after{content:"Inspect in 3D ↗";background:#d6e6f4;padding:4px 8px;border-radius:5px}.render.cad img{padding:12px 0 26px}
+.render.cad:after{content:"Inspect in 3D";background:#d6e6f4;padding:4px 8px;border-radius:5px}.render.cad img{padding:12px 0 26px}
 footer img{order:-1}
 .pin[data-scene="5"] #next{background:var(--sky);color:var(--ink);padding-inline:16px}
 #join .invitation{background:radial-gradient(circle at 90% 10%,#203b59,transparent 52%)}
