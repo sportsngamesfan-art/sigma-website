@@ -625,3 +625,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #eec0
 /* Centre the single-photo session entries within the journal width. */
 #journal :is(#journal-event-0,#journal-event-1,#journal-event-2) .entry-content{padding-left:0}
 #journal :is(#journal-event-0,#journal-event-1,#journal-event-2) .entry-photos{justify-content:center}
+
+/* Suppress native blue touch/click flashes, while preserving keyboard focus. */
+*{-webkit-tap-highlight-color:transparent}
+:where(a,button,summary,select,input,textarea,[tabindex]):focus:not(:focus-visible){outline:none}

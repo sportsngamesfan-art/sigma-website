@@ -1,3 +1,7 @@
+// Preserve older shared Journey links to the Team Journal.
+if (location.pathname.endsWith('/journey.html') && /^#(?:journal(?:-title|-last-updated|-event-[012])?|fll-scrimmage|scrimmage-heading|devolotics|autofina|starlight-robotics|technorap|allied-connecters)$/.test(location.hash)) {
+ location.replace('journal.html'+location.hash);
+}
 (()=>{
  const fine=matchMedia('(any-pointer:fine) and (forced-colors:none)');
  const root=document.documentElement, dot=document.createElement('div');
@@ -152,7 +156,7 @@
 
 (()=>{
  const header=document.querySelector('header'),nav=header.querySelector('nav');
- const captions=['Meet 20890 and follow the ball','Rotate seven individual assemblies','Meet our eight students','Explore the globe, journal and awards','Compare four sponsorship options','Find your first robotics program'];
+ const captions=['Meet 20890 and follow the ball','Rotate seven individual assemblies','Meet our eight students','Explore the globe and awards','Read the team journal and outreach updates','Compare four sponsorship options','Find your first robotics program'];
  const preview=document.createElement('div');preview.className='nav-preview';preview.setAttribute('aria-hidden','true');header.append(preview);
  let previewLink=null;
  function positionPreview(){

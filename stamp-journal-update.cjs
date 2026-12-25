@@ -1,5 +1,5 @@
 const fs = require('node:fs');
-const page = 'src/journey.html';
+const page = 'src/journal.html';
 const html = fs.readFileSync(page, 'utf8');
 const marker = '__SIGMA_UPDATED_DATE__';
 if (html.split(marker).length !== 2) throw new Error('Expected one journal date marker');
