@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "src",
-  "buildCommand": "node -e \"const fs=require('node:fs');const p='src/journey.html';const s=fs.readFileSync(p,'utf8');const marker='__SIGMA_UPDATED_DATE__';if(s.split(marker).length!==2)throw Error('Expected one journal date marker');fs.writeFileSync(p,s.replace(marker,new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'Asia/Kolkata'}).format(new Date())));\"",
+  "buildCommand": "node stamp-journal-update.cjs",
   "headers": [
     {
       "source": "/(.*)",
