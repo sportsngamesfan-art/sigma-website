@@ -18,7 +18,7 @@ small,figcaption,.team-title,.award,output{letter-spacing:.075em}
 :focus-visible{outline:3px solid #eaae32;outline-offset:3px}
 a:hover,summary:hover{color:inherit}
 .pin{background:radial-gradient(ellipse at 52% 43%,#536169 0%,#344148 50%,#222b30 87%);--sky:#c9f36a}
-#home:not(.inspector) .pin.welcome{background:radial-gradient(ellipse at 52% 43%,#262e32 0%,#1d2327 50%,#15191c 87%)}
+#home:not(.inspector) .pin.welcome{background:radial-gradient(ellipse at 52% 40%,#323b40 0%,#232a2e 38%,#1b2024 64%,#15191c 90%)}
 #home:not(.inspector) .pin.welcome>header{background:#15191c}
 .stage{isolation:isolate}
 .stage canvas{touch-action:none}
