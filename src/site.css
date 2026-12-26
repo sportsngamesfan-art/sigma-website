@@ -629,5 +629,3 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #eec0
 /* Suppress native blue touch/click flashes, while preserving keyboard focus. */
 *{-webkit-tap-highlight-color:transparent}
 :where(a,button,summary,select,input,textarea,[tabindex]):focus:not(:focus-visible){outline:none}
-
-.journey-scroll{font-size:28px;line-height:1;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;transition:transform .32s cubic-bezier(.2,.75,.25,1),color .32s} .journey-scroll:hover{transform:translateY(3px);color:var(--sky)} html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

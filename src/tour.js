@@ -123,7 +123,7 @@
     control('back').disabled = index === 0;
     const next=control('next');
     next.setAttribute('aria-label',index===5?'Scroll down to more content':'Next scene');
-    next.textContent=index===5?'Journey':'Next';
+    next.textContent=index===5?'↓':'Next';
     diagram.hidden = index < 3 || !context;
     if(!diagram.hidden)diagram.setAttribute('aria-label',index===3?'Mecanum drive top view: '+direction.value:index===4?'Pinpoint estimated robot position':'Simulated Limelight camera view');
   }
