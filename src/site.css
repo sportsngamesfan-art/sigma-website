@@ -412,7 +412,7 @@ footer{isolation:isolate;min-height:190px;padding-top:44px;border-top:0;backgrou
 header :is(.preview-toggle,.preview-list){display:none!important}
 #home #enter-tour{display:inline-flex;align-items:center;justify-content:center;gap:.45em}
 #home #enter-tour .button-arrow{display:block;flex:0 0 16px;width:16px;height:16px;align-self:center}
-#home .pin[data-scene="5"] #next{display:inline-grid;place-items:center;min-width:44px;padding:0;line-height:1;text-align:center;font-family:Arial,sans-serif;font-size:20px}
+#home .pin[data-scene="5"] #next{display:inline-grid;place-items:center;min-width:44px;padding:0;line-height:1;text-align:center;font-family:Arial,sans-serif;font-size:20px;font-weight:700;-webkit-text-stroke:.35px currentColor}
 #join .programs>p{max-width:42ch;margin:1.5em auto 2em;text-align:center}
 
 /* Shared desktop navigation and full-height touch layout. */
@@ -643,3 +643,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #eec0
  #home:not(.inspector) .pin:not(.welcome) .right{background:transparent}
  #home:not(.inspector) .pin[data-scene="5"] .copy{background:#1b2229}
 }
+
+/* Historical event photographs retain their original aspect ratios. */
+.event-photo{display:block;width:100%;height:auto;object-fit:contain}
+.journey-photo{width:min(100%,420px);margin:22px 0 0}
+.journey-photo figcaption{margin-top:8px;color:inherit;font-size:11px}
