@@ -18,8 +18,13 @@ small,figcaption,.team-title,.award,output{letter-spacing:.075em}
 :focus-visible{outline:3px solid #eaae32;outline-offset:3px}
 a:hover,summary:hover{color:inherit}
 .pin{background:radial-gradient(ellipse at 52% 43%,#536169 0%,#344148 50%,#222b30 87%);--sky:#c9f36a}
-#home:not(.inspector) .pin.welcome{background:radial-gradient(ellipse at 52% 40%,#323b40 0%,#232a2e 38%,#1b2024 64%,#15191c 90%)}
-#home:not(.inspector) .pin.welcome>header{background:#15191c}
+#home:not(.inspector) .pin{
+ background:
+  radial-gradient(ellipse at 76% 18%,#33455438,transparent 54%),
+  radial-gradient(ellipse at 22% 76%,#303a4330,transparent 55%),
+  radial-gradient(ellipse at 52% 40%,#303b45 0%,#242d35 38%,#1b2229 64%,#15191c 90%);
+}
+#home:not(.inspector) .pin>header{background:#15191c}
 .stage{isolation:isolate}
 .stage canvas{touch-action:none}
 .welcome .stage canvas{touch-action:pan-y}
@@ -631,3 +636,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #eec0
 /* Suppress native blue touch/click flashes, while preserving keyboard focus. */
 *{-webkit-tap-highlight-color:transparent}
 :where(a,button,summary,select,input,textarea,[tabindex]):focus:not(:focus-visible){outline:none}
+
+/* Carry the hero's charcoal shading through the touch tour without changing the inspector. */
+@media(max-width:700px),(max-aspect-ratio:9/8){
+ #home:not(.inspector) .pin:not(.welcome) .copy{background:#1b2229}
+ #home:not(.inspector) .pin:not(.welcome) .right{background:transparent}
+ #home:not(.inspector) .pin[data-scene="5"] .copy{background:#1b2229}
+}
