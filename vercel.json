@@ -43,6 +43,16 @@
       "source": "/season.html",
       "destination": "/journey.html",
       "permanent": true
+    },
+    {
+      "source": "/sponsor.html",
+      "destination": "/journey.html#sydney",
+      "permanent": false
+    },
+    {
+      "source": "/sponsor",
+      "destination": "/journey.html#sydney",
+      "permanent": false
     }
   ]
 }
