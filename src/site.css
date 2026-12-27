@@ -652,3 +652,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #eec0
 #our-story .archive-photo figcaption{gap:6px 16px;align-items:baseline}
 @media(min-width:1001px){#our-story.team-feature{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,3vw,48px)}}
 @media(max-width:700px){#our-story .event-photo{width:calc(100% + 24px);max-width:none;margin-inline:-12px} #our-story .archive-photo figcaption{font-size:10px}}
+
+/* Metallic sponsor tiers */
+#support .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1200px;margin:35px auto 0;align-items:stretch}
+#support .card{--shine-x:50%;--shine-y:15%;position:relative;overflow:hidden;isolation:isolate;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;border-radius:12px;box-shadow:0 14px 30px #171c1c24}
+#support .card:nth-child(1){background:linear-gradient(135deg,#b78824,#f8e4a2 34%,#d0a341 60%,#f5d781);border-color:#997127}
+#support .card:nth-child(2){background:linear-gradient(135deg,#9ca5aa,#f6f8f6 34%,#a9b1b6 60%,#e6e9e7);border-color:#8a969b}
+#support .card:nth-child(3){background:linear-gradient(135deg,#9d592e,#f0c39c 34%,#b97849 60%,#eac099);border-color:#995c35}
+#support .card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 150px at var(--shine-x) var(--shine-y),#ffffff95,transparent 75%);opacity:.55;transition:opacity .2s}
+#support .card:hover::before{opacity:1}
+#support .card ul{text-align:left;max-width:27ch;margin:0 auto;flex:1}
+#support .card a{margin-top:auto}
+@media(max-width:700px){#support .cards{grid-template-columns:1fr;max-width:480px}}
+@media(prefers-reduced-motion:reduce){#support .card::before{transition:none}}

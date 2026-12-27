@@ -241,3 +241,5 @@ if (location.pathname.endsWith('/journey.html') && /^#(?:journal(?:-title|-last-
    host.addEventListener('pointerleave',clear,{passive:true});eligible.addEventListener('change',clear);
  }
 })();
+
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;for(const card of document.querySelectorAll('#support .card')){card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--shine-x',(e.clientX-r.left)+'px');card.style.setProperty('--shine-y',(e.clientY-r.top)+'px')},{passive:true})}})();
