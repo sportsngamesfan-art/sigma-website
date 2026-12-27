@@ -184,34 +184,17 @@ if (location.pathname.endsWith('/journey.html') && /^#(?:journal(?:-title|-last-
    const button=document.createElement('button'),stub=document.createElement('div'),link=card.querySelector('a');
    button.className='tear';button.type='button';stub.className='stub';card.append(button,stub);stub.append(link);
    const label=card.querySelector('h3').textContent;
-   function setTorn(torn){
-     card.classList.toggle('torn',torn);
-     button.textContent=torn?'Reattach ticket':'';
-     button.setAttribute('aria-label',torn?'Reattach '+label+' ticket':'Drag to tear '+label+' ticket; press Enter or Space to open');
+   function toggle(){
+     const torn=card.classList.toggle('torn');
+     button.textContent=torn?'Reattach ticket':'Tear here';
+     button.setAttribute('aria-label',button.textContent+' '+label);
      button.setAttribute('aria-pressed',String(torn));
      stub.style.transform='';
    }
-   setTorn(false);
-   let start=null, progress=0, wasTorn=false;
-   button.addEventListener('pointerdown',e=>{
-     if(e.pointerType==='mouse' && e.button!==0)return;
-     start=e.clientX;progress=0;wasTorn=card.classList.contains('torn');
-     button.setPointerCapture(e.pointerId);
-   });
-   button.addEventListener('pointermove',e=>{
-     if(start===null||wasTorn)return;
-     progress=Math.min(1,Math.abs(e.clientX-start)/Math.min(140,card.clientWidth*.4));
-     stub.style.transform='translateY('+(progress*16)+'px) rotate('+(progress*2)+'deg)';
-   });
-   button.addEventListener('pointerup',()=>{
-     if(start===null)return;
-     start=null;
-     if(wasTorn)setTorn(false);
-     else if(progress>=.75)setTorn(true);
-     else stub.style.transform='';
-   });
-   button.addEventListener('pointercancel',()=>{start=null;stub.style.transform=''});
-   button.addEventListener('click',e=>{if(e.detail===0)setTorn(!card.classList.contains('torn'))});
+   button.textContent='Tear here';
+   button.setAttribute('aria-label','Tear here '+label);
+   button.setAttribute('aria-pressed','false');
+   button.addEventListener('click',toggle);
  }
 })();
 
