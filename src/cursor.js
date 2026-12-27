@@ -186,7 +186,7 @@ if (location.pathname.endsWith('/journey.html') && /^#(?:journal(?:-title|-last-
    const label=card.querySelector('h3').textContent;
    function setTorn(torn){
      card.classList.toggle('torn',torn);
-     button.textContent=torn?'Reattach ticket':'Drag to tear →';
+     button.textContent=torn?'Reattach ticket':'';
      button.setAttribute('aria-label',torn?'Reattach '+label+' ticket':'Drag to tear '+label+' ticket; press Enter or Space to open');
      button.setAttribute('aria-pressed',String(torn));
      stub.style.transform='';
