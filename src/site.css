@@ -22,7 +22,7 @@ a:hover,summary:hover{color:inherit}
  background:
   radial-gradient(ellipse at 76% 18%,#33455438,transparent 54%),
   radial-gradient(ellipse at 22% 76%,#303a4330,transparent 55%),
-  radial-gradient(ellipse at 52% 40%,#303b45 0%,#242d35 38%,#1b2229 64%,#15191c 90%);
+  radial-gradient(ellipse at 52% 40%,#29343d 0%,#202830 38%,#181e24 64%,#121619 90%);
 }
 #home:not(.inspector) .pin>header{background:#15191c}
 .stage{isolation:isolate}
