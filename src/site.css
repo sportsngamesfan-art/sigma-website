@@ -665,3 +665,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #eec0
 #support .card a{margin-top:auto}
 @media(max-width:700px){#support .cards{grid-template-columns:1fr;max-width:480px}}
 @media(prefers-reduced-motion:reduce){#support .card::before{transition:none}}
+
+/* Keep ticket perforation and detached stub visible on metallic cards. */
+#support .card{overflow:visible}
+#support .card::before{border-radius:inherit}
+#support .card .tear,#support .card .stub{align-self:stretch;width:auto}
+#support .card .tear{margin-top:12px;min-height:44px;z-index:1;color:#202824;background:transparent}
+#support .card .tear:hover:not(:disabled){background:transparent!important;color:#202824!important;border-color:#17233877;box-shadow:none;translate:none}
+#support .card .stub{position:relative;z-index:1}
+#support .card:nth-child(1){--stock:#e4c06b}
+#support .card:nth-child(2){--stock:#d1d8d9}
+#support .card:nth-child(3){--stock:#d59a6e}
+#support .card .stub a:hover{background:#202824!important;color:#fff!important;border-color:transparent}
+#support .card:hover::before{opacity:.55}
