@@ -678,3 +678,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #eec0
 #support .card:nth-child(3){--stock:#d59a6e}
 #support .card .stub a:hover{background:#202824!important;color:#fff!important;border-color:transparent}
 #support .card:hover::before{opacity:.55}
+
+/* Drag the perforation to tear; no circular cutout dots. */
+#support .card .tear::before,#support .card .tear::after{display:none}
+#support .card .tear{touch-action:pan-y;cursor:ew-resize;user-select:none}
+#support .card.torn .tear{cursor:pointer}
